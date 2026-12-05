@@ -19,18 +19,18 @@ Billing mode is `per_second`. Cost = the resolution unit price × requested seco
 
 | Mode | How to call |
 | --- | --- |
-| Text to video | Omit `images` / `videos` / `audios`, or send empty arrays |
-| Reference generation | Pass reference images, videos, and/or audio |
+| Text to video | Omit `images` / `audios`, or send empty arrays |
+| Reference generation | Pass reference images and/or audio |
 
-First and last frames are not supported.
+Reference videos and first/last frames are not supported.
 
 ## Reference limits
 
 | Type | Max count |
 | --- | --- |
-| Images | **9** |
-| Videos | **3** |
-| Audio | **1** |
+| Images | **30** |
+| Videos | **Not supported** |
+| Audio | **10** |
 
 Reference files must be publicly readable URLs.
 
@@ -42,9 +42,8 @@ Reference files must be publicly readable URLs.
 | `prompt` | string | yes | 1–5000 characters |
 | `duration` / `seconds` | int \| string | no | **5–30**. Defaults to **5**. Numeric strings such as `"10"` are accepted |
 | `aspect_ratio` / `ratio` | string | no | `16:9`, `9:16`, `1:1`, `4:3`, `3:4`. Default `9:16` |
-| `images` / `reference_images` | string[] | no | Up to **9** image URLs |
-| `videos` / `reference_videos` | string[] | no | Up to **3** video URLs |
-| `audios` / `reference_audios` | string[] | no | Up to **1** audio URL |
+| `images` / `reference_images` | string[] | no | Up to **30** image URLs |
+| `audios` / `reference_audios` | string[] | no | Up to **10** audio URLs |
 | `smart_queue` | bool | no | Default `false`. When `true`, a very low recent success rate keeps the task `queued` until recovery (up to about 2 hours). See [Smart queue](/en/api-reference/common/smart-queue) |
 
 ## Examples
@@ -63,7 +62,7 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
   }'
 ```
 
-### Reference image and video
+### Reference image and audio
 
 ```bash
 curl -X POST 'https://sigrunai.com/v1/videos' \
@@ -71,11 +70,11 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
   -H 'Content-Type: application/json' \
   -d '{
     "model": "sd2.5-1080p",
-    "prompt": "Use the person in the image and the motion in the video for a new garden shot",
+    "prompt": "Use the person in the image and the rhythm of the audio for a new garden shot",
     "aspect_ratio": "9:16",
     "duration": 5,
     "images": ["https://example.com/person.jpg"],
-    "videos": ["https://example.com/motion.mp4"]
+    "audios": ["https://example.com/bgm.mp3"]
   }'
 ```
 
