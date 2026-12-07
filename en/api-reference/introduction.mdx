@@ -18,7 +18,6 @@ Pass the catalog `model_name` from the [model catalog](/en/api-reference/common/
 | Image | `seedream-5.5` | Async; `resolution` (`1K` / `2K`) sets the tier; up to 8 reference images |
 | Image | `muse-image` | Per task; 1 image; up to 10 reference images; ratio optional |
 | Video | `omni` | Omni; fixed 10s, 720p |
-| Video | `seedance2.0-md` | 5 / 10 / 15 seconds |
 | Video | `seedance2.0` | Includes the per-task 480p/720p tiers, the fixed 15s tier, and Mini 720p. Send a previous model name to select one tier |
 | Video | `seedance2.5` | 5–30s; per second; `resolution` `480p` / `720p` / `1080p` sets the price |
 | Video | `seedance2.5-ac` | 4–30s; fixed 720p; per task |
@@ -111,7 +110,7 @@ API paths start with `/v1`. On your own domain, replace the host with the curren
   <Card
     title="Generate videos"
     icon="video"
-    href="/en/api-reference/seedance/md/create"
+    href="/en/api-reference/seedance/25/create"
   >
     Seedance async generation
   </Card>

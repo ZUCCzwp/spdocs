@@ -43,15 +43,16 @@ curl -X POST 'https://sigrunai.com/v1/images' \
   }'
 ```
 
-### 视频示例（Seedance 2.0 MD）
+### 视频示例（Seedance 2.5）
 
 ```bash
 curl -X POST 'https://sigrunai.com/v1/videos' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "seedance2.0-md",
+    "model": "seedance2.5",
     "prompt": "一只猫在草地上奔跑，跟拍镜头",
+    "resolution": "720p",
     "duration": 5,
     "aspect_ratio": "16:9"
   }'
