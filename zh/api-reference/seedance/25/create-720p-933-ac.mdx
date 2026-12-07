@@ -20,7 +20,7 @@ openapi: 'POST /v1/videos'
 | 字段 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `model` | string | 是 | `sd2.5-720p-933-ac` |
-| `prompt` | string | 是 | 最多 **5000** 字符 |
+| `prompt` | string | 是 | 生成描述 |
 | `duration` / `seconds` | int | 否 | **4–30**；默认 4 |
 | `aspect_ratio` / `ratio` | string | 否 | `16:9`、`9:16`、`4:3`、`3:4`、`1:1`；默认 `9:16` |
 | `images` / `reference_images` | string[] | 否 | 参考图，最多 **9** 张 |

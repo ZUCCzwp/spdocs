@@ -18,7 +18,7 @@ openapi: 'POST /v1/videos'
 | 字段 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `model` | string | 是 | `seedance2.5-30s` |
-| `prompt` | string | 是 | 最多 **5000** 字符 |
+| `prompt` | string | 是 | 生成描述 |
 | `aspect_ratio` / `ratio` | string | 否 | 仅 `16:9`、`9:16`；默认 `9:16` |
 | `images` / `reference_images` | string[] | 否 | 参考图，最多 **30** 张 |
 | `videos` / `reference_videos` | string[] | 否 | 参考视频，最多 **10** 个 |

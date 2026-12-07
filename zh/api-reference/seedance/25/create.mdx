@@ -39,7 +39,7 @@ openapi: 'POST /v1/videos'
 | 字段 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `model` | string | 是 | `sd2.5-480p` / `sd2.5-720p` / `sd2.5-1080p` |
-| `prompt` | string | 是 | 生成描述，1–5000 字 |
+| `prompt` | string | 是 | 生成描述 |
 | `duration` / `seconds` | int \| string | 否 | **5–30**；未传时默认 **5**。字符串亦可（如 `"10"`） |
 | `aspect_ratio` / `ratio` | string | 否 | `16:9`、`9:16`、`1:1`、`4:3`、`3:4`；默认 `9:16` |
 | `images` / `reference_images` | string[] | 否 | 参考图 URL，最多 **30** 张 |
