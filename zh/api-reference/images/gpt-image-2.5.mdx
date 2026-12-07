@@ -11,7 +11,7 @@ GPT Image 2 见 [创建 GPT Image 2 任务](/zh/api-reference/images/create)。G
 
 | `model` | 说明 | `resolution` | 计费键 |
 | --- | --- | --- | --- |
-| `gpt-image-2.5` | 文生图；每次 1 张 | `1k` / `4k`（也可用 `1K` / `4K`） | `gpt-image-2.5-1k` / `gpt-image-2.5-4k` |
+| `gpt-image-2.5` | 文生图；每次 1 张 | `1k` / `4k`（也可用 `1K` / `4K`） | `gpt-image-2.5` / `gpt-image-2.5-4k` |
 
 按分辨率对应的计费模型扣费（`per_task`，每次 1 张）。`quality` 只影响生成效果，不改变单价。省略 `resolution` 时按 `1k` 计费。也可以直接把计费键当作 `model`。实际单价以 [模型目录](/zh/api-reference/common/model-catalog) 和创建响应里的 `cost` 为准。
 
@@ -21,7 +21,7 @@ GPT Image 2 见 [创建 GPT Image 2 任务](/zh/api-reference/images/create)。G
 
 | 字段 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `model` | string | 是 | `gpt-image-2.5`，或 `gpt-image-2.5-1k` / `gpt-image-2.5-4k` |
+| `model` | string | 是 | `gpt-image-2.5`，或 `gpt-image-2.5` / `gpt-image-2.5-4k` |
 | `prompt` | string | 是 | 提示词，1–32000 字符 |
 | `resolution` | string | 否 | `1k`（默认）或 `4k` |
 | `quality` | string | 否 | `auto`（默认）、`low`、`medium`、`high`。不改变单价 |
@@ -71,7 +71,7 @@ curl -X POST 'https://sigrunai.com/v1/images' \
     "task_id": "img_xxxxxxxx",
     "status": "queued",
     "progress": 0,
-    "model": "gpt-image-2.5-1k",
+    "model": "gpt-image-2.5",
     "cost": 0.1,
     "result": {}
   }

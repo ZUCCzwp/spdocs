@@ -3,13 +3,13 @@ title: 'Create Omni 10s video'
 openapi: 'POST /v1/videos'
 ---
 
-Create an async **Omni 10s** (`omni-10s`) video task via the unified entry `POST /v1/videos` with `model` set to `omni-10s`. Poll with [Query video task](/en/api-reference/common/query) and read `result.video_url` when completed.
+Create an async **Omni 10s** (`omni`) video task via the unified entry `POST /v1/videos` with `model` set to `omni`. Poll with [Query video task](/en/api-reference/common/query) and read `result.video_url` when completed.
 
 ## Model
 
 | `model` | Alias | Billing key | Duration | Resolution |
 | --- | --- | --- | --- | --- |
-| `omni-10s` | `omni-flash-10s` (normalized to `omni-10s`) | `omni-10s` | Fixed **10** seconds | Fixed **720p** |
+| `omni` | `omni-flash-10s` (normalized to `omni`) | `omni` | Fixed **10** seconds | Fixed **720p** |
 
 Billing is `per_task`. Check the [model catalog](/en/api-reference/common/model-catalog) and the create response `cost` for live prices.
 
@@ -31,7 +31,7 @@ Reference media must be public `https://` URLs.
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
-| `model` | string | yes | `omni-10s` (or alias `omni-flash-10s`) |
+| `model` | string | yes | `omni` (or alias `omni-flash-10s`) |
 | `prompt` | string | yes | Generation prompt; cannot be empty |
 | `aspect_ratio` / `ratio` | string | no | `16:9` or `9:16` only; default `16:9` |
 | `duration` / `seconds` | int \| string | no | Fixed **10**; may be omitted |
@@ -50,7 +50,7 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "omni-10s",
+    "model": "omni",
     "prompt": "A golden retriever running across a sunny meadow, cinematic tracking shot",
     "aspect_ratio": "16:9"
   }'
@@ -63,7 +63,7 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "omni-10s",
+    "model": "omni",
     "prompt": "Smooth push from close-up to wide shot with natural lighting",
     "aspect_ratio": "9:16",
     "first_image": "https://example.com/first.jpg",
@@ -81,7 +81,7 @@ Success response:
     "task_id": "vid_xxxxxxxx",
     "status": "queued",
     "progress": 0,
-    "model": "omni-10s",
+    "model": "omni",
     "cost": 0,
     "result": {}
   }

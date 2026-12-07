@@ -11,12 +11,12 @@ GPT Image 2.5 见 [创建 GPT Image 2.5 任务](/zh/api-reference/images/gpt-ima
 
 | `model` | 说明 | 计费 |
 | --- | --- | --- |
-| `gpt-image-2` | 推荐写法；用 `quality` 选择档位 | 见下 |
-| `gpt-image-2-low` | 低价档 | `per_task` |
-| `gpt-image-2-medium` | 中档 | `per_task` |
-| `gpt-image-2-high` | 高档 | `per_task` |
+| `gpt-image-2 异步` | 推荐写法；用 `quality` 选择档位 | 见下 |
+| `gpt-image-2 异步` | 低价档 | `per_task` |
+| `gpt-image-2 异步` | 中档 | `per_task` |
+| `gpt-image-2 异步` | 高档 | `per_task` |
 
-当 `model` 为 `gpt-image-2` 且 `quality` 为 `low` / `medium` / `high` 时，按对应 `gpt-image-2-*` 计费模型扣费。`quality` 默认 `auto`。
+当 `model` 为 `gpt-image-2 异步` 且 `quality` 为 `low` / `medium` / `high` 时，按对应 `gpt-image-2-*` 计费模型扣费。`quality` 默认 `auto`。
 
 ## 请求参数
 
@@ -39,7 +39,7 @@ curl -X POST 'https://sigrunai.com/v1/images' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "gpt-image-2",
+    "model": "gpt-image-2 异步",
     "prompt": "极简产品静物，白色背景，柔光",
     "quality": "medium",
     "n": 1,
@@ -57,7 +57,7 @@ curl -X POST 'https://sigrunai.com/v1/images' \
     "task_id": "img_xxxxxxxx",
     "status": "queued",
     "progress": 0,
-    "model": "gpt-image-2",
+    "model": "gpt-image-2 异步",
     "cost": 0.2,
     "result": {}
   }

@@ -3,7 +3,7 @@ title: 'Seedance 2.5 Flash AC'
 openapi: 'POST /v1/videos'
 ---
 
-Create a Seedance **2.5 Flash AC** video via `POST /v1/videos` with `model` set to `sd2.5-flash-ac`. Poll [Query video task](/en/api-reference/common/query) for `result.video_url`.
+Create a Seedance **2.5 Flash AC** video via `POST /v1/videos` with `model` set to `seedance2.5-flash-ac`. Poll [Query video task](/en/api-reference/common/query) for `result.video_url`.
 
 Fixed 720p, billed per task (duration only sets the clip length). At least one reference image is required. Text-to-video is not supported. Up to 10 reference videos.
 
@@ -11,7 +11,7 @@ Fixed 720p, billed per task (duration only sets the clip length). At least one r
 
 | `model` | Billing | Duration | Resolution |
 | --- | --- | --- | --- |
-| `sd2.5-flash-ac` | `per_task` | **4–30** seconds | Fixed **720p** |
+| `seedance2.5-flash-ac` | `per_task` | **4–30** seconds | Fixed **720p** |
 
 First and last frames are not supported. `resolution` may be omitted; if sent, it must be `720p`.
 
@@ -19,7 +19,7 @@ First and last frames are not supported. `resolution` may be omitted; if sent, i
 
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
-| `model` | string | yes | `sd2.5-flash-ac` |
+| `model` | string | yes | `seedance2.5-flash-ac` |
 | `prompt` | string | yes | Generation prompt |
 | `duration` / `seconds` | int | no | **4–30**, default 4 |
 | `aspect_ratio` / `ratio` | string | no | `16:9`, `9:16`, `1:1`, `4:3`, `3:4`, `21:9`; default `9:16` |
@@ -37,7 +37,7 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "sd2.5-flash-ac",
+    "model": "seedance2.5-flash-ac",
     "prompt": "A cat running on grass, tracking shot",
     "duration": 8,
     "aspect_ratio": "9:16",

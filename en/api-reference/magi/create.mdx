@@ -3,15 +3,15 @@ title: 'Create a MAGI-2 video'
 openapi: 'POST /v1/videos'
 ---
 
-Create a **MAGI-2** video asynchronously. Use `POST /v1/videos` with a billing key: `magi-2-480p-ac`, `magi-2-720p-ac`, or `magi-2-1080p-ac`. On success you get a `task_id`. Poll [Query video task](/en/api-reference/common/query) and read `result.video_url` when the task completes.
+Create a **MAGI-2** video asynchronously. Use `POST /v1/videos` with a billing key: `magi-2`, `magi-2`, or `magi-2`. On success you get a `task_id`. Poll [Query video task](/en/api-reference/common/query) and read `result.video_url` when the task completes.
 
 ## Models
 
 | `model` | Notes | Duration | Resolution | References |
 | --- | --- | --- | --- | --- |
-| `magi-2-480p-ac` | Billing key: 480p | **4–30** seconds | `480p` | 10 images / 5 videos / 3 audios |
-| `magi-2-720p-ac` | Billing key: 720p | **4–30** seconds | `720p` | 10 images / 5 videos / 3 audios |
-| `magi-2-1080p-ac` | Billing key: 1080p | **4–30** seconds | `1080p` | 10 images / 5 videos / 3 audios |
+| `magi-2` | Billing key: 480p | **4–30** seconds | `480p` | 10 images / 5 videos / 3 audios |
+| `magi-2` | Billing key: 720p | **4–30** seconds | `720p` | 10 images / 5 videos / 3 audios |
+| `magi-2` | Billing key: 1080p | **4–30** seconds | `1080p` | 10 images / 5 videos / 3 audios |
 
 Billing is `per_task`. The charge is the unit price for that resolution. Duration does not multiply the price. Live prices come from the [model catalog](/en/api-reference/common/model-catalog) and the `cost` field on the response.
 
@@ -42,7 +42,7 @@ Reference files must be public URLs.
 
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
-| `model` | string | yes | `magi-2-480p-ac` / `magi-2-720p-ac` / `magi-2-1080p-ac`. `magi-2-ac` or `magi-2` plus `resolution` also works |
+| `model` | string | yes | `magi-2` / `magi-2` / `magi-2`. `magi-2` or `magi-2` plus `resolution` also works |
 | `prompt` | string | yes | 1–20000 characters |
 | `duration` / `seconds` | int \| string | no | **4–30** seconds. Defaults to **5**. A string such as `"5"` is accepted |
 | `aspect_ratio` / `ratio` | string | no | `16:9`, `9:16`, `4:3`, `3:4`, `1:1`, `21:9`. Default `16:9` |
@@ -61,7 +61,7 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "magi-2-1080p-ac",
+    "model": "magi-2",
     "prompt": "A cinematic aerial of a coastal sunset, slow push-in, fine light",
     "aspect_ratio": "16:9",
     "duration": 5
@@ -75,7 +75,7 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "magi-2-480p-ac",
+    "model": "magi-2",
     "prompt": "A cat running across grass, tracking shot",
     "aspect_ratio": "16:9",
     "duration": 5
@@ -89,7 +89,7 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "magi-2-ac",
+    "model": "magi-2",
     "prompt": "The person in the reference image walks down a rainy street",
     "resolution": "720p",
     "aspect_ratio": "21:9",
@@ -100,4 +100,4 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
 
 ## Response
 
-A successful create returns the shared task object (`task_id`, `status`, `cost`, and so on). `data.model` is the billing key, such as `magi-2-1080p-ac`. When the task completes, read `result.video_url` from the query endpoint.
+A successful create returns the shared task object (`task_id`, `status`, `cost`, and so on). `data.model` is the billing key, such as `magi-2`. When the task completes, read `result.video_url` from the query endpoint.

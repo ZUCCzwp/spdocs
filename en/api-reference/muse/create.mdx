@@ -14,13 +14,13 @@ Send `duration` or `seconds` from 1 to 60. The second count selects the billing 
 | Duration | Billing `model` | When duration is omitted |
 | --- | --- | --- |
 | **1–10** s | `muse-video` | **5** s if the requested model is `muse-video` |
-| **11–20** s | `muse-video-20s` | **20** s |
-| **21–30** s | `muse-video-30s` | **30** s |
-| **31–40** s | `muse-video-40s` | **40** s |
-| **41–50** s | `muse-video-50s` | **50** s |
-| **51–60** s | `muse-video-60s` | **60** s |
+| **11–20** s | `muse-video` | **20** s |
+| **21–30** s | `muse-video` | **30** s |
+| **31–40** s | `muse-video` | **40** s |
+| **41–50** s | `muse-video` | **50** s |
+| **51–60** s | `muse-video` | **60** s |
 
-Durations above 60 seconds are rejected. Requesting `muse-video` with `duration` 25 bills `muse-video-30s`. Requesting `muse-video-60s` with `duration` 8 bills `muse-video`.
+Durations above 60 seconds are rejected. Requesting `muse-video` with `duration` 25 bills `muse-video`. Requesting `muse-video` with `duration` 8 bills `muse-video`.
 
 ## Modes
 
@@ -71,7 +71,7 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
   }'
 ```
 
-### 25 seconds (billed as `muse-video-30s`)
+### 25 seconds (billed as `muse-video`)
 
 ```bash
 curl -X POST 'https://sigrunai.com/v1/videos' \
@@ -93,7 +93,7 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "muse-video-20s",
+    "model": "muse-video",
     "prompt": "The person in frame turns and smiles",
     "first_image": "https://example.com/first.png",
     "last_image": "https://example.com/last.png",
@@ -102,7 +102,7 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
   }'
 ```
 
-Omitting `duration` on `muse-video-20s` bills a 20-second job.
+Omitting `duration` on `muse-video` bills a 20-second job.
 
 Example success body:
 

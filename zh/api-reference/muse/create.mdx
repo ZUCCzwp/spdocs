@@ -14,13 +14,13 @@ openapi: 'POST /v1/videos'
 | 时长 | 计费 `model` | 不传时长时 |
 | --- | --- | --- |
 | **1～10** 秒 | `muse-video` | 请求模型为 `muse-video` 时默认 **5** 秒 |
-| **11～20** 秒 | `muse-video-20s` | 默认 **20** 秒 |
-| **21～30** 秒 | `muse-video-30s` | 默认 **30** 秒 |
-| **31～40** 秒 | `muse-video-40s` | 默认 **40** 秒 |
-| **41～50** 秒 | `muse-video-50s` | 默认 **50** 秒 |
-| **51～60** 秒 | `muse-video-60s` | 默认 **60** 秒 |
+| **11～20** 秒 | `muse-video` | 默认 **20** 秒 |
+| **21～30** 秒 | `muse-video` | 默认 **30** 秒 |
+| **31～40** 秒 | `muse-video` | 默认 **40** 秒 |
+| **41～50** 秒 | `muse-video` | 默认 **50** 秒 |
+| **51～60** 秒 | `muse-video` | 默认 **60** 秒 |
 
-超过 60 秒会被拒绝。例如请求 `muse-video` 且 `duration` 为 25，计费模型是 `muse-video-30s`；请求 `muse-video-60s` 且 `duration` 为 8，计费模型是 `muse-video`。
+超过 60 秒会被拒绝。例如请求 `muse-video` 且 `duration` 为 25，计费模型是 `muse-video`；请求 `muse-video` 且 `duration` 为 8，计费模型是 `muse-video`。
 
 ## 模式
 
@@ -71,7 +71,7 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
   }'
 ```
 
-### 25 秒（计费 `muse-video-30s`）
+### 25 秒（计费 `muse-video`）
 
 ```bash
 curl -X POST 'https://sigrunai.com/v1/videos' \
@@ -93,7 +93,7 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "muse-video-20s",
+    "model": "muse-video",
     "prompt": "让画面中的人物转身微笑",
     "first_image": "https://example.com/first.png",
     "last_image": "https://example.com/last.png",
@@ -102,7 +102,7 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
   }'
 ```
 
-未传 `duration` 时，`muse-video-20s` 按 20 秒计费。
+未传 `duration` 时，`muse-video` 按 20 秒计费。
 
 成功响应示例：
 

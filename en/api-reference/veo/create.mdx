@@ -7,13 +7,9 @@ Asynchronously generate **Veo 3.1** videos. Prefer the dedicated endpoint `POST 
 
 ## Models
 
-| `model` | Resolution | Notes |
-| --- | --- | --- |
-| `veo3.1-fast` | `720p` / `1080p` | Fast tier; default model |
-| `veo3.1-lite` | `720p` (passing `1080p` bills as `veo3.1-lite-hd`) | Lite tier |
-| `veo3.1-lite-hd` | `1080p` | Lite HD tier |
+Set `model` to `veo`. Use `resolution` for `720p` or `1080p`. To select Fast, Lite, or Lite HD, you can still send the previous model names veo3.1-fast, veo3.1-lite, and veo3.1-lite-hd.
 
-Billing is `per_task`. See the [model catalog](/en/api-reference/common/model-catalog) and the `cost` field on create for live unit prices. If `model` is omitted, it defaults to `veo3.1-fast`. Legacy aliases such as `veo_3_1_fast` are normalized to the hyphenated form.
+Billing is `per_task`. See the [model catalog](/en/api-reference/common/model-catalog) and the `cost` field on create for live unit prices. If `model` is omitted, it defaults to `veo`.
 
 ## Modes
 
@@ -31,7 +27,7 @@ Reference images and first/last frames **cannot** be combined. If you send a las
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
-| `model` | string | no | See the table above; default `veo3.1-fast` |
+| `model` | string | no | See the table above; default `veo` |
 | `prompt` | string | yes | Generation description |
 | `resolution` | string | no | `720p` (default) or `1080p`; `4k` is not supported |
 | `orientation` | string | no | `landscape` (16:9) or `portrait` (9:16); default `landscape` |
@@ -50,7 +46,7 @@ curl -X POST 'https://sigrunai.com/v1/veo/frames' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "veo3.1-fast",
+    "model": "veo",
     "prompt": "A golden retriever running across a sunny meadow, cinematic tracking shot",
     "resolution": "720p",
     "orientation": "landscape"
@@ -64,7 +60,7 @@ curl -X POST 'https://sigrunai.com/v1/veo/frames' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "veo3.1-fast",
+    "model": "veo",
     "prompt": "Keep subject and style consistent; slow push-in",
     "resolution": "1080p",
     "orientation": "portrait",
@@ -82,7 +78,7 @@ curl -X POST 'https://sigrunai.com/v1/veo/frames' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "veo3.1-lite",
+    "model": "veo",
     "prompt": "Smooth push from close-up to wide shot with natural lighting",
     "resolution": "720p",
     "aspect_ratio": "16:9",
@@ -98,7 +94,7 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "veo3.1-lite-hd",
+    "model": "veo",
     "prompt": "City night timelapse with light trails",
     "resolution": "1080p",
     "aspect_ratio": "16:9"
@@ -115,14 +111,14 @@ Example success response:
     "task_id": "vid_xxxxxxxx",
     "status": "queued",
     "progress": 0,
-    "model": "veo3.1-fast",
+    "model": "veo",
     "cost": 0,
     "result": {}
   }
 }
 ```
 
-`cost` is the points charged for this job. `data.model` is the billing key (e.g. Lite with `1080p` may bill as `veo3.1-lite-hd`).
+`cost` is the points charged for this job. `data.model` is the catalog model name `veo`.
 
 ## Polling
 

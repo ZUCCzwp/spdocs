@@ -11,7 +11,7 @@ For GPT Image 2, see [Create GPT Image 2 task](/en/api-reference/images/create).
 
 | `model` | Notes | `resolution` | Billing key |
 | --- | --- | --- | --- |
-| `gpt-image-2.5` | Text-to-image; 1 image per task | `1k` / `4k` (also `1K` / `4K`) | `gpt-image-2.5-1k` / `gpt-image-2.5-4k` |
+| `gpt-image-2.5` | Text-to-image; 1 image per task | `1k` / `4k` (also `1K` / `4K`) | `gpt-image-2.5` / `gpt-image-2.5-4k` |
 
 Billing uses the resolution key (`per_task`, 1 image). `quality` changes the look only, not the price. Omitting `resolution` bills `1k`. You can also pass a billing key as `model`. Prices come from the [model catalog](/en/api-reference/common/model-catalog) and the `cost` on the create response.
 
@@ -21,7 +21,7 @@ Reference images are not supported.
 
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
-| `model` | string | yes | `gpt-image-2.5`, or `gpt-image-2.5-1k` / `gpt-image-2.5-4k` |
+| `model` | string | yes | `gpt-image-2.5`, or `gpt-image-2.5` / `gpt-image-2.5-4k` |
 | `prompt` | string | yes | 1–32000 characters |
 | `resolution` | string | no | `1k` (default) or `4k` |
 | `quality` | string | no | `auto` (default), `low`, `medium`, `high`. Does not change the price |
@@ -71,7 +71,7 @@ Success response:
     "task_id": "img_xxxxxxxx",
     "status": "queued",
     "progress": 0,
-    "model": "gpt-image-2.5-1k",
+    "model": "gpt-image-2.5",
     "cost": 0.1,
     "result": {}
   }

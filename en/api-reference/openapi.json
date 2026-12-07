@@ -36,7 +36,7 @@
                 "gptImage2": {
                   "summary": "gpt-image-2",
                   "value": {
-                    "model": "gpt-image-2",
+                    "model": "gpt-image-2 异步",
                     "prompt": "Minimal product still life, white background, soft light",
                     "quality": "medium",
                     "n": 1,
@@ -69,7 +69,7 @@
                 "nanoBanana2": {
                   "summary": "nano-banana-2",
                   "value": {
-                    "model": "nano-banana-2",
+                    "model": "nano banana 2",
                     "prompt": "Cinematic sunset over a lake, golden light on distant mountains",
                     "ratio": "16:9",
                     "resolution": "2k"
@@ -78,7 +78,7 @@
                 "nanoBananaPro": {
                   "summary": "nano-banana-pro",
                   "value": {
-                    "model": "nano-banana-pro",
+                    "model": "nano banana pro",
                     "prompt": "Keep the product look, switch to soft studio lighting",
                     "ratio": "1:1",
                     "resolution": "4k",
@@ -158,7 +158,7 @@
     "/v1/models": {
       "get": {
         "summary": "OpenAI model list",
-        "description": "Lists enabled models in the OpenAI GET /v1/models shape. data[].id is the catalog model_name. Requires an API key. New API's Fetch models button calls this URL.",
+        "description": "Lists enabled models in the OpenAI GET /v1/models shape. data[].id is the catalog model_name to send as model. Older model names still work on create. Requires an API key. New API's Fetch models button calls this URL.",
         "operationId": "listModels",
         "tags": ["Models"],
         "responses": {
@@ -189,7 +189,7 @@
                 "example": {
                   "object": "list",
                   "data": [
-                    {"id": "wan3-720p", "object": "model", "created": 0, "owned_by": "sigrunai"}
+                    {"id": "wan3-ac", "object": "model", "created": 0, "owned_by": "sigrunai"}
                   ]
                 }
               }
@@ -216,7 +216,7 @@
                 "omni10s": {
                   "summary": "omni-10s",
                   "value": {
-                    "model": "omni-10s",
+                    "model": "omni",
                     "prompt": "A golden retriever running across a sunny meadow, cinematic tracking shot",
                     "aspect_ratio": "16:9"
                   }
@@ -224,7 +224,7 @@
                 "veo31Fast": {
                   "summary": "veo3.1-fast",
                   "value": {
-                    "model": "veo3.1-fast",
+                    "model": "veo",
                     "prompt": "A golden retriever running across a sunny meadow, cinematic tracking shot",
                     "resolution": "720p",
                     "orientation": "landscape"
@@ -242,7 +242,7 @@
                 "seedance20Ac": {
                   "summary": "sd2-720p-ac",
                   "value": {
-                    "model": "sd2-720p-ac",
+                    "model": "seedance2.0",
                     "prompt": "A cat running on grass, tracking shot",
                     "duration": 8,
                     "aspect_ratio": "9:16"
@@ -251,7 +251,7 @@
                 "seedance20Dl": {
                   "summary": "sd2-720p-dl",
                   "value": {
-                    "model": "sd2-720p-dl",
+                    "model": "seedance2.0",
                     "prompt": "A cat running on grass, tracking shot",
                     "duration": 15,
                     "aspect_ratio": "16:9"
@@ -260,7 +260,7 @@
                 "seedance20Db": {
                   "summary": "sd2-720p-db",
                   "value": {
-                    "model": "sd2-720p-db",
+                    "model": "seedance2.0",
                     "prompt": "A cat running on grass, tracking shot",
                     "duration": 10,
                     "aspect_ratio": "16:9"
@@ -269,7 +269,7 @@
                 "seedance20Mini720p": {
                   "summary": "sd2.0-mini-720p",
                   "value": {
-                    "model": "sd2.0-mini-720p",
+                    "model": "seedance2.0",
                     "prompt": "A cat running on grass, tracking shot",
                     "duration": 8,
                     "aspect_ratio": "16:9"
@@ -278,7 +278,7 @@
                 "sd25": {
                   "summary": "sd2.5-720p",
                   "value": {
-                    "model": "sd2.5-720p",
+                    "model": "seedance2.5",
                     "prompt": "A cat walking through a garden, cinematic",
                     "duration": 8,
                     "aspect_ratio": "16:9"
@@ -287,7 +287,7 @@
                 "seedance720pAc": {
                   "summary": "sd2.5-720p-ac",
                   "value": {
-                    "model": "sd2.5-720p-ac",
+                    "model": "seedance2.5-ac",
                     "prompt": "A cat running on grass, tracking shot",
                     "duration": 8,
                     "aspect_ratio": "9:16"
@@ -296,7 +296,7 @@
                 "seedanceFlashAc": {
                   "summary": "sd2.5-flash-ac",
                   "value": {
-                    "model": "sd2.5-flash-ac",
+                    "model": "seedance2.5-flash-ac",
                     "prompt": "A cat running on grass, tracking shot",
                     "duration": 8,
                     "aspect_ratio": "9:16",
@@ -306,7 +306,7 @@
                 "kling40": {
                   "summary": "kling-4.0",
                   "value": {
-                    "model": "kling-4.0",
+                    "model": "kling",
                     "prompt": "A golden retriever running across a sunny meadow, cinematic tracking shot",
                     "duration": 8,
                     "aspect_ratio": "16:9",
@@ -316,7 +316,7 @@
                 "wan3": {
                   "summary": "wan3-720p",
                   "value": {
-                    "model": "wan3-720p",
+                    "model": "wan3",
                     "prompt": "A rainy neon street, camera pushing slowly forward",
                     "duration": 15,
                     "aspect_ratio": "16:9"
@@ -325,7 +325,7 @@
                 "wan31080p": {
                   "summary": "wan3-1080p",
                   "value": {
-                    "model": "wan3-1080p",
+                    "model": "wan3",
                     "prompt": "The person in the reference image walks down a rainy street",
                     "duration": 15,
                     "aspect_ratio": "9:16",
@@ -335,7 +335,7 @@
                 "wan3480p": {
                   "summary": "wan3-480p",
                   "value": {
-                    "model": "wan3-480p",
+                    "model": "wan3",
                     "prompt": "A cat running on grass, tracking shot",
                     "duration": 15,
                     "aspect_ratio": "16:9"
@@ -344,7 +344,7 @@
                 "wan3ac": {
                   "summary": "wan3-720p-ac",
                   "value": {
-                    "model": "wan3-720p-ac",
+                    "model": "wan3-ac",
                     "prompt": "A neon street after rain, camera pushing slowly forward",
                     "duration": 5,
                     "aspect_ratio": "16:9"
@@ -353,7 +353,7 @@
                 "wan3ac1080p": {
                   "summary": "wan3-1080p-ac",
                   "value": {
-                    "model": "wan3-1080p-ac",
+                    "model": "wan3-ac",
                     "prompt": "The person in the reference image walks down a street after rain",
                     "duration": 5,
                     "aspect_ratio": "9:16",
@@ -363,7 +363,7 @@
                 "magi2": {
                   "summary": "magi-2-1080p-ac",
                   "value": {
-                    "model": "magi-2-1080p-ac",
+                    "model": "magi-2",
                     "prompt": "A cinematic aerial of a coastal sunset, slow push-in",
                     "duration": 5,
                     "aspect_ratio": "21:9"
@@ -456,7 +456,7 @@
                 "textToVideo": {
                   "summary": "Text-to-video",
                   "value": {
-                    "model": "veo3.1-fast",
+                    "model": "veo",
                     "prompt": "A golden retriever running across a sunny meadow, cinematic tracking shot",
                     "resolution": "720p",
                     "orientation": "landscape"
@@ -465,7 +465,7 @@
                 "referenceImages": {
                   "summary": "Reference images",
                   "value": {
-                    "model": "veo3.1-fast",
+                    "model": "veo",
                     "prompt": "Keep subject and style consistent; slow push-in",
                     "resolution": "1080p",
                     "orientation": "portrait",
@@ -478,7 +478,7 @@
                 "firstLastFrames": {
                   "summary": "First / last frames",
                   "value": {
-                    "model": "veo3.1-lite",
+                    "model": "veo",
                     "prompt": "Smooth push from close-up to wide shot",
                     "resolution": "720p",
                     "aspect_ratio": "16:9",
@@ -641,8 +641,8 @@
         "properties": {
           "model": {
             "type": "string",
-            "description": "gpt-image-2 (plus low/medium/high), gpt-image-2.5, gpt-image-2.6-flare / gpt-image-2.6-sunburst, nano-banana-2 / nano-banana-2.1 / nano-banana-pro, seedream-5.5, or muse-image",
-            "example": "nano-banana-2"
+            "description": "Catalog model_name: gpt-image-2 异步, gpt-image-2.5, gpt-image-2.6-flare / gpt-image-2.6-sunburst, nano banana 2 / nano banana 2.1 / nano banana pro, seedream-5.5, or muse-image. Older model names still work.",
+            "example": "nano banana 2"
           },
           "prompt": {
             "type": "string",
@@ -727,8 +727,8 @@
         "properties": {
           "model": {
             "type": "string",
-            "description": "omni-10s, veo3.1-fast, veo3.1-lite, veo3.1-lite-hd, grok-imagine-video-1.5 (and fast/lite), minimax-h3, minimax-h3-max, kling-4.0 / kling-4.0-720p / kling-4.0-1080p,  sd2.5-480p / sd2.5-720p / sd2.5-1080p, seedance2.0-md, sd2-480p-ac, sd2-720p-ac, sd2-720p-dl, sd2-720p-db, sd2.0-mini-720p, sd2.5-720p-ac, sd2.5-flash-ac, wan3-480p / wan3-720p / wan3-1080p, wan3-480p-ac / wan3-720p-ac / wan3-1080p-ac, magi-2-ac / magi-2-480p-ac / magi-2-720p-ac / magi-2-1080p-ac, wan3.0-prime-720p / wan3.0-prime-1080p, or muse-video / muse-video-20s / muse-video-30s / muse-video-40s / muse-video-50s / muse-video-60s",
-            "example": "omni-10s"
+            "description": "Catalog model_name: omni, veo, grok, minimax, kling, seedance2.5, seedance2.0-md, seedance2.0, seedance2.5-ac, seedance2.5-flash-ac, wan3, wan3-ac, magi-2, wan3.0-prime, or muse-video. Use resolution or quality to pick a tier. Older model names still work.",
+            "example": "omni"
           },
           "prompt": {
             "type": "string"

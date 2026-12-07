@@ -7,30 +7,27 @@ description: 'AI Platform OpenAPI 接入说明'
 
 欢迎使用 AI Platform OpenAPI。你可以通过统一的异步接口生成图片与视频，再用 `task_id` 轮询结果。
 
-当前可用模型（以 [模型目录](/zh/api-reference/common/model-catalog) 实时返回为准）：
+当前可用模型以 [模型目录](/zh/api-reference/common/model-catalog) 的 `model_name` 为准。创建任务时 `model` 填这个名字。同一模型的分辨率、质量用 `resolution` 或 `quality` 选择。以前的模型名（如 sd2.5-720p、veo3.1-fast、nanobanana2-2k）仍然可以提交。
 
 | 类型 | `model` | 说明 |
 | --- | --- | --- |
-| 图片 | `gpt-image-2` | 异步生图；可用 `quality` 或 `gpt-image-2-low` / `medium` / `high` 计费档 |
+| 图片 | `gpt-image-2 异步` | 异步生图；用 `quality`（`low` / `medium` / `high`）选择计费档 |
 | 图片 | `gpt-image-2.6-flare` / `gpt-image-2.6-sunburst` | 异步生图；只支持 `1k`；按模型计费，`quality` 不改变单价 |
 | 图片 | `gpt-image-2.5` | 文生图；`resolution` 为 `1k` / `4k` 并按档计费；不支持参考图 |
-| 图片 | `nano-banana-2` / `nano-banana-2.1` / `nano-banana-pro` | 异步生图；用 `resolution` 选择档位并计费 |
+| 图片 | `nano banana 2` / `nano banana 2.1` / `nano banana pro` | 异步生图；用 `resolution` 选择档位并计费 |
 | 图片 | `seedream-5.5` | 异步生图；用 `resolution`（`1K` / `2K`）选择档位并计费；参考图最多 8 张 |
 | 图片 | `muse-image` | 按次；每次 1 张；参考图最多 10 张；比例可省略 |
-| 视频 | `omni-10s` | Omni 10s；固定 10 秒、720p |
+| 视频 | `omni` | Omni；固定 10 秒、720p |
 | 视频 | `seedance2.0-md` | 5 / 10 / 15 秒 |
-| 视频 | `sd2-480p-ac` / `sd2-720p-ac` | 4–15 秒；按次两档 |
-| 视频 | `sd2-720p-dl` | 固定 15 秒；按次 |
-| 视频 | `sd2-720p-db` | 5 / 10 / 15 秒；按次 |
-| 视频 | `sd2.0-mini-720p` | 4–15 秒；固定 720p；按次 |
-| 视频 | `sd2.5-480p` / `sd2.5-720p` / `sd2.5-1080p` | 5–30 秒；按秒；图 30 / 不支持视频 / 音频 10 |
-| 视频 | `sd2.5-720p-ac` | 4–30 秒；固定 720p；按次 |
-| 视频 | `sd2.5-flash-ac` | 4–30 秒；固定 720p；按次；必须 1–10 张参考图；参考视频最多 10；音频最多 5 |
-| 视频 | `wan3-480p` / `wan3-720p` / `wan3-1080p` | 10–30 秒；按秒；图 10 / 视频 5 / 音频 5 |
-| 视频 | `wan3-480p-ac` / `wan3-720p-ac` / `wan3-1080p-ac` | 480p/720p 2–30 秒，1080p 2–24 秒；按次；图 10 / 视频 5 / 音频 5 |
-| 视频 | `magi-2-480p-ac` / `magi-2-720p-ac` / `magi-2-1080p-ac` | 4–30 秒；按次；图 10 / 视频 5 / 音频 3；支持 21:9 |
-| 视频 | `wan3.0-prime-720p` / `wan3.0-prime-1080p` | 720p 10–30 秒 / 1080p 8–30 秒；按秒 |
-| 视频 | `muse-video` / `muse-video-20s` … `muse-video-60s` | 1–60 秒；按时长分档；原生 720p；按次 |
+| 视频 | `seedance2.0` | 含按次的 480p/720p、固定 15 秒、以及 Mini 720p。指定以前的模型名可选中具体一档 |
+| 视频 | `seedance2.5` | 5–30 秒；按秒；用 `resolution`（`480p` / `720p` / `1080p`）计费 |
+| 视频 | `seedance2.5-ac` | 4–30 秒；固定 720p；按次 |
+| 视频 | `seedance2.5-flash-ac` | 4–30 秒；固定 720p；按次；必须 1–10 张参考图；参考视频最多 10；音频最多 5 |
+| 视频 | `wan3` | 10–30 秒；按秒；用 `resolution`（`480p` / `720p` / `1080p`）计费 |
+| 视频 | `wan3-ac` | 480p/720p 2–30 秒，1080p 2–24 秒；按次；用 `resolution` 选择档位 |
+| 视频 | `magi-2` | 4–30 秒；按次；用 `resolution` 选择档位；支持 21:9 |
+| 视频 | `wan3.0-prime` | 720p 10–30 秒 / 1080p 8–30 秒；按秒；用 `resolution` 选择档位 |
+| 视频 | `muse-video` | 1–60 秒；按时长分档；原生 720p；按次 |
 
 ## API 基础地址
 
@@ -53,7 +50,7 @@ https://sigrunai.com
 | 创建图片任务 | `POST /v1/images` |
 | 查询图片任务 | `GET /v1/images/{task_id}` |
 | 创建视频任务 | `POST /v1/videos` |
-| 创建 Omni 10s 视频 | `POST /v1/videos`（`model=omni-10s`） |
+| 创建 Omni 视频 | `POST /v1/videos`（`model=omni`） |
 | 查询视频任务 | `GET /v1/videos/{task_id}` |
 | 智能排队 | 创建时可选 `smart_queue`，见 [智能排队](/zh/api-reference/common/smart-queue) |
 | 上传文件 | `POST /v1/files` |

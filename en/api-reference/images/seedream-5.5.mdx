@@ -11,7 +11,7 @@ For GPT Image 2, see [Create GPT Image 2 task](/en/api-reference/images/create).
 
 | `model` | Notes | `resolution` | Billing keys |
 | --- | --- | --- | --- |
-| `seedream-5.5` | Text-to-image / reference images; 1 image per request | `1K` / `2K` (also `1k` / `2k`) | `seedream-5.5-1k` / `seedream-5.5-2k` |
+| `seedream-5.5` | Text-to-image / reference images; 1 image per request | `1K` / `2K` (also `1k` / `2k`) | `seedream-5.5` / `seedream-5.5` |
 
 Billing is by resolution (`per_task`, 1 image per request). Check [Model catalog](/en/api-reference/common/model-catalog) and the create response `cost` for live prices. You may also pass a billing key as `model`.
 
@@ -19,7 +19,7 @@ Billing is by resolution (`per_task`, 1 image per request). Check [Model catalog
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
-| `model` | string | yes | `seedream-5.5`, or `seedream-5.5-1k` / `seedream-5.5-2k` |
+| `model` | string | yes | `seedream-5.5`, or `seedream-5.5` / `seedream-5.5` |
 | `prompt` | string | conditional | Required for text-to-image; optional when `images` is set. Up to **4000** characters |
 | `n` | int | no | Always **1** |
 | `ratio` | string | no | Aspect ratio; `size` is an alias. Options: `1:1` / `16:9` / `9:16` / `4:3` / `3:4` / `3:2` / `2:3` / `21:9` / `5:4` / `4:5` |
@@ -69,7 +69,7 @@ Success response example:
     "task_id": "img_xxxxxxxx",
     "status": "queued",
     "progress": 0,
-    "model": "seedream-5.5-1k",
+    "model": "seedream-5.5",
     "cost": 0.05,
     "result": {}
   }

@@ -7,30 +7,27 @@ description: 'AI Platform OpenAPI overview'
 
 Use AI Platform OpenAPI to create images and videos asynchronously, then poll with `task_id` until the task completes.
 
-Available models (always check the [model catalog](/en/api-reference/common/model-catalog)):
+Pass the catalog `model_name` from the [model catalog](/en/api-reference/common/model-catalog) as `model`. Use `resolution` or `quality` to pick a tier of the same model. Older model names such as sd2.5-720p, veo3.1-fast, and nanobanana2-2k still work.
 
 | Type | `model` | Notes |
 | --- | --- | --- |
-| Image | `gpt-image-2` | Async; use `quality` or `gpt-image-2-low` / `medium` / `high` for billing tiers |
+| Image | `gpt-image-2 异步` | Async; `quality` `low` / `medium` / `high` selects the billing tier |
 | Image | `gpt-image-2.6-flare` / `gpt-image-2.6-sunburst` | Async; `1k` only; billed by model, `quality` does not change the price |
 | Image | `gpt-image-2.5` | Text-to-image; `resolution` `1k` / `4k` sets the billing tier; no reference images |
-| Image | `nano-banana-2` / `nano-banana-2.1` / `nano-banana-pro` | Async; pick tier via `resolution` for billing |
-| Image | `seedream-5.5` | Async; pick tier via `resolution` (`1K` / `2K`); up to 8 reference images |
+| Image | `nano banana 2` / `nano banana 2.1` / `nano banana pro` | Async; pick the tier with `resolution` |
+| Image | `seedream-5.5` | Async; `resolution` (`1K` / `2K`) sets the tier; up to 8 reference images |
 | Image | `muse-image` | Per task; 1 image; up to 10 reference images; ratio optional |
-| Video | `omni-10s` | Omni 10s; fixed 10s, 720p |
+| Video | `omni` | Omni; fixed 10s, 720p |
 | Video | `seedance2.0-md` | 5 / 10 / 15 seconds |
-| Video | `sd2-480p-ac` / `sd2-720p-ac` | 4–15s; per-task tiers |
-| Video | `sd2-720p-dl` | Fixed 15s; per-task |
-| Video | `sd2-720p-db` | 5 / 10 / 15s; per-task |
-| Video | `sd2.0-mini-720p` | 4–15s; fixed 720p; per task |
-| Video | `sd2.5-480p` / `sd2.5-720p` / `sd2.5-1080p` | 5–30s; per second; 30 images / no videos / 10 audios |
-| Video | `sd2.5-720p-ac` | 4–30s; fixed 720p; per task |
-| Video | `sd2.5-flash-ac` | 4–30s; fixed 720p; per task; 1–10 reference images required; up to 10 reference videos; up to 5 audios |
-| Video | `wan3-480p` / `wan3-720p` / `wan3-1080p` | 10–30s; per second; 10 images / 5 videos / 5 audios |
-| Video | `wan3-480p-ac` / `wan3-720p-ac` / `wan3-1080p-ac` | 480p/720p 2–30s, 1080p 2–24s; per task; 10 images / 5 videos / 5 audios |
-| Video | `magi-2-480p-ac` / `magi-2-720p-ac` / `magi-2-1080p-ac` | 4–30s; per task; 10 images / 5 videos / 3 audios; includes 21:9 |
-| Video | `wan3.0-prime-720p` / `wan3.0-prime-1080p` | 720p 10–30s / 1080p 8–30s; per second |
-| Video | `muse-video` / `muse-video-20s` … `muse-video-60s` | 1–60s; tier follows duration; native 720p; per task |
+| Video | `seedance2.0` | Includes the per-task 480p/720p tiers, the fixed 15s tier, and Mini 720p. Send a previous model name to select one tier |
+| Video | `seedance2.5` | 5–30s; per second; `resolution` `480p` / `720p` / `1080p` sets the price |
+| Video | `seedance2.5-ac` | 4–30s; fixed 720p; per task |
+| Video | `seedance2.5-flash-ac` | 4–30s; fixed 720p; per task; 1–10 reference images required; up to 10 reference videos; up to 5 audios |
+| Video | `wan3` | 10–30s; per second; `resolution` `480p` / `720p` / `1080p` sets the price |
+| Video | `wan3-ac` | 480p/720p 2–30s, 1080p 2–24s; per task; pick the tier with `resolution` |
+| Video | `magi-2` | 4–30s; per task; pick the tier with `resolution`; includes 21:9 |
+| Video | `wan3.0-prime` | 720p 10–30s / 1080p 8–30s; per second; pick the tier with `resolution` |
+| Video | `muse-video` | 1–60s; tier follows duration; native 720p; per task |
 
 ## API base URL
 
@@ -53,7 +50,7 @@ API paths start with `/v1`. On your own domain, replace the host with the curren
 | Create image task | `POST /v1/images` |
 | Query image task | `GET /v1/images/{task_id}` |
 | Create video task | `POST /v1/videos` |
-| Create Omni 10s video | `POST /v1/videos` (`model=omni-10s`) |
+| Create Omni video | `POST /v1/videos` (`model=omni`) |
 | Query video task | `GET /v1/videos/{task_id}` |
 | Smart queue | Optional `smart_queue` on create; see [Smart queue](/en/api-reference/common/smart-queue) |
 | Upload file | `POST /v1/files` |

@@ -3,15 +3,15 @@ title: '创建 Seedance 2.5 视频'
 openapi: 'POST /v1/videos'
 ---
 
-异步生成 **Seedance 2.5** 视频。使用统一入口 `POST /v1/videos`，直接传计费键 `sd2.5-480p` / `sd2.5-720p` / `sd2.5-1080p`。成功返回 `task_id`，用 [查询视频任务](/zh/api-reference/common/query) 轮询，完成后从 `result.video_url` 取片。
+异步生成 **Seedance 2.5** 视频。使用统一入口 `POST /v1/videos`，直接传计费键 `seedance2.5` / `seedance2.5` / `seedance2.5`。成功返回 `task_id`，用 [查询视频任务](/zh/api-reference/common/query) 轮询，完成后从 `result.video_url` 取片。
 
 ## 模型
 
 | `model` | 说明 | 时长 | 分辨率 |
 | --- | --- | --- | --- |
-| `sd2.5-480p` | 计费键：480p | **5–30** 秒 | `480p` |
-| `sd2.5-720p` | 计费键：720p | **5–30** 秒 | `720p` |
-| `sd2.5-1080p` | 计费键：1080p | **5–30** 秒 | `1080p` |
+| `seedance2.5` | 计费键：480p | **5–30** 秒 | `480p` |
+| `seedance2.5` | 计费键：720p | **5–30** 秒 | `720p` |
+| `seedance2.5` | 计费键：1080p | **5–30** 秒 | `1080p` |
 
 计费方式为 `per_second`（按秒）。费用 = 该分辨率单价 × 请求时长。实际单价以 [模型目录](/zh/api-reference/common/model-catalog) 与响应中的 `cost` 为准。
 
@@ -38,7 +38,7 @@ openapi: 'POST /v1/videos'
 
 | 字段 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `model` | string | 是 | `sd2.5-480p` / `sd2.5-720p` / `sd2.5-1080p` |
+| `model` | string | 是 | `seedance2.5` / `seedance2.5` / `seedance2.5` |
 | `prompt` | string | 是 | 生成描述 |
 | `duration` / `seconds` | int \| string | 否 | **5–30**；未传时默认 **5**。字符串亦可（如 `"10"`） |
 | `aspect_ratio` / `ratio` | string | 否 | `16:9`、`9:16`、`1:1`、`4:3`、`3:4`；默认 `9:16` |
@@ -55,7 +55,7 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "sd2.5-720p",
+    "model": "seedance2.5",
     "prompt": "花园里一只猫穿过花丛，电影质感",
     "aspect_ratio": "16:9",
     "duration": 8
@@ -69,7 +69,7 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "sd2.5-1080p",
+    "model": "seedance2.5",
     "prompt": "参考图片中的人物，配上参考音频的节奏，生成花园中的新镜头",
     "aspect_ratio": "9:16",
     "duration": 5,
@@ -80,4 +80,4 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
 
 ## 响应
 
-创建成功后返回统一任务结构（含 `task_id`、`status`、`cost` 等）。`data.model` 为计费键（如 `sd2.5-720p`）。任务完成后通过查询接口读取 `result.video_url`。
+创建成功后返回统一任务结构（含 `task_id`、`status`、`cost` 等）。`data.model` 为计费键（如 `seedance2.5`）。任务完成后通过查询接口读取 `result.video_url`。

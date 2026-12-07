@@ -3,7 +3,7 @@ title: '查询模型目录'
 openapi: 'GET /v1/model/catalog'
 ---
 
-返回当前启用的公开计费模型：`model_name`、展示名、类型、默认单价与计费方式。提交任务前可用本接口确认应传入的 `model`。
+返回当前启用的模型：`model_name`、展示名、类型、默认单价与计费方式。创建任务时把 `model_name` 作为 `model`。同一 `model_name` 下用 `resolution` 或 `quality` 选择档位。以前的模型名仍然可以提交。
 
 <Note>
 本接口返回平台默认单价。若账户配置了专属价，实际扣费以创建/查询响应中的 `cost` 为准。
@@ -13,7 +13,7 @@ openapi: 'GET /v1/model/catalog'
 
 无需 API Key。
 
-New API 等 OpenAI 兼容网关拉模型列表时，用需要 API Key 的 `GET /v1/models`。返回 `{ "object": "list", "data": [{ "id": "wan3-720p", "object": "model", "owned_by": "sigrunai" }] }`。`id` 与本接口的 `model_name` 相同。
+New API 等 OpenAI 兼容网关拉模型列表时，用需要 API Key 的 `GET /v1/models`。返回 `{ "object": "list", "data": [{ "id": "wan3-ac", "object": "model", "owned_by": "sigrunai" }] }`。`id` 与本接口的 `model_name` 相同，也就是创建时要传的 `model`。
 
 ### 查询参数
 
@@ -25,7 +25,7 @@ New API 等 OpenAI 兼容网关拉模型列表时，用需要 API Key 的 `GET /
 
 | 字段 | 类型 | 说明 |
 | :--- | :--- | :--- |
-| `model_name` | string | 创建接口应使用的 `model` |
+| `model_name` | string | 创建接口应使用的 `model`。查询和创建响应里的 `model` 也是这个名字 |
 | `display_name` | string | 展示名称 |
 | `model_type` | string | 如 `images`、`videos` |
 | `price_mode` | string | 如 `per_task`、`per_second` |

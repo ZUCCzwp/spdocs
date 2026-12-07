@@ -11,7 +11,7 @@ GPT Image 2 见 [创建 GPT Image 2 任务](/zh/api-reference/images/create)。G
 
 | `model` | 说明 | `resolution` | 计费键 |
 | --- | --- | --- | --- |
-| `seedream-5.5` | 文生 / 参考图；每次 1 张 | `1K` / `2K`（也可用 `1k` / `2k`） | `seedream-5.5-1k` / `seedream-5.5-2k` |
+| `seedream-5.5` | 文生 / 参考图；每次 1 张 | `1K` / `2K`（也可用 `1k` / `2k`） | `seedream-5.5` / `seedream-5.5` |
 
 按分辨率对应的计费模型扣费（`per_task`，每次 1 张）。实际单价以 [模型目录](/zh/api-reference/common/model-catalog) 与创建响应中的 `cost` 为准。也可直接传计费键作为 `model`。
 
@@ -19,7 +19,7 @@ GPT Image 2 见 [创建 GPT Image 2 任务](/zh/api-reference/images/create)。G
 
 | 字段 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `model` | string | 是 | `seedream-5.5`，或 `seedream-5.5-1k` / `seedream-5.5-2k` |
+| `model` | string | 是 | `seedream-5.5`，或 `seedream-5.5` / `seedream-5.5` |
 | `prompt` | string | 条件 | 文生图必填；有参考图时可为空。最长 **4000** 字符 |
 | `n` | int | 否 | 固定 **1** |
 | `ratio` | string | 否 | 画面比例；也可用 `size`。可选：`1:1` / `16:9` / `9:16` / `4:3` / `3:4` / `3:2` / `2:3` / `21:9` / `5:4` / `4:5` |
@@ -69,7 +69,7 @@ curl -X POST 'https://sigrunai.com/v1/images' \
     "task_id": "img_xxxxxxxx",
     "status": "queued",
     "progress": 0,
-    "model": "seedream-5.5-1k",
+    "model": "seedream-5.5",
     "cost": 0.05,
     "result": {}
   }

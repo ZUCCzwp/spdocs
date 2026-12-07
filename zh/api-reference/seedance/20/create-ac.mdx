@@ -3,7 +3,7 @@ title: '创建 Seedance 2.0 AC 视频'
 openapi: 'POST /v1/videos'
 ---
 
-创建 Seedance **2.0 AC** 视频任务。路径为统一的 `POST /v1/videos`，按分辨率选择 `sd2-480p-ac` 或 `sd2-720p-ac`。完成后从 [查询视频任务](/zh/api-reference/common/query) 的 `result.video_url` 取片。
+创建 Seedance **2.0 AC** 视频任务。路径为统一的 `POST /v1/videos`，按分辨率选择 `seedance2.0` 或 `seedance2.0`。完成后从 [查询视频任务](/zh/api-reference/common/query) 的 `result.video_url` 取片。
 
 按次计费（时长只影响成片秒数，不参与乘价）。
 
@@ -11,8 +11,8 @@ openapi: 'POST /v1/videos'
 
 | `model` | 计费 | 时长 | 分辨率 |
 | --- | --- | --- | --- |
-| `sd2-480p-ac` | `per_task`（按次） | **4–15** 秒 | 固定 **480p** |
-| `sd2-720p-ac` | `per_task`（按次） | **4–15** 秒 | 固定 **720p** |
+| `seedance2.0` | `per_task`（按次） | **4–15** 秒 | 固定 **480p** |
+| `seedance2.0` | `per_task`（按次） | **4–15** 秒 | 固定 **720p** |
 
 不支持首尾帧。
 
@@ -20,7 +20,7 @@ openapi: 'POST /v1/videos'
 
 | 字段 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `model` | string | 是 | `sd2-480p-ac` 或 `sd2-720p-ac` |
+| `model` | string | 是 | `seedance2.0` 或 `seedance2.0` |
 | `prompt` | string | 是 | 最多 **5000** 字符 |
 | `duration` / `seconds` | int | 否 | **4–15**；默认 5 |
 | `aspect_ratio` / `ratio` | string | 否 | 仅 `16:9`、`9:16`；默认 `9:16` |
@@ -38,7 +38,7 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "sd2-720p-ac",
+    "model": "seedance2.0",
     "prompt": "一只猫在草地上奔跑，跟拍镜头",
     "duration": 8,
     "aspect_ratio": "9:16",

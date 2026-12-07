@@ -9,9 +9,9 @@ Create async **Grok Imagine Video 1.5** jobs via the shared `POST /v1/videos` en
 
 | `model` | Capabilities | Duration | Resolution |
 | --- | --- | --- | --- |
-| `grok-imagine-video-1.5` | Text-to-video; first / first-last frames; up to **7** reference images | **4–15** s | **720p** |
-| `grok-imagine-video-1.5-fast` | Text-to-video; single first frame (up to 15s); multi-ref (max **10** s) | **4–15** s (multi-ref ≤10s) | **720p** |
-| `grok-imagine-video-1.5-lite` | Text-to-video; single first frame; **no** multi-ref or last frame | **4–15** s | **720p** |
+| `grok` | Text-to-video; first / first-last frames; up to **7** reference images | **4–15** s | **720p** |
+| `grok` | Text-to-video; single first frame (up to 15s); multi-ref (max **10** s) | **4–15** s (multi-ref ≤10s) | **720p** |
+| `grok` | Text-to-video; single first frame; **no** multi-ref or last frame | **4–15** s | **720p** |
 
 Billing is `per_task` (flat per job; duration only controls clip length, not the multiplier). See the [model catalog](/en/api-reference/common/model-catalog) and the create response `cost` for live prices.
 
@@ -51,7 +51,7 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "grok-imagine-video-1.5",
+    "model": "grok",
     "prompt": "A cinematic ad for a futuristic tech product",
     "aspect_ratio": "16:9",
     "resolution": "720p",
@@ -66,7 +66,7 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "grok-imagine-video-1.5",
+    "model": "grok",
     "prompt": "Smooth, continuous transition between the two shots",
     "aspect_ratio": "21:9",
     "resolution": "720p",
@@ -84,7 +84,7 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "grok-imagine-video-1.5-fast",
+    "model": "grok",
     "prompt": "Combine product and scene references into an ad",
     "aspect_ratio": "16:9",
     "resolution": "720p",
@@ -106,7 +106,7 @@ Success response example:
     "task_id": "vid_xxxxxxxx",
     "status": "queued",
     "progress": 0,
-    "model": "grok-imagine-video-1.5",
+    "model": "grok",
     "cost": 0,
     "result": {}
   }

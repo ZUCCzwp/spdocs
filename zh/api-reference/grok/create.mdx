@@ -9,9 +9,9 @@ openapi: 'POST /v1/videos'
 
 | `model` | 能力 | 时长 | 分辨率 |
 | --- | --- | --- | --- |
-| `grok-imagine-video-1.5` | 文生；首帧 / 首尾帧；参考图最多 **7** 张 | **4～15** 秒 | **720p** |
-| `grok-imagine-video-1.5-fast` | 文生；单张首帧（最长 15s）；多图参考（最长 **10** s） | **4～15** 秒（多图参考 ≤10s） | **720p** |
-| `grok-imagine-video-1.5-lite` | 文生；单张首帧；**不支持**多图与尾帧 | **4～15** 秒 | **720p** |
+| `grok` | 文生；首帧 / 首尾帧；参考图最多 **7** 张 | **4～15** 秒 | **720p** |
+| `grok` | 文生；单张首帧（最长 15s）；多图参考（最长 **10** s） | **4～15** 秒（多图参考 ≤10s） | **720p** |
+| `grok` | 文生；单张首帧；**不支持**多图与尾帧 | **4～15** 秒 | **720p** |
 
 计费方式为 `per_task`（按次；时长仅控制成片秒数，不参与乘价）。实际单价以 [模型目录](/zh/api-reference/common/model-catalog) 与创建响应中的 `cost` 为准。
 
@@ -51,7 +51,7 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "grok-imagine-video-1.5",
+    "model": "grok",
     "prompt": "一支具有电影质感的未来科技产品广告",
     "aspect_ratio": "16:9",
     "resolution": "720p",
@@ -66,7 +66,7 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "grok-imagine-video-1.5",
+    "model": "grok",
     "prompt": "让两个画面之间自然、连贯地过渡",
     "aspect_ratio": "21:9",
     "resolution": "720p",
@@ -84,7 +84,7 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "grok-imagine-video-1.5-fast",
+    "model": "grok",
     "prompt": "综合参考图中的产品和场景生成广告",
     "aspect_ratio": "16:9",
     "resolution": "720p",
@@ -106,7 +106,7 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
     "task_id": "vid_xxxxxxxx",
     "status": "queued",
     "progress": 0,
-    "model": "grok-imagine-video-1.5",
+    "model": "grok",
     "cost": 0,
     "result": {}
   }

@@ -3,13 +3,13 @@ title: '创建 Omni 10s 视频'
 openapi: 'POST /v1/videos'
 ---
 
-创建 **Omni 10s**（`omni-10s`）异步视频任务。使用统一入口 `POST /v1/videos`，并设置 `model` 为 `omni-10s`。成功后返回 `task_id`，用 [查询视频任务](/zh/api-reference/common/query) 轮询，完成后从 `result.video_url` 取片。
+创建 **Omni 10s**（`omni`）异步视频任务。使用统一入口 `POST /v1/videos`，并设置 `model` 为 `omni`。成功后返回 `task_id`，用 [查询视频任务](/zh/api-reference/common/query) 轮询，完成后从 `result.video_url` 取片。
 
 ## 模型
 
 | `model` | 别名 | 计费键 | 时长 | 分辨率 |
 | --- | --- | --- | --- | --- |
-| `omni-10s` | `omni-flash-10s`（会规范为 `omni-10s`） | `omni-10s` | 固定 **10** 秒 | 固定 **720p** |
+| `omni` | `omni-flash-10s`（会规范为 `omni`） | `omni` | 固定 **10** 秒 | 固定 **720p** |
 
 计费方式为 `per_task`（按次）。实际单价以 [模型目录](/zh/api-reference/common/model-catalog) 与创建响应中的 `cost` 为准。
 
@@ -31,7 +31,7 @@ openapi: 'POST /v1/videos'
 
 | 字段 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `model` | string | 是 | `omni-10s`（或别名 `omni-flash-10s`） |
+| `model` | string | 是 | `omni`（或别名 `omni-flash-10s`） |
 | `prompt` | string | 是 | 生成描述，不能为空 |
 | `aspect_ratio` / `ratio` | string | 否 | 仅 `16:9`、`9:16`；默认 `16:9` |
 | `duration` / `seconds` | int \| string | 否 | 固定 **10**；省略亦可 |
@@ -50,7 +50,7 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "omni-10s",
+    "model": "omni",
     "prompt": "一只金毛犬在阳光下的草地奔跑，电影感跟拍",
     "aspect_ratio": "16:9"
   }'
@@ -63,7 +63,7 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "omni-10s",
+    "model": "omni",
     "prompt": "镜头从近景平滑推到远景，光影自然过渡",
     "aspect_ratio": "9:16",
     "first_image": "https://example.com/first.jpg",
@@ -81,7 +81,7 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
     "task_id": "vid_xxxxxxxx",
     "status": "queued",
     "progress": 0,
-    "model": "omni-10s",
+    "model": "omni",
     "cost": 0,
     "result": {}
   }

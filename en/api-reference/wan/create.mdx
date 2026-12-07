@@ -3,15 +3,15 @@ title: 'Create a Wan 3 video'
 openapi: 'POST /v1/videos'
 ---
 
-Create a **Wan 3** video asynchronously. Use `POST /v1/videos` with a billing key: `wan3-480p`, `wan3-720p`, or `wan3-1080p`. On success you get a `task_id`. Poll [Query video task](/en/api-reference/common/query) and read `result.video_url` when the task completes.
+Create a **Wan 3** video asynchronously. Use `POST /v1/videos` with a billing key: `wan3`, `wan3`, or `wan3`. On success you get a `task_id`. Poll [Query video task](/en/api-reference/common/query) and read `result.video_url` when the task completes.
 
 ## Models
 
 | `model` | Notes | Duration | Resolution | References |
 | --- | --- | --- | --- | --- |
-| `wan3-480p` | Billing key: 480p | **10–30** seconds | `480p` | 10 images / 5 videos / 5 audios |
-| `wan3-720p` | Billing key: 720p | **10–30** seconds | `720p` | 10 images / 5 videos / 5 audios |
-| `wan3-1080p` | Billing key: 1080p | **10–30** seconds | `1080p` | 10 images / 5 videos / 5 audios |
+| `wan3` | Billing key: 480p | **10–30** seconds | `480p` | 10 images / 5 videos / 5 audios |
+| `wan3` | Billing key: 720p | **10–30** seconds | `720p` | 10 images / 5 videos / 5 audios |
+| `wan3` | Billing key: 1080p | **10–30** seconds | `1080p` | 10 images / 5 videos / 5 audios |
 
 Billing mode is `per_second`. Cost = the resolution unit price × requested seconds. Live prices come from the [model catalog](/en/api-reference/common/model-catalog) and the `cost` field on the response.
 
@@ -40,7 +40,7 @@ Reference files must be public URLs.
 
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
-| `model` | string | yes | `wan3-480p` / `wan3-720p` / `wan3-1080p`. `wan3` plus `resolution` also works |
+| `model` | string | yes | `wan3` / `wan3` / `wan3`. `wan3` plus `resolution` also works |
 | `prompt` | string | yes | 1–10000 characters |
 | `duration` / `seconds` | int \| string | no | **10–30**. Omitted duration defaults to **15**. Strings such as `"15"` are accepted |
 | `aspect_ratio` / `ratio` | string | no | `16:9`, `9:16`, `4:3`, `3:4`, `1:1`. Default `16:9` |
@@ -59,7 +59,7 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "wan3-720p",
+    "model": "wan3",
     "prompt": "A rainy neon street, camera pushing slowly forward",
     "aspect_ratio": "16:9",
     "duration": 15
@@ -73,7 +73,7 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "wan3-480p",
+    "model": "wan3",
     "prompt": "A cat running across grass, tracking shot",
     "aspect_ratio": "16:9",
     "duration": 15
@@ -87,7 +87,7 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "wan3-1080p",
+    "model": "wan3",
     "prompt": "The person in the reference image walks down a rainy street",
     "aspect_ratio": "9:16",
     "duration": 15,
@@ -97,4 +97,4 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
 
 ## Response
 
-Create returns the shared task payload (`task_id`, `status`, `cost`, …). `data.model` is the billing key (for example `wan3-720p`). Poll the query endpoint for `result.video_url`.
+Create returns the shared task payload (`task_id`, `status`, `cost`, …). `data.model` is the billing key (for example `wan3`). Poll the query endpoint for `result.video_url`.

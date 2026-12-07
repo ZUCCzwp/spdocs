@@ -3,7 +3,7 @@ title: 'Model catalog'
 openapi: 'GET /v1/model/catalog'
 ---
 
-Lists enabled public billing models: `model_name`, display name, type, default unit price, and pricing mode. Use it to confirm which `model` values you can pass.
+Lists enabled models: `model_name`, display name, type, default unit price, and pricing mode. Pass `model_name` as `model` when you create a task. Use `resolution` or `quality` to choose a tier of that model. Older model names still work.
 
 <Note>
 Prices here are platform defaults. If your account has a custom price, reconcile with `cost` on create/query responses.
@@ -13,7 +13,7 @@ Prices here are platform defaults. If your account has a custom price, reconcile
 
 No API key required.
 
-OpenAI-compatible gateways such as New API fetch models with `GET /v1/models`, which requires an API key. The body is `{ "object": "list", "data": [{ "id": "wan3-720p", "object": "model", "owned_by": "sigrunai" }] }`. `id` matches `model_name` from this catalog.
+OpenAI-compatible gateways such as New API fetch models with `GET /v1/models`, which requires an API key. The body is `{ "object": "list", "data": [{ "id": "wan3-ac", "object": "model", "owned_by": "sigrunai" }] }`. `id` is the catalog `model_name`, and that is the `model` you send when creating a task.
 
 ### Query parameters
 
@@ -25,7 +25,7 @@ OpenAI-compatible gateways such as New API fetch models with `GET /v1/models`, w
 
 | Field | Type | Description |
 | :--- | :--- | :--- |
-| `model_name` | string | Value for the create `model` field |
+| `model_name` | string | Value for the create `model` field. Create and query responses return this same name |
 | `display_name` | string | Display name |
 | `model_type` | string | e.g. `images`, `videos` |
 | `price_mode` | string | e.g. `per_task`, `per_second` |
