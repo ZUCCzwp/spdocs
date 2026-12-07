@@ -3,7 +3,7 @@ title: 'Seedance 2.0 Mini 720p'
 openapi: 'POST /v1/videos'
 ---
 
-Create a Seedance **2.0 Mini 720p** video via `POST /v1/videos` with `model` set to `seedance2.0`. Poll [Query video task](/en/api-reference/common/query) for `result.video_url`.
+Create a Seedance **2.0 Mini 720p** video via `POST /v1/videos` with `model` set to `seedance2.0-mini-ac`. Poll [Query video task](/en/api-reference/common/query) for `result.video_url`.
 
 Billed per task (duration only controls clip length, not the price).
 
@@ -11,7 +11,7 @@ Billed per task (duration only controls clip length, not the price).
 
 | `model` | Billing | Duration | Resolution |
 | --- | --- | --- | --- |
-| `seedance2.0` | `per_task` | **4–15** seconds | Fixed **720p** |
+| `seedance2.0-mini-ac` | `per_task` | **4–15** seconds | Fixed **720p** |
 
 Reference videos and first/last frames are not supported.
 
@@ -19,7 +19,7 @@ Reference videos and first/last frames are not supported.
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
-| `model` | string | yes | `seedance2.0` |
+| `model` | string | yes | `seedance2.0-mini-ac` |
 | `prompt` | string | yes | Up to **5000** characters |
 | `duration` / `seconds` | int | no | **4–15**; default 5 |
 | `aspect_ratio` / `ratio` | string | no | `21:9` / `16:9` / `4:3` / `1:1` / `3:4` / `9:16`; default `9:16` |
@@ -36,7 +36,7 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "seedance2.0",
+    "model": "seedance2.0-mini-ac",
     "prompt": "A cat running across a lawn, tracking shot",
     "duration": 8,
     "aspect_ratio": "16:9",

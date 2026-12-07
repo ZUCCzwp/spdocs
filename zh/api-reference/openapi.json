@@ -258,9 +258,9 @@
                   }
                 },
                 "seedance20Mini720p": {
-                  "summary": "sd2.0-mini-720p",
+                  "summary": "seedance2.0-mini-ac",
                   "value": {
-                    "model": "seedance2.0",
+                    "model": "seedance2.0-mini-ac",
                     "prompt": "一只猫在草地上奔跑，跟拍镜头",
                     "duration": 8,
                     "aspect_ratio": "16:9"
@@ -718,7 +718,7 @@
         "properties": {
           "model": {
             "type": "string",
-            "description": "目录 model_name：omni、veo、grok、minimax、kling、seedance2.5、seedance2.0、seedance2.5-ac、seedance2.5-flash-ac、wan3、wan3-ac、magi-2、wan3.0-prime，或 muse-video。用 resolution 或 quality 选择档位。以前的模型名仍可提交。",
+            "description": "目录 model_name：omni、veo、grok、minimax、kling、seedance2.5、seedance2.0、seedance2.0-mini-ac、seedance2.5-ac、seedance2.5-flash-ac、wan3、wan3-ac、magi-2、wan3.0-prime，或 muse-video。用 resolution 或 quality 选择档位。以前的模型名仍可提交。",
             "example": "omni"
           },
           "prompt": {
@@ -733,7 +733,7 @@
                 "type": "string"
               }
             ],
-            "description": "omni-10s：固定 10；sd2-*-ac：4–15；sd2-720p-dl：固定 15；sd2-720p-db：5/10/15；sd2.0-mini-720p：4–15；sd2.5-480p / sd2.5-720p / sd2.5-1080p：5–30；sd2.5-720p-ac、sd2.5-flash-ac：4–30；wan3-480p / wan3-720p / wan3-1080p：10–30；wan3-480p-ac / wan3-720p-ac：2–30；wan3-1080p-ac：2–24；magi-2-480p-ac / magi-2-720p-ac / magi-2-1080p-ac：4–30；wan3.0-prime-720p：10–30；wan3.0-prime-1080p：8–30；Muse Video：1–60，按时长落到 muse-video（1–10，省略时 5 秒）或 muse-video-20s … muse-video-60s"
+            "description": "omni-10s：固定 10；sd2-*-ac：4–15；sd2-720p-dl：固定 15；sd2-720p-db：5/10/15；seedance2.0-mini-ac：4–15；sd2.5-480p / sd2.5-720p / sd2.5-1080p：5–30；sd2.5-720p-ac、sd2.5-flash-ac：4–30；wan3-480p / wan3-720p / wan3-1080p：10–30；wan3-480p-ac / wan3-720p-ac：2–30；wan3-1080p-ac：2–24；magi-2-480p-ac / magi-2-720p-ac / magi-2-1080p-ac：4–30；wan3.0-prime-720p：10–30；wan3.0-prime-1080p：8–30；Muse Video：1–60，按时长落到 muse-video（1–10，省略时 5 秒）或 muse-video-20s … muse-video-60s"
           },
           "seconds": {
             "oneOf": [
