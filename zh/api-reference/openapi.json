@@ -36,7 +36,7 @@
                 "gptImage2": {
                   "summary": "gpt-image-2",
                   "value": {
-                    "model": "gpt-image-2 异步",
+                    "model": "gpt-image-2",
                     "prompt": "极简产品静物，白色背景，柔光",
                     "quality": "medium",
                     "n": 1,
@@ -632,7 +632,7 @@
         "properties": {
           "model": {
             "type": "string",
-            "description": "目录 model_name：gpt-image-2 异步、gpt-image-2.5、gpt-image-2.6-flare / gpt-image-2.6-sunburst、nano banana 2 / nano banana 2.1 / nano banana pro、seedream-5.5，或 muse-image。以前的模型名仍可提交。",
+            "description": "目录 model_name：gpt-image-2、gpt-image-2.5、gpt-image-2.6-flare / gpt-image-2.6-sunburst、nano banana 2 / nano banana 2.1 / nano banana pro、seedream-5.5，或 muse-image。以前的模型名仍可提交。",
             "example": "nano banana 2"
           },
           "prompt": {

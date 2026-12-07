@@ -36,7 +36,7 @@
                 "gptImage2": {
                   "summary": "gpt-image-2",
                   "value": {
-                    "model": "gpt-image-2 异步",
+                    "model": "gpt-image-2",
                     "prompt": "Minimal product still life, white background, soft light",
                     "quality": "medium",
                     "n": 1,
@@ -632,7 +632,7 @@
         "properties": {
           "model": {
             "type": "string",
-            "description": "Catalog model_name: gpt-image-2 异步, gpt-image-2.5, gpt-image-2.6-flare / gpt-image-2.6-sunburst, nano banana 2 / nano banana 2.1 / nano banana pro, seedream-5.5, or muse-image. Older model names still work.",
+            "description": "Catalog model_name: gpt-image-2, gpt-image-2.5, gpt-image-2.6-flare / gpt-image-2.6-sunburst, nano banana 2 / nano banana 2.1 / nano banana pro, seedream-5.5, or muse-image. Older model names still work.",
             "example": "nano banana 2"
           },
           "prompt": {

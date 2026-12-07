@@ -11,12 +11,12 @@ For GPT Image 2.5, see [Create GPT Image 2.5 task](/en/api-reference/images/gpt-
 
 | `model` | Notes | Billing |
 | --- | --- | --- |
-| `gpt-image-2 异步` | Preferred; pick tier via `quality` | see below |
-| `gpt-image-2 异步` | Low tier | `per_task` |
-| `gpt-image-2 异步` | Medium tier | `per_task` |
-| `gpt-image-2 异步` | High tier | `per_task` |
+| `gpt-image-2` | Preferred; pick tier via `quality` | see below |
+| `gpt-image-2-low` | Low tier | `per_task` |
+| `gpt-image-2-medium` | Medium tier | `per_task` |
+| `gpt-image-2-high` | High tier | `per_task` |
 
-If `model` is `gpt-image-2 异步` and `quality` is `low` / `medium` / `high`, billing uses the matching `gpt-image-2-*` model. Default `quality` is `auto`.
+If `model` is `gpt-image-2` and `quality` is `low` / `medium` / `high`, billing uses the matching `gpt-image-2-*` model. Default `quality` is `auto`.
 
 ## Request body
 
@@ -39,7 +39,7 @@ curl -X POST 'https://sigrunai.com/v1/images' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "gpt-image-2 异步",
+    "model": "gpt-image-2",
     "prompt": "Minimal product still life, white background, soft light",
     "quality": "medium",
     "n": 1,
@@ -57,7 +57,7 @@ Success response:
     "task_id": "img_xxxxxxxx",
     "status": "queued",
     "progress": 0,
-    "model": "gpt-image-2 异步",
+    "model": "gpt-image-2",
     "cost": 0.2,
     "result": {}
   }
