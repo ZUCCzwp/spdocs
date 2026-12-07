@@ -302,7 +302,7 @@
                     "aspect_ratio": "9:16",
                     "images": ["https://example.com/cat.png"]
                   }
-                }
+                },
                 "kling40": {
                   "summary": "kling-4.0",
                   "value": {
