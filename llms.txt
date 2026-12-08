@@ -40,7 +40,7 @@ Auth: Authorization: Bearer <API Key>
 - [Query image](/en/api-reference/images/query.mdx)
 - [Query video](/en/api-reference/common/query.mdx)
 - [Omni 10s](/en/api-reference/gemini-omni/create.mdx): POST /v1/videos · model omni-10s
-- [Seedance 2.0 AC](/en/api-reference/seedance/20/create-ac.mdx)
+- [Seedance 2.0 AC](/en/api-reference/seedance/20/create-ac.mdx): POST /v1/videos · model sd2-480p-ac / sd2-720p-ac
 - [Seedance 2.0 DL](/en/api-reference/seedance/20/create-dl.mdx): POST /v1/videos · model sd2-720p-dl
 - [Seedance 2.0 DB](/en/api-reference/seedance/20/create-db.mdx): POST /v1/videos · model sd2-720p-db
 - [Seedance 2.0 Mini 720p](/en/api-reference/seedance/20/create-mini-720p.mdx): POST /v1/videos · model seedance2.0-mini-ac

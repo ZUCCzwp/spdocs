@@ -233,7 +233,7 @@
                 "seedance20Ac": {
                   "summary": "sd2-720p-ac",
                   "value": {
-                    "model": "seedance2.0",
+                    "model": "sd2-720p-ac",
                     "prompt": "一只猫在草地上奔跑，跟拍镜头",
                     "duration": 8,
                     "aspect_ratio": "9:16"
@@ -242,7 +242,7 @@
                 "seedance20Dl": {
                   "summary": "sd2-720p-dl",
                   "value": {
-                    "model": "seedance2.0",
+                    "model": "sd2-720p-dl",
                     "prompt": "一只猫在草地上奔跑，跟拍镜头",
                     "duration": 15,
                     "aspect_ratio": "16:9"
@@ -251,7 +251,7 @@
                 "seedance20Db": {
                   "summary": "sd2-720p-db",
                   "value": {
-                    "model": "seedance2.0",
+                    "model": "sd2-720p-db",
                     "prompt": "一只猫在草地上奔跑，跟拍镜头",
                     "duration": 10,
                     "aspect_ratio": "16:9"
@@ -718,7 +718,7 @@
         "properties": {
           "model": {
             "type": "string",
-            "description": "目录 model_name：omni、veo、grok、minimax、kling、seedance2.5、seedance2.0、seedance2.0-mini-ac、seedance2.5-ac、seedance2.5-flash-ac、wan3、wan3-ac、magi-2、wan3.0-prime，或 muse-video。用 resolution 或 quality 选择档位。以前的模型名仍可提交。",
+            "description": "目录 model_name：omni、veo、grok、minimax、kling、seedance2.5、sd2-480p-ac、sd2-720p-ac、sd2-720p-dl、sd2-720p-db、seedance2.0-mini-ac、seedance2.5-ac、seedance2.5-flash-ac、wan3、wan3-ac、magi-2、wan3.0-prime，或 muse-video。用 resolution 或 quality 选择档位。以前的模型名仍可提交。",
             "example": "omni"
           },
           "prompt": {
