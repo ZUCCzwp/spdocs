@@ -36,7 +36,7 @@ openapi: 'POST /v1/videos'
 
 | 字段 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `model` | string | 是 | 上表任一档。下划线写法如 `muse_video_20s` 也可 |
+| `model` | string | 是 | 上表任一档。`muse-video-10s` 等同 `muse-video`（1～10 秒）。下划线写法如 `muse_video_20s` 也可 |
 | `prompt` | string | 是 | 整段视频的主体、动作和氛围，1～4000 字 |
 | `duration` / `seconds` | int \| string | 否 | **1～60**。不传时按上表默认。字符串亦可（如 `"25"`） |
 | `aspect_ratio` / `ratio` | string | 否 | `16:9`、`9:16`、`1:1`、`4:3`、`3:4`；默认 `16:9` |

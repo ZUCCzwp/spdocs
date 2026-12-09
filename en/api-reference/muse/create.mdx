@@ -36,7 +36,7 @@ Frames and reference images can be used together. A last frame requires a first 
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
-| `model` | string | yes | Any tier in the table. Underscore forms such as `muse_video_20s` are accepted |
+| `model` | string | yes | Any tier in the table. `muse-video-10s` is the same as `muse-video` (1–10 s). Underscore forms such as `muse_video_20s` are accepted |
 | `prompt` | string | yes | Subject, action, and mood for the whole clip, 1–4000 characters |
 | `duration` / `seconds` | int \| string | no | **1–60**. Defaults are in the table. String form is allowed (for example `"25"`) |
 | `aspect_ratio` / `ratio` | string | no | `16:9`, `9:16`, `1:1`, `4:3`, `3:4`; default `16:9` |
