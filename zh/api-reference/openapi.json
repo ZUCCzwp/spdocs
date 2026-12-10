@@ -718,7 +718,7 @@
         "properties": {
           "model": {
             "type": "string",
-            "description": "目录 model_name：omni、veo、grok、minimax、kling、seedance2.5、sd2-480p-ac、sd2-720p-ac、sd2-720p-dl、sd2-720p-db、seedance2.0-mini-ac、seedance2.5-ac、seedance2.5-flash-ac、wan3、wan3-ac、magi-2、wan3.0-prime，或 muse-video。用 resolution 或 quality 选择档位。以前的模型名仍可提交。",
+            "description": "目录 model_name：omni、veo、grok、minimax-h3、minimax-h3-max、kling、seedance2.5、sd2-480p-ac、sd2-720p-ac、sd2-720p-dl、sd2-720p-db、seedance2.0-mini-ac、seedance2.5-ac、seedance2.5-flash-ac、wan3、wan3-ac、magi-2、wan3.0-prime，或 muse-video。用 resolution 或 quality 选择档位。以前的模型名仍可提交。",
             "example": "omni"
           },
           "prompt": {

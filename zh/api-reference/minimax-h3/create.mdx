@@ -9,8 +9,8 @@ openapi: 'POST /v1/videos'
 
 | `model` | 能力 | 时长 | 分辨率 |
 | --- | --- | --- | --- |
-| `minimax` | 文生；图片 / 视频 / 音频参考（合计最多 **9** 项） | **4～15** 秒 | `480p` / `768p` |
-| `minimax` | 同上，Max 档 | **4～15** 秒 | `480p` / `768p` |
+| `minimax-h3` | 文生；图片 / 视频 / 音频参考（合计最多 **9** 项） | **4～15** 秒 | `480p` / `768p` |
+| `minimax-h3-max` | 同上，Max 档 | **4～15** 秒 | `480p` / `768p` |
 
 计费方式为 `per_second`（按秒；费用 = 单价 × `duration`/`seconds`）。实际单价以 [模型目录](/zh/api-reference/common/model-catalog) 与创建响应中的 `cost` 为准。
 
@@ -27,7 +27,7 @@ openapi: 'POST /v1/videos'
 
 | 字段 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
-| `model` | string | 是 | `minimax` 或 `minimax` |
+| `model` | string | 是 | `minimax-h3` 或 `minimax-h3-max` |
 | `prompt` | string | 是 | 生成描述，1～5000 字 |
 | `duration` / `seconds` | int \| string | 是 | **4～15**；字符串亦可（如 `"10"`） |
 | `aspect_ratio` / `ratio` | string | 否 | `16:9`、`9:16`、`1:1`、`4:3`、`3:4`、`21:9`；默认 `16:9` |
@@ -48,7 +48,7 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "minimax",
+    "model": "minimax-h3",
     "prompt": "未来城市的夜晚，无人驾驶跑车穿过雨后的霓虹街道，电影质感",
     "aspect_ratio": "16:9",
     "resolution": "768p",
@@ -63,7 +63,7 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "minimax",
+    "model": "minimax-h3",
     "prompt": "以图片 1 中的产品为主体，生成一支简洁的旋转展示广告",
     "aspect_ratio": "16:9",
     "resolution": "768p",
@@ -79,7 +79,7 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
   -H 'Authorization: Bearer sk_xxx' \
   -H 'Content-Type: application/json' \
   -d '{
-    "model": "minimax",
+    "model": "minimax-h3-max",
     "prompt": "图片 1 提供产品外观，视频 1 提供镜头运动，音频 1 控制剪辑节奏",
     "aspect_ratio": "16:9",
     "resolution": "768p",
