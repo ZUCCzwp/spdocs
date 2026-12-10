@@ -93,7 +93,8 @@
               {
                 "group": "Nano Banana",
                 "pages": [
-                  "en/api-reference/images/nano-banana"
+                  "en/api-reference/images/nano-banana",
+                  "en/api-reference/images/nano-banana-3"
                 ]
               },
               {
@@ -264,7 +265,8 @@
               {
                 "group": "Nano Banana",
                 "pages": [
-                  "zh/api-reference/images/nano-banana"
+                  "zh/api-reference/images/nano-banana",
+                  "zh/api-reference/images/nano-banana-3"
                 ]
               },
               {
