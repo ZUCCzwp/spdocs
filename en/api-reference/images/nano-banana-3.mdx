@@ -44,6 +44,22 @@ When `layer` is `true`, the image is split into multiple stackable layers accord
 - Pre-authorization charges `layer_max_count` × resolution unit price, and final settlement adjusts to the actual number of layers returned. Failed tasks are refunded in full.
 - `n` must be `1`; control layer count only via `layer_max_count`.
 
+## Billing details
+
+A task is pre-authorized when you create it, then settled based on what is actually delivered. Billing model names match standard generation and are tiered by resolution, for example `nanobanana3-2k`.
+
+| Scenario | Pre-authorized at create | Settled on completion |
+| --- | --- | --- |
+| Standard generation (`layer` not enabled) | unit price × `n` | No adjustment |
+| Layer decomposition (`layer: true`) | unit price × `layer_max_count` | unit price × layers returned; the difference is refunded |
+| Failed task | — | Full pre-authorized amount refunded |
+
+Layer example: if `nanobanana3-2k` has unit price `U` and you send `layer_max_count: 3`, the task pre-authorizes `3U`. If 2 layers are returned, the task settles at `2U` and refunds `U`.
+
+- `cost` in the create response is the pre-authorized amount. `cost` in query results is the settled amount.
+- Each task settles once. Repeated queries do not charge or refund again.
+- See [Model catalog](/en/api-reference/common/model-catalog) for unit prices.
+
 ## Transparent output
 
 Set `background` to `transparent` to generate transparent assets:
