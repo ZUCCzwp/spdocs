@@ -3,7 +3,7 @@ title: '创建 Seedream 5.5 任务'
 openapi: 'POST /v1/images'
 ---
 
-创建 Seedream 5.5 异步生图任务。成功后返回 `task_id`，请用 [查询图片任务](/zh/api-reference/images/query) 轮询，完成后从 `result.image_url` 取图。
+创建 Seedream 5.5 异步生图任务，支持普通生图和**图层拆分**。成功后返回 `task_id`，请用 [查询图片任务](/zh/api-reference/images/query) 轮询。普通生图读取 `data.result.image_url`，图层拆分同时读取 `data.result.image_urls`。
 
 GPT Image 2 见 [创建 GPT Image 2 任务](/zh/api-reference/images/create)。GPT Image 2.5 见 [创建 GPT Image 2.5 任务](/zh/api-reference/images/gpt-image-2.5)。GPT Image 2.6 见 [创建 GPT Image 2.6 任务](/zh/api-reference/images/gpt-image-2.6)。Nano Banana 系列见 [创建 Nano Banana 任务](/zh/api-reference/images/nano-banana)。Muse Image 见 [创建 Muse Image 任务](/zh/api-reference/images/muse-image)。
 
@@ -22,11 +22,37 @@ GPT Image 2 见 [创建 GPT Image 2 任务](/zh/api-reference/images/create)。G
 | `model` | string | 是 | `seedream-5.5`，或 `seedream-5.5` / `seedream-5.5` |
 | `prompt` | string | 条件 | 文生图必填；有参考图时可为空。最长 **4000** 字符 |
 | `n` | int | 否 | 固定 **1** |
-| `ratio` | string | 否 | 画面比例；也可用 `size`。可选：`1:1` / `16:9` / `9:16` / `4:3` / `3:4` / `3:2` / `2:3` / `21:9` / `5:4` / `4:5` |
-| `size` | string | 否 | `ratio` 别名 |
+| `ratio` | string | 否 | 画面比例；也可用 `size`。可选：`1:1` / `16:9` / `9:16` / `4:3` / `3:4` / `3:2` / `2:3` / `21:9` / `5:4` / `4:5`。图层拆分时不可传 |
+| `size` | string | 否 | `ratio` 别名。图层拆分时不可传 |
 | `resolution` | string | 否 | 分辨率档位，默认 `1K` |
-| `images` | string[] | 否 | 参考图公网 URL，最多 **8** 张 |
+| `images` | string[] | 否 | 参考图公网 URL，最多 **8** 张。图层拆分时必须恰好 **1** 张 |
+| `layer` | boolean | 否 | 默认 `false`。为 `true` 时按图层交付，详见下文「图层拆分」 |
+| `layer_max_count` | int | 否 | 仅 `layer` 为 `true` 时生效。图层上限 **2**–**30**。传了按该值预扣并作为上限；不传则默认 8 层，只预扣 1 张单价，完成后按实际张数结算 |
 | `smart_queue` | bool | 否 | 默认 `false`。为 `true` 时，近期成功率过低会先保持 `queued`，恢复后再提交（最长约 2 小时）。详见 [智能排队](/zh/api-reference/common/smart-queue) |
+
+## 图层拆分
+
+`layer` 设为 `true` 后，按提示词把参考图拆成多张可叠放的图层。
+
+- 必须恰好传入 1 张参考图（公网 URL），`prompt` 可选。
+- 不支持 `ratio` / `size`，输出尺寸由 `resolution`（`1K` / `2K`）决定。
+- `n` 必须为 `1`，图层数量只用 `layer_max_count` 控制。
+- `layer_max_count` 是交付上限（`2`–`30`），实际张数由生成结果决定。不传时默认按 **8** 层出图。
+
+### 计费说明
+
+| 场景 | 提交时预扣 | 完成后结算 |
+| --- | --- | --- |
+| 普通生图（`layer` 未开启） | 单价 × `n` | 不再调整 |
+| 图层拆分，传了 `layer_max_count` | 单价 × `layer_max_count` | 单价 × 实际返回张数，差额退回余额 |
+| 图层拆分，未传 `layer_max_count` | 单价 × 1 | 单价 × 实际返回张数，多退少补 |
+| 任务失败 | — | 预扣金额全额退回余额 |
+
+图层拆分的计费模型名与对应分辨率的普通生图相同（如 `seedream-5.5-2k`）。创建响应中的 `cost` 为预扣金额，查询结果中的 `cost` 为结算后的金额。每个任务只结算一次。
+
+### 查询结果
+
+图层任务完成后，`data.result.image_url` 为第一张图层，`data.result.image_urls` 按返回顺序包含全部图层。请及时下载或转存生成的图片。
 
 ## 示例
 
@@ -56,6 +82,22 @@ curl -X POST 'https://sigrunai.com/v1/images' \
     "ratio": "16:9",
     "resolution": "2K",
     "images": ["https://example.com/reference.jpg"]
+  }'
+```
+
+### 图层拆分（2K）
+
+```bash
+curl -X POST 'https://sigrunai.com/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "seedream-5.5",
+    "prompt": "把参考海报拆成前景产品层和背景层，两层画布尺寸一致",
+    "resolution": "2K",
+    "images": ["https://example.com/poster.png"],
+    "layer": true,
+    "layer_max_count": 3
   }'
 ```
 

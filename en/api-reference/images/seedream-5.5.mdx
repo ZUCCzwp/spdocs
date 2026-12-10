@@ -3,7 +3,7 @@ title: 'Create Seedream 5.5 task'
 openapi: 'POST /v1/images'
 ---
 
-Create an async Seedream 5.5 image task. Poll with [Query image task](/en/api-reference/images/query) and read `result.image_url` when completed.
+Create an async Seedream 5.5 image task, for regular generation or **layer decomposition**. Poll with [Query image task](/en/api-reference/images/query). Regular tasks return the image in `data.result.image_url`. Layer tasks also return every layer in `data.result.image_urls`.
 
 For GPT Image 2, see [Create GPT Image 2 task](/en/api-reference/images/create). For GPT Image 2.5, see [Create GPT Image 2.5 task](/en/api-reference/images/gpt-image-2.5). For GPT Image 2.6, see [Create GPT Image 2.6 task](/en/api-reference/images/gpt-image-2.6). For Nano Banana, see [Create Nano Banana task](/en/api-reference/images/nano-banana). For Muse Image, see [Create Muse Image task](/en/api-reference/images/muse-image).
 
@@ -22,11 +22,37 @@ Billing is by resolution (`per_task`, 1 image per request). Check [Model catalog
 | `model` | string | yes | `seedream-5.5`, or `seedream-5.5` / `seedream-5.5` |
 | `prompt` | string | conditional | Required for text-to-image; optional when `images` is set. Up to **4000** characters |
 | `n` | int | no | Always **1** |
-| `ratio` | string | no | Aspect ratio; `size` is an alias. Options: `1:1` / `16:9` / `9:16` / `4:3` / `3:4` / `3:2` / `2:3` / `21:9` / `5:4` / `4:5` |
-| `size` | string | no | Alias of `ratio` |
+| `ratio` | string | no | Aspect ratio; `size` is an alias. Options: `1:1` / `16:9` / `9:16` / `4:3` / `3:4` / `3:2` / `2:3` / `21:9` / `5:4` / `4:5`. Not allowed with layer decomposition |
+| `size` | string | no | Alias of `ratio`. Not allowed with layer decomposition |
 | `resolution` | string | no | Resolution tier, default `1K` |
-| `images` | string[] | no | Public reference image URLs, max **8** |
+| `images` | string[] | no | Public reference image URLs, max **8**. Layer decomposition requires exactly **1** |
+| `layer` | boolean | no | Default `false`. When `true`, returns layers. See "Layer decomposition" below |
+| `layer_max_count` | int | no | Only when `layer` is `true`. Layer limit **2**–**30**. If set, the task is prepaid for this count and this is the cap. If omitted, the default is 8 layers, only one unit price is prepaid, and the final charge is based on the delivered layers |
 | `smart_queue` | bool | no | Default `false`. When `true`, a very low recent success rate keeps the task `queued` until recovery (up to about 2 hours). See [Smart queue](/en/api-reference/common/smart-queue) |
+
+## Layer decomposition
+
+Set `layer` to `true` to split the reference image into stacked layers based on the prompt.
+
+- Provide exactly one public reference image in `images`. `prompt` is optional.
+- `ratio` and `size` are not supported. Output size follows `resolution` (`1K` or `2K`).
+- `n` must be `1`. Use `layer_max_count` to control the number of layers.
+- `layer_max_count` is the delivery cap (`2`–`30`). The actual count depends on the result. If omitted, the default is **8** layers.
+
+### Billing
+
+| Scenario | Prepaid at creation | Settled on completion |
+| --- | --- | --- |
+| Regular generation (`layer` not set) | unit price × `n` | No further adjustment |
+| Layer decomposition with `layer_max_count` | unit price × `layer_max_count` | unit price × delivered layers. The difference is refunded |
+| Layer decomposition without `layer_max_count` | unit price × 1 | unit price × delivered layers, with the difference charged or refunded |
+| Task failed | — | Full prepaid amount refunded |
+
+Layer tasks use the same billing model as regular tasks at the same resolution (for example, `seedream-5.5-2k`). The `cost` in the create response is the prepaid amount. The `cost` in query results is the settled amount. Each task is settled once.
+
+### Query result
+
+After a layer task completes, `data.result.image_url` is the first layer, and `data.result.image_urls` contains all layers in order. Download or copy the generated images promptly.
 
 ## Examples
 
@@ -56,6 +82,22 @@ curl -X POST 'https://sigrunai.com/v1/images' \
     "ratio": "16:9",
     "resolution": "2K",
     "images": ["https://example.com/reference.jpg"]
+  }'
+```
+
+### Layer decomposition (2K)
+
+```bash
+curl -X POST 'https://sigrunai.com/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "seedream-5.5",
+    "prompt": "Split the reference poster into a foreground product layer and a background layer with the same canvas size",
+    "resolution": "2K",
+    "images": ["https://example.com/poster.png"],
+    "layer": true,
+    "layer_max_count": 3
   }'
 ```
 
