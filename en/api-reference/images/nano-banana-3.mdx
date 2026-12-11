@@ -41,6 +41,7 @@ For Nano Banana 2 / 2.1 / Pro, see [Create Nano Banana task](/en/api-reference/i
 When `layer` is `true`, the image is split into multiple stackable layers according to your prompt:
 
 - `layer_max_count` sets the maximum number of layers (`1`–`6`, default `4`). Actual count depends on the prompt and result; extra layers beyond the cap are truncated.
+- Layer decomposition uses `background: auto` and `output_format: png`. Those fields do not apply separately when `layer` is `true`.
 - Pre-authorization charges `layer_max_count` × resolution unit price, and final settlement adjusts to the actual number of layers returned. Failed tasks are refunded in full.
 - `n` must be `1`; control layer count only via `layer_max_count`.
 
@@ -65,7 +66,7 @@ Layer example: if `nanobanana3-2k` has unit price `U` and you send `layer_max_co
 Set `background` to `transparent` to generate transparent assets:
 
 - Defaults to `png` when `output_format` is omitted; `webp` is also supported.
-- Works both for standalone transparent assets and together with `layer: true` so subject and text layers have transparent backgrounds.
+- Use this for a single transparent asset. Layer decomposition does not use a transparent background.
 
 ## Examples
 
@@ -118,7 +119,7 @@ curl -X POST 'https://sigrunai.com/v1/images' \
   }'
 ```
 
-### Layer decomposition with transparency
+### Layer decomposition
 
 ```bash
 curl -X POST 'https://sigrunai.com/v1/images' \
@@ -126,14 +127,13 @@ curl -X POST 'https://sigrunai.com/v1/images' \
   -H 'Content-Type: application/json' \
   -d '{
     "model": "nano-banana-3",
-    "prompt": "Split the reference poster into 3 layers: layer 1 is the clean full background; layer 2 is the product only on a transparent background; layer 3 is the title and decorations on a transparent background. Keep canvas size and alignment identical.",
-    "images": ["https://example.com/poster.png"],
+    "prompt": "Split the poster into 3 layers: layer 1 is the full background; layer 2 is the product only; layer 3 is the title and decorations. Keep canvas size and alignment identical.",
     "ratio": "4:5",
     "resolution": "2k",
     "n": 1,
     "layer": true,
     "layer_max_count": 3,
-    "background": "transparent",
+    "background": "auto",
     "output_format": "png"
   }'
 ```

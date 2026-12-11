@@ -41,6 +41,7 @@ openapi: 'POST /v1/images'
 `layer` 设为 `true` 后，按提示词把画面拆成多张可叠放的图层：
 
 - `layer_max_count` 是交付上限（`1`–`6`，默认 `4`），实际张数由提示词和生成结果决定，超过上限的图层会被截断。
+- 图层拆分按 `background: auto`、`output_format: png` 处理。这两项在 `layer: true` 时不单独生效。
 - 预扣 `layer_max_count` × 对应分辨率单价；完成后按实际返回张数结算，多退少补，失败任务全额退款。
 - `n` 必须为 `1`，图层数量只用 `layer_max_count` 控制。
 
@@ -65,7 +66,7 @@ openapi: 'POST /v1/images'
 `background` 设为 `transparent` 可输出透明背景图：
 
 - 未传 `output_format` 时默认输出 `png`，也可以显式指定 `webp`。
-- 可单独生成单张透明素材，也可以与 `layer: true` 配合使用，让主体层与文字层自带透明底。
+- 用于单独生成单张透明素材。图层拆分不使用透明背景。
 
 ## 示例
 
@@ -118,7 +119,7 @@ curl -X POST 'https://sigrunai.com/v1/images' \
   }'
 ```
 
-### 图层拆分与透明图
+### 图层拆分
 
 ```bash
 curl -X POST 'https://sigrunai.com/v1/images' \
@@ -126,14 +127,13 @@ curl -X POST 'https://sigrunai.com/v1/images' \
   -H 'Content-Type: application/json' \
   -d '{
     "model": "nano-banana-3",
-    "prompt": "把参考海报拆成三张图层。第1层是补全后的完整背景；第2层只保留产品，背景透明；第3层只保留标题和装饰，背景透明。三层画布尺寸和元素位置保持一致。",
-    "images": ["https://example.com/poster.png"],
+    "prompt": "把海报拆成三张图层。第1层是完整背景；第2层只保留产品；第3层只保留标题和装饰。三层画布尺寸和元素位置保持一致。",
     "ratio": "4:5",
     "resolution": "2k",
     "n": 1,
     "layer": true,
     "layer_max_count": 3,
-    "background": "transparent",
+    "background": "auto",
     "output_format": "png"
   }'
 ```
