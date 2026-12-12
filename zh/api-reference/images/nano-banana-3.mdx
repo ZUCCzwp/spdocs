@@ -3,7 +3,7 @@ title: '创建 Nano Banana 3 任务'
 openapi: 'POST /v1/images'
 ---
 
-创建 Nano Banana 3 异步生图任务，最高支持 **8K** 分辨率、最多 **14** 张参考图，以及**透明图**与**图层拆分**。成功后返回 `task_id`，请用 [查询图片任务](/zh/api-reference/images/query) 轮询。普通生图读取 `data.result.image_url`，图层拆分同时读取 `data.result.image_urls`。
+创建 Nano Banana 3 异步生图任务，最高支持 **8K** 分辨率、最多 **14** 张参考图，以及**透明图**、**图层拆分**、**SVG**、**视频参考生图**等能力。成功后返回 `task_id`，请用 [查询图片任务](/zh/api-reference/images/query) 轮询。普通生图读取 `data.result.image_url`；多图交付同时读取 `data.result.image_urls`。
 
 其他 Nano Banana 系列（2 / 2.1 / Pro）见 [创建 Nano Banana 任务](/zh/api-reference/images/nano-banana)。GPT Image 2 见 [创建 GPT Image 2 任务](/zh/api-reference/images/create)。Seedream 5.5 见 [创建 Seedream 5.5 任务](/zh/api-reference/images/seedream-5.5)。
 
@@ -24,17 +24,34 @@ openapi: 'POST /v1/images'
 | 字段 | 类型 | 必填 | 说明 |
 | --- | --- | --- | --- |
 | `model` | string | 是 | `nano-banana-3`（或直接传 `nanobanana3-1k` / `2k` / `4k` / `8k`） |
-| `prompt` | string | 条件 | 图像生成提示词；有参考图时可为空，图层拆分时请说明每一层保留与去掉的元素。最长 **10000** 字符 |
+| `prompt` | string | 条件 | 图像生成提示词；有参考图或参考视频时可为空。多图交付、蒙版编辑、抠图时请写清每张图要保留或去掉的内容。最长 **10000** 字符 |
 | `ratio` | string | 否 | 画面比例，默认 `auto`（也可用 `size`）。支持 `auto`、`1:1`、`3:2`、`2:3`、`4:3`、`3:4`、`5:4`、`4:5`、`16:9`、`9:16`、`21:9`、`8:1`、`4:1`、`1:4`、`1:8` |
 | `size` | string | 否 | `ratio` 别名 |
 | `resolution` | string | 否 | 分辨率档位：`1k`（默认）/ `2k` / `4k` / `8k` |
-| `images` | string[] | 否 | 参考图公网 URL，最多 **14** 张；拆一张已有海报时传 1 张 |
+| `images` | string[] | 否 | 参考图公网 URL，最多 **14** 张。蒙版编辑时第 1 张为原图、第 2 张为同尺寸黑白蒙版 |
+| `videos` | string[] | 否 | 参考视频公网 URL，仅支持 **1** 个；与 `images` 互斥。传入后进入视频参考生图，生成 **1** 张图 |
 | `n` | int | 否 | 普通生图建议 `1`；图层拆分必须为 `1` |
-| `layer` | boolean | 否 | `true` 时按图层交付 |
+| `layer` | boolean | 否 | `true` 时按图层交付，并按 `layer_max_count` 预扣结算 |
 | `layer_max_count` | int | 否 | 仅 `layer` 为 `true` 时生效。图层上限 `1`–`6`，默认 `4` |
 | `background` | string | 否 | `auto` / `opaque` / `transparent` |
-| `output_format` | string | 否 | `png` / `webp` / `jpeg`。`transparent` 未传格式时默认按 `png` |
+| `output_format` | string | 否 | `png` / `webp` / `jpeg` / `svg`。`transparent` 未传格式时默认按 `png`；`svg` 输出可编辑矢量稿 |
 | `smart_queue` | bool | 否 | 默认 `false`。为 `true` 时，近期成功率过低会先保持 `queued`，恢复后再提交（最长约 2 小时）。详见 [智能排队](/zh/api-reference/common/smart-queue) |
+
+## 功能怎么选
+
+| 你想做的事 | 怎么传 |
+| --- | --- |
+| 普通文生图 / 图生图 | `prompt` + 可选 `images` |
+| 图层拆分（可叠放） | `layer: true`，可选 `layer_max_count` |
+| SVG 设计稿 | `output_format: "svg"` |
+| 深度图 / 法线图 / 分割图 | 在 `prompt` 中说明要输出的图种与对齐要求，从 `image_urls` 取多张结果 |
+| 蒙版局部编辑 | `images[0]` 原图 + `images[1]` 黑白蒙版（同宽高），白区可改、黑区保留 |
+| 对象抠图 / 透明贴纸 | `background: "transparent"`，在 `prompt` 中说明保留主体与透明边缘 |
+| 多图合成一张贴纸 | 多张 `images` + `background: "transparent"`，要求只出 1 张合成图 |
+| 批量独立透明图 | 最多 14 张 `images`，在 `prompt` 中要求按顺序分别输出；结果读 `image_urls` |
+| 视频参考生图 | `videos` 传 1 个视频直链，生成 1 张图 |
+
+参考图建议 JPEG / PNG / WEBP，单张不超过约 10MB；一次最多 14 张，建议不超过 8 张。
 
 ## 图层拆分
 
@@ -44,6 +61,48 @@ openapi: 'POST /v1/images'
 - 图层拆分按 `background: auto`、`output_format: png` 处理。这两项在 `layer: true` 时不单独生效。
 - 预扣 `layer_max_count` × 对应分辨率单价；完成后按实际返回张数结算，多退少补，失败任务全额退款。
 - `n` 必须为 `1`，图层数量只用 `layer_max_count` 控制。
+- 建议 `ratio` 与参考图一致，叠合时更容易对齐。
+
+## SVG 输出
+
+`output_format` 设为 `svg` 可输出矢量稿，便于在设计软件中改字、换字体或挪动元素：
+
+- 适合图标、海报标题分区、可编辑文字稿。
+- 部分文字可能被栅格化为图形；拿到文件后请检查能否单独选中目标文字。
+- `svg` 不要与 `layer: true` 同时使用。
+
+## 视频参考生图
+
+`videos` 传入 **1** 个可公网访问的视频直链后，模型结合前后画面生成 **1** 张图片：
+
+- 适合视频封面、海报，或把关键瞬间重绘为静态图。
+- 不要同时传 `images` 与 `videos`。
+- 完成后从 `data.result.image_url` 取图。
+
+## 透明图与抠图
+
+`background` 设为 `transparent` 可输出透明背景素材：
+
+- 未传 `output_format` 时默认输出 `png`，也可以显式指定 `webp`。
+- 单张透明素材：提示词说明提取主体、边缘干净。
+- 多张分别抠图：在提示词中按输入顺序说明每张保留的主体，结果读 `image_urls`。
+- 多图合成一张贴纸：在提示词中说明布局与白边，并要求只返回 1 张 PNG。
+- 图层拆分不使用透明背景参数（由图层模式固定处理）。
+
+## 蒙版局部编辑
+
+把原图与同尺寸黑白蒙版一起传入 `images`：
+
+- 第 1 张为原图，第 2 张为蒙版；白色是要改的区域，黑色是要保留的区域。
+- 在 `prompt` 中写明「第一张是原图，第二张是蒙版」，并说明白色区域内的改动。
+- 完成后检查蒙版外区域是否有轻微变化。
+
+## 深度图、法线图、分割图
+
+在 `prompt` 中按顺序约定要输出的图种（例如深度图、法线图、分割图），并要求与原图对齐、分开交付：
+
+- 结果从 `data.result.image_urls` 按顺序读取。
+- `image_url` 为第一张。
 
 ## 计费说明
 
@@ -60,13 +119,6 @@ openapi: 'POST /v1/images'
 - 创建响应中的 `cost` 为预扣金额；查询结果中的 `cost` 为结算后的金额。
 - 每个任务只结算一次，重复查询不会重复扣费或退款。
 - 单价以 [模型目录](/zh/api-reference/common/model-catalog) 为准。
-
-## 透明图
-
-`background` 设为 `transparent` 可输出透明背景图：
-
-- 未传 `output_format` 时默认输出 `png`，也可以显式指定 `webp`。
-- 用于单独生成单张透明素材。图层拆分不使用透明背景。
 
 ## 示例
 
@@ -102,6 +154,54 @@ curl -X POST 'https://sigrunai.com/v1/images' \
   }'
 ```
 
+### SVG 输出
+
+```bash
+curl -X POST 'https://sigrunai.com/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "nano-banana-3",
+    "prompt": "做一张咖啡店海报，画一个咖啡杯，写上今日拿铁和 18 元。把杯子、标题和价格分组，标题和价格保留成能直接改的文字。",
+    "ratio": "1:1",
+    "resolution": "1k",
+    "output_format": "svg"
+  }'
+```
+
+### 视频参考生图
+
+```bash
+curl -X POST 'https://sigrunai.com/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "nano-banana-3",
+    "prompt": "参考视频里小狗跳起来接飞盘的动作和毛色，画一张它刚咬住飞盘的照片。让小狗和飞盘都完整入镜，背景换成傍晚的海滩，只出一张图。",
+    "ratio": "16:9",
+    "resolution": "1k",
+    "videos": ["https://example.com/videos/dog.mp4"]
+  }'
+```
+
+### 蒙版局部编辑
+
+```bash
+curl -X POST 'https://sigrunai.com/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "nano-banana-3",
+    "prompt": "第一张是原图，第二张是蒙版。只把白色区域里的杯子改成浅蓝色，保留原来的花纹、桌面和背景。只给我改好的照片。",
+    "ratio": "1:1",
+    "resolution": "1k",
+    "images": [
+      "https://example.com/cup.jpg",
+      "https://example.com/cup-mask.png"
+    ]
+  }'
+```
+
 ### 单张透明图
 
 ```bash
@@ -116,6 +216,46 @@ curl -X POST 'https://sigrunai.com/v1/images' \
     "resolution": "2k",
     "background": "transparent",
     "output_format": "png"
+  }'
+```
+
+### 对象抠图（多张分别输出）
+
+```bash
+curl -X POST 'https://sigrunai.com/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "nano-banana-3",
+    "prompt": "第一张只留火车，第二张只留帆船。去掉背景和阴影，保留玩具原来的颜色、大小和位置。按顺序给我两张独立的透明 PNG 图片。",
+    "ratio": "1:1",
+    "resolution": "1k",
+    "background": "transparent",
+    "output_format": "png",
+    "images": [
+      "https://example.com/train.png",
+      "https://example.com/sailboat.png"
+    ]
+  }'
+```
+
+### 透明贴纸（两图合成一张）
+
+```bash
+curl -X POST 'https://sigrunai.com/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "nano-banana-3",
+    "prompt": "把火车放在左边，帆船放在右边，两件玩具都要看得全。各加一圈细白边，白边外面透明。最后只给我一张合好的 PNG 贴纸。",
+    "ratio": "1:1",
+    "resolution": "1k",
+    "background": "transparent",
+    "output_format": "png",
+    "images": [
+      "https://example.com/train.png",
+      "https://example.com/sailboat.png"
+    ]
   }'
 ```
 
@@ -138,9 +278,24 @@ curl -X POST 'https://sigrunai.com/v1/images' \
   }'
 ```
 
+### 深度图、法线图、分割图
+
+```bash
+curl -X POST 'https://sigrunai.com/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "nano-banana-3",
+    "prompt": "用这张球的照片分别做 3 张图。第一张是近亮远暗的深度图，第二张是用颜色表示表面朝向的法线图，第三张是球为红色、背景为黑色的分割图。球的位置和大小都别动，分开给我。",
+    "ratio": "1:1",
+    "resolution": "1k",
+    "images": ["https://example.com/sphere.png"]
+  }'
+```
+
 ## 查询结果
 
-图层任务完成后，使用 [查询图片任务](/zh/api-reference/images/query) 返回示例：
+多图任务完成后，使用 [查询图片任务](/zh/api-reference/images/query) 返回示例：
 
 ```json
 {
@@ -163,4 +318,4 @@ curl -X POST 'https://sigrunai.com/v1/images' \
 }
 ```
 
-`image_url` 为第一张图层，`image_urls` 按返回顺序包含全部图层。请及时下载或转存生成的图片。
+`image_url` 为第一张，`image_urls` 按返回顺序包含全部图片。请及时下载或转存生成的图片。

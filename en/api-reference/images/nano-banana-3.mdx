@@ -3,7 +3,7 @@ title: 'Create Nano Banana 3 task'
 openapi: 'POST /v1/images'
 ---
 
-Create an async Nano Banana 3 image task with up to **8K** resolution, up to **14** reference images, **transparent backgrounds**, and **layer decomposition**. Poll with [Query image task](/en/api-reference/images/query). Read `data.result.image_url` for standard generation, and `data.result.image_urls` for layered output.
+Create an async Nano Banana 3 image task with up to **8K** resolution, up to **14** reference images, **transparent backgrounds**, **layer decomposition**, **SVG** output, and **video-to-image**. Poll with [Query image task](/en/api-reference/images/query). Read `data.result.image_url` for standard generation, and `data.result.image_urls` when multiple images are delivered.
 
 For Nano Banana 2 / 2.1 / Pro, see [Create Nano Banana task](/en/api-reference/images/nano-banana). For GPT Image 2, see [Create GPT Image 2 task](/en/api-reference/images/create). For Seedream 5.5, see [Create Seedream 5.5 task](/en/api-reference/images/seedream-5.5).
 
@@ -24,17 +24,34 @@ For Nano Banana 2 / 2.1 / Pro, see [Create Nano Banana task](/en/api-reference/i
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `model` | string | yes | `nano-banana-3` (or `nanobanana3-1k` / `2k` / `4k` / `8k`) |
-| `prompt` | string | conditional | Image generation prompt; optional when `images` is set. For layer output, specify what each layer keeps or removes. Up to **10000** characters |
+| `prompt` | string | conditional | Image generation prompt; optional when `images` or `videos` is set. For multi-image delivery, mask edits, or cutouts, specify what each output keeps or removes. Up to **10000** characters |
 | `ratio` | string | no | Aspect ratio, default `auto` (`size` is an alias). Supports `auto`, `1:1`, `3:2`, `2:3`, `4:3`, `3:4`, `5:4`, `4:5`, `16:9`, `9:16`, `21:9`, `8:1`, `4:1`, `1:4`, `1:8` |
 | `size` | string | no | Alias of `ratio` |
 | `resolution` | string | no | Resolution tier: `1k` (default) / `2k` / `4k` / `8k` |
-| `images` | string[] | no | Public reference image URLs, max **14**; pass 1 image when splitting an existing poster |
+| `images` | string[] | no | Public reference image URLs, max **14**. For mask edits, pass the source as `images[0]` and a same-size black-and-white mask as `images[1]` |
+| `videos` | string[] | no | Public reference video URLs; max **1**. Mutually exclusive with `images`. Generates **1** image from the video |
 | `n` | int | no | Recommended `1` for standard generation; must be `1` when `layer` is `true` |
-| `layer` | boolean | no | Set `true` to deliver separate stackable layers |
+| `layer` | boolean | no | Set `true` to deliver separate stackable layers with prepaid settlement |
 | `layer_max_count` | int | no | Effective only when `layer` is `true`. Layer cap `1`–`6`, default `4` |
 | `background` | string | no | `auto` / `opaque` / `transparent` |
-| `output_format` | string | no | `png` / `webp` / `jpeg`. Defaults to `png` when `background` is `transparent` |
+| `output_format` | string | no | `png` / `webp` / `jpeg` / `svg`. Defaults to `png` when `background` is `transparent`. Use `svg` for editable vector output |
 | `smart_queue` | bool | no | Default `false`. When `true`, a very low recent success rate keeps the task `queued` until recovery (up to about 2 hours). See [Smart queue](/en/api-reference/common/smart-queue) |
+
+## Which mode should I use?
+
+| Goal | How to call it |
+| --- | --- |
+| Text-to-image / image-to-image | `prompt` plus optional `images` |
+| Stackable layer decomposition | `layer: true`, optional `layer_max_count` |
+| Editable SVG artwork | `output_format: "svg"` |
+| Depth / normal / segmentation maps | Describe the map types and alignment in `prompt`; read `image_urls` |
+| Masked local edit | `images[0]` source + `images[1]` B/W mask (same size); white = edit, black = keep |
+| Cutout / transparent sticker | `background: "transparent"` and a clear subject prompt |
+| Compose multiple refs into one sticker | Multiple `images` + `background: "transparent"`; ask for a single output |
+| Batch independent transparent assets | Up to 14 `images`; ask for one output per input in order; read `image_urls` |
+| Video-to-image | Pass 1 URL in `videos` |
+
+Reference images should be JPEG / PNG / WEBP, about 10MB max each. Up to 14 images per request; prefer 8 or fewer.
 
 ## Layer decomposition
 
@@ -44,6 +61,48 @@ When `layer` is `true`, the image is split into multiple stackable layers accord
 - Layer decomposition uses `background: auto` and `output_format: png`. Those fields do not apply separately when `layer` is `true`.
 - Pre-authorization charges `layer_max_count` × resolution unit price, and final settlement adjusts to the actual number of layers returned. Failed tasks are refunded in full.
 - `n` must be `1`; control layer count only via `layer_max_count`.
+- Match `ratio` to the reference image so layers align more easily when stacked.
+
+## SVG output
+
+Set `output_format` to `svg` for vector artwork you can edit in design tools:
+
+- Useful for icons, poster title groups, and editable text layouts.
+- Some text may be rasterized into shapes; open the file and check whether target text stays selectable.
+- Do not combine `svg` with `layer: true`.
+
+## Video-to-image
+
+Pass **1** publicly reachable video URL in `videos` to generate **1** still image from the clip:
+
+- Useful for covers, posters, or redrawing a key moment as a static frame.
+- Do not send `images` and `videos` together.
+- Read the finished image from `data.result.image_url`.
+
+## Transparent output and cutouts
+
+Set `background` to `transparent` for transparent assets:
+
+- Defaults to `png` when `output_format` is omitted; `webp` is also supported.
+- Single cutout: ask the prompt to extract the subject with clean edges.
+- Separate cutouts per reference: specify what each input keeps, then read `image_urls`.
+- Compose into one sticker: describe layout and outline, and ask for a single PNG.
+- Layer decomposition does not use the transparent background setting (layer mode fixes output options).
+
+## Masked local edit
+
+Pass the source and a same-size black-and-white mask in `images`:
+
+- `images[0]` is the source; `images[1]` is the mask. White is editable; black is preserved.
+- Tell the prompt that the first image is the source and the second is the mask, and describe the white-region change.
+- After completion, check areas outside the mask for unintended drift.
+
+## Depth, normal, and segmentation maps
+
+Ask the prompt to return the map types you need in order (for example depth, normal, segmentation), aligned to the source and delivered separately:
+
+- Read results from `data.result.image_urls` in order.
+- `image_url` is the first image.
 
 ## Billing details
 
@@ -60,13 +119,6 @@ Layer example: if `nanobanana3-2k` has unit price `U` and you send `layer_max_co
 - `cost` in the create response is the pre-authorized amount. `cost` in query results is the settled amount.
 - Each task settles once. Repeated queries do not charge or refund again.
 - See [Model catalog](/en/api-reference/common/model-catalog) for unit prices.
-
-## Transparent output
-
-Set `background` to `transparent` to generate transparent assets:
-
-- Defaults to `png` when `output_format` is omitted; `webp` is also supported.
-- Use this for a single transparent asset. Layer decomposition does not use a transparent background.
 
 ## Examples
 
@@ -102,6 +154,54 @@ curl -X POST 'https://sigrunai.com/v1/images' \
   }'
 ```
 
+### SVG output
+
+```bash
+curl -X POST 'https://sigrunai.com/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "nano-banana-3",
+    "prompt": "Make a coffee-shop poster with a cup, the title Today Latte, and the price 18. Keep the cup, title, and price as separate editable groups.",
+    "ratio": "1:1",
+    "resolution": "1k",
+    "output_format": "svg"
+  }'
+```
+
+### Video-to-image
+
+```bash
+curl -X POST 'https://sigrunai.com/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "nano-banana-3",
+    "prompt": "From the video of a dog jumping to catch a frisbee, make one photo of the moment it bites the disc. Keep the dog and frisbee fully in frame, change the background to an evening beach, and return only one image.",
+    "ratio": "16:9",
+    "resolution": "1k",
+    "videos": ["https://example.com/videos/dog.mp4"]
+  }'
+```
+
+### Masked local edit
+
+```bash
+curl -X POST 'https://sigrunai.com/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "nano-banana-3",
+    "prompt": "The first image is the source and the second is the mask. Recolor only the cup inside the white region to light blue. Keep the pattern, table, and background outside the mask.",
+    "ratio": "1:1",
+    "resolution": "1k",
+    "images": [
+      "https://example.com/cup.jpg",
+      "https://example.com/cup-mask.png"
+    ]
+  }'
+```
+
 ### Standalone transparent image
 
 ```bash
@@ -116,6 +216,46 @@ curl -X POST 'https://sigrunai.com/v1/images' \
     "resolution": "2k",
     "background": "transparent",
     "output_format": "png"
+  }'
+```
+
+### Object cutouts (separate outputs)
+
+```bash
+curl -X POST 'https://sigrunai.com/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "nano-banana-3",
+    "prompt": "Keep only the train in the first image and only the sailboat in the second. Remove backgrounds and shadows. Return two independent transparent PNG images in input order.",
+    "ratio": "1:1",
+    "resolution": "1k",
+    "background": "transparent",
+    "output_format": "png",
+    "images": [
+      "https://example.com/train.png",
+      "https://example.com/sailboat.png"
+    ]
+  }'
+```
+
+### Transparent sticker (compose into one)
+
+```bash
+curl -X POST 'https://sigrunai.com/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "nano-banana-3",
+    "prompt": "Place the train on the left and the sailboat on the right so both toys are fully visible. Add a thin white outline around each, keep everything outside transparent, and return one combined PNG sticker.",
+    "ratio": "1:1",
+    "resolution": "1k",
+    "background": "transparent",
+    "output_format": "png",
+    "images": [
+      "https://example.com/train.png",
+      "https://example.com/sailboat.png"
+    ]
   }'
 ```
 
@@ -138,9 +278,24 @@ curl -X POST 'https://sigrunai.com/v1/images' \
   }'
 ```
 
+### Depth, normal, and segmentation maps
+
+```bash
+curl -X POST 'https://sigrunai.com/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "nano-banana-3",
+    "prompt": "From this ball photo, return 3 separate images: a near-bright far-dark depth map, a color-coded normal map, and a red-ball black-background segmentation map. Keep the ball position and size fixed.",
+    "ratio": "1:1",
+    "resolution": "1k",
+    "images": ["https://example.com/sphere.png"]
+  }'
+```
+
 ## Query result
 
-When a layered task completes, [Query image task](/en/api-reference/images/query) returns:
+When a multi-image task completes, [Query image task](/en/api-reference/images/query) returns:
 
 ```json
 {
@@ -163,4 +318,4 @@ When a layered task completes, [Query image task](/en/api-reference/images/query
 }
 ```
 
-`image_url` is the first layer and `image_urls` contains all layers in order. Download or mirror generated images promptly.
+`image_url` is the first image and `image_urls` contains all images in order. Download or mirror generated images promptly.

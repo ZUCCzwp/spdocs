@@ -632,14 +632,14 @@
         "properties": {
           "model": {
             "type": "string",
-            "description": "目录 model_name：gpt-image-2、gpt-image-2.5、gpt-image-2.6-flare / gpt-image-2.6-sunburst、nano banana 2 / nano banana 2.1 / nano banana pro、seedream-5.5，或 muse-image。以前的模型名仍可提交。",
-            "example": "nano banana 2"
+            "description": "目录 model_name：gpt-image-2、gpt-image-2.5、gpt-image-2.6-flare / gpt-image-2.6-sunburst、nano banana 2 / nano banana 2.1 / nano banana pro / nano-banana-3、seedream-5.5，或 muse-image。以前的模型名仍可提交。",
+            "example": "nano-banana-3"
           },
           "prompt": {
             "type": "string",
             "minLength": 1,
             "maxLength": 32000,
-            "description": "GPT Image 2 / Seedream 5.5 / Muse Image 最长 4000；GPT Image 2.5 与 GPT Image 2.6 最长 32000；Nano Banana 最长 10000。Nano Banana / Seedream 有参考图时可为空。Muse Image 与 GPT Image 2.5 的 prompt 必填"
+            "description": "GPT Image 2 / Seedream 5.5 / Muse Image 最长 4000；GPT Image 2.5 与 GPT Image 2.6 最长 32000；Nano Banana 最长 10000。Nano Banana / Seedream 有参考图时可为空。Nano Banana 3 有 videos 时也可为空。Muse Image 与 GPT Image 2.5 的 prompt 必填"
           },
           "quality": {
             "type": "string",
@@ -670,7 +670,7 @@
           },
           "resolution": {
             "type": "string",
-            "description": "GPT Image 2.5：1k / 4k，默认 1k。GPT Image 2.6 只支持 1k。Nano Banana：0.5k/1k/2k/4k（视模型而定）"
+            "description": "GPT Image 2.5：1k / 4k，默认 1k。GPT Image 2.6 只支持 1k。Nano Banana 2 / 2.1 / Pro：0.5k/1k/2k/4k（视模型而定）。Nano Banana 3：1k / 2k / 4k / 8k"
           },
           "images": {
             "type": "array",
@@ -679,7 +679,37 @@
               "format": "uri"
             },
             "maxItems": 16,
-            "description": "参考图 URL。GPT Image 2.5 不支持参考图。GPT Image 2 最多 15；GPT Image 2.6 最多 16；Nano Banana 最多 5；Seedream 5.5 最多 8；Muse Image 最多 10。GPT Image 2.6 的 svg / gif 不能带参考图"
+            "description": "参考图 URL。GPT Image 2.5 不支持参考图。GPT Image 2 最多 15；GPT Image 2.6 最多 16；Nano Banana 2 / 2.1 / Pro 最多 5；Nano Banana 3 最多 14；Seedream 5.5 最多 8；Muse Image 最多 10。GPT Image 2.6 的 svg / gif 不能带参考图。Nano Banana 3 与 videos 互斥"
+          },
+          "videos": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 1,
+            "description": "仅 Nano Banana 3。传 1 个公网视频直链做视频参考生图，生成 1 张图。与 images 互斥"
+          },
+          "background": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "opaque",
+              "transparent"
+            ],
+            "description": "仅 Nano Banana 3。transparent 用于抠图与透明贴纸"
+          },
+          "layer": {
+            "type": "boolean",
+            "default": false,
+            "description": "仅 Nano Banana 3。为 true 时按图层交付，并按实际返回张数结算"
+          },
+          "layer_max_count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6,
+            "default": 4,
+            "description": "仅 Nano Banana 3。layer 为 true 时的图层上限"
           },
           "output_format": {
             "type": "string",
@@ -690,7 +720,7 @@
               "svg",
               "gif"
             ],
-            "description": "仅 GPT Image 2.6。jpg 按 jpeg 处理。gif 的 size 只能省略或传 auto"
+            "description": "GPT Image 2.6：png / jpeg / webp / svg / gif；jpg 按 jpeg 处理；gif 的 size 只能省略或传 auto。Nano Banana 3：png / jpeg / webp / svg；background 为 transparent 时默认 png"
           },
           "style": {
             "type": "string",

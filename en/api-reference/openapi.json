@@ -632,14 +632,14 @@
         "properties": {
           "model": {
             "type": "string",
-            "description": "Catalog model_name: gpt-image-2, gpt-image-2.5, gpt-image-2.6-flare / gpt-image-2.6-sunburst, nano banana 2 / nano banana 2.1 / nano banana pro, seedream-5.5, or muse-image. Older model names still work.",
-            "example": "nano banana 2"
+            "description": "Catalog model_name: gpt-image-2, gpt-image-2.5, gpt-image-2.6-flare / gpt-image-2.6-sunburst, nano banana 2 / nano banana 2.1 / nano banana pro / nano-banana-3, seedream-5.5, or muse-image. Older model names still work.",
+            "example": "nano-banana-3"
           },
           "prompt": {
             "type": "string",
             "minLength": 1,
             "maxLength": 32000,
-            "description": "GPT Image 2 / Seedream 5.5 / Muse Image max 4000; GPT Image 2.5 and GPT Image 2.6 max 32000; Nano Banana max 10000. Nano Banana / Seedream prompt is optional when images are provided. Muse Image and GPT Image 2.5 prompts are required"
+            "description": "GPT Image 2 / Seedream 5.5 / Muse Image max 4000; GPT Image 2.5 and GPT Image 2.6 max 32000; Nano Banana max 10000. Nano Banana / Seedream prompt is optional when images are provided. Nano Banana 3 prompt is also optional when videos is provided. Muse Image and GPT Image 2.5 prompts are required"
           },
           "quality": {
             "type": "string",
@@ -670,7 +670,7 @@
           },
           "resolution": {
             "type": "string",
-            "description": "GPT Image 2.5: 1k / 4k, default 1k. GPT Image 2.6 accepts 1k only. Nano Banana: 0.5k/1k/2k/4k depending on the model"
+            "description": "GPT Image 2.5: 1k / 4k, default 1k. GPT Image 2.6 accepts 1k only. Nano Banana 2 / 2.1 / Pro: 0.5k/1k/2k/4k depending on the model. Nano Banana 3: 1k / 2k / 4k / 8k"
           },
           "images": {
             "type": "array",
@@ -679,7 +679,37 @@
               "format": "uri"
             },
             "maxItems": 16,
-            "description": "Reference image URLs. GPT Image 2.5 does not accept reference images. GPT Image 2 max 15; GPT Image 2.6 max 16; Nano Banana max 5; Seedream 5.5 max 8; Muse Image max 10. GPT Image 2.6 svg and gif cannot include reference images"
+            "description": "Reference image URLs. GPT Image 2.5 does not accept reference images. GPT Image 2 max 15; GPT Image 2.6 max 16; Nano Banana 2 / 2.1 / Pro max 5; Nano Banana 3 max 14; Seedream 5.5 max 8; Muse Image max 10. GPT Image 2.6 svg and gif cannot include reference images. Mutually exclusive with videos on Nano Banana 3"
+          },
+          "videos": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 1,
+            "description": "Nano Banana 3 only. One public video URL for video-to-image. Mutually exclusive with images. Returns one still image"
+          },
+          "background": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "opaque",
+              "transparent"
+            ],
+            "description": "Nano Banana 3 only. Use transparent for cutouts and stickers"
+          },
+          "layer": {
+            "type": "boolean",
+            "default": false,
+            "description": "Nano Banana 3 only. When true, deliver stackable layers and settle by returned layer count"
+          },
+          "layer_max_count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6,
+            "default": 4,
+            "description": "Nano Banana 3 only. Layer cap when layer is true"
           },
           "output_format": {
             "type": "string",
@@ -690,7 +720,7 @@
               "svg",
               "gif"
             ],
-            "description": "GPT Image 2.6 only. jpg is treated as jpeg. For gif, omit size or send auto"
+            "description": "GPT Image 2.6: png / jpeg / webp / svg / gif; jpg is treated as jpeg; for gif omit size or send auto. Nano Banana 3: png / jpeg / webp / svg; defaults to png when background is transparent"
           },
           "style": {
             "type": "string",
