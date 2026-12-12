@@ -17,7 +17,7 @@ For Nano Banana 2 / 2.1 / Pro, see [Create Nano Banana task](/en/api-reference/i
 | `nano-banana-3` | `8k` | `nanobanana3-8k` | Flagship 8K output |
 
 - You can also pass a billing model name directly in `model` (such as `nanobanana3-4k` or `nanobanana3-8k`).
-- Standard generation is billed by resolution (`per_task`, unit price × `n`). See Layer decomposition below for layered billing. Check [Model catalog](/en/api-reference/common/model-catalog) and the create response `cost` for live prices.
+- Standard generation is billed by resolution (`per_task`, unit price × `n`). Multi-image delivery and layer decomposition settle by the number of images returned; see below. Check [Model catalog](/en/api-reference/common/model-catalog) and the create response `cost` for live prices.
 
 ## Request body
 
@@ -103,6 +103,7 @@ Ask the prompt to return the map types you need in order (for example depth, nor
 
 - Read results from `data.result.image_urls` in order.
 - `image_url` is the first image.
+- Multi-image results are billed by the number of images returned (see Billing details below).
 
 ## Billing details
 
@@ -110,9 +111,12 @@ A task is pre-authorized when you create it, then settled based on what is actua
 
 | Scenario | Pre-authorized at create | Settled on completion |
 | --- | --- | --- |
-| Standard generation (`layer` not enabled) | unit price × `n` | No adjustment |
-| Layer decomposition (`layer: true`) | unit price × `layer_max_count` | unit price × layers returned; the difference is refunded |
+| Standard generation (single image delivered) | unit price × `n` | No adjustment |
+| Multi-image delivery (for example depth / normal / segmentation maps or batch transparent cutouts with multiple `image_urls`) | unit price × `n` (usually 1) | unit price × images returned; the difference is charged or refunded |
+| Layer decomposition (`layer: true`) | unit price × `layer_max_count` | unit price × layers returned; the difference is charged or refunded |
 | Failed task | — | Full pre-authorized amount refunded |
+
+Multi-image example: if `nanobanana3-1k` has unit price `U`, a standard create pre-authorizes `1U`. If 3 images are returned (depth / normal / segmentation), the task settles at `3U` and charges an additional `2U`.
 
 Layer example: if `nanobanana3-2k` has unit price `U` and you send `layer_max_count: 3`, the task pre-authorizes `3U`. If 2 layers are returned, the task settles at `2U` and refunds `U`.
 

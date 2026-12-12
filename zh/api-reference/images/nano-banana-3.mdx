@@ -17,7 +17,7 @@ openapi: 'POST /v1/images'
 | `nano-banana-3` | `8k` | `nanobanana3-8k` | 旗舰 8K 成图 |
 
 - 也支持直接在 `model` 中传入计费模型名（如 `nanobanana3-4k`、`nanobanana3-8k`）。
-- 普通生图按分辨率对应的计费模型扣费（`per_task`，单价 × `n`）；图层拆分见下文。实际单价以 [模型目录](/zh/api-reference/common/model-catalog) 与创建响应中的 `cost` 为准。
+- 普通生图按分辨率对应的计费模型扣费（`per_task`，单价 × `n`）；多图交付与图层拆分按实际返回张数结算，见下文。实际单价以 [模型目录](/zh/api-reference/common/model-catalog) 与创建响应中的 `cost` 为准。
 
 ## 请求参数
 
@@ -103,6 +103,7 @@ openapi: 'POST /v1/images'
 
 - 结果从 `data.result.image_urls` 按顺序读取。
 - `image_url` 为第一张。
+- 多图按实际返回张数结算（见下方计费说明）。
 
 ## 计费说明
 
@@ -110,9 +111,12 @@ openapi: 'POST /v1/images'
 
 | 场景 | 提交时预扣 | 完成后结算 |
 | --- | --- | --- |
-| 普通生图（`layer` 未开启） | 单价 × `n` | 不再调整 |
-| 图层拆分（`layer: true`） | 单价 × `layer_max_count` | 单价 × 实际返回张数，差额退回余额 |
+| 普通生图（单图交付） | 单价 × `n` | 不再调整 |
+| 多图交付（如深度图 / 法线 / 分割、批量透明图等，`image_urls` 多张） | 单价 × `n`（通常为 1） | 单价 × 实际返回张数，差额补扣或退回 |
+| 图层拆分（`layer: true`） | 单价 × `layer_max_count` | 单价 × 实际返回张数，差额补扣或退回 |
 | 任务失败 | — | 预扣金额全额退回余额 |
+
+多图交付示例：`nanobanana3-1k` 单价为 `U`，普通生图预扣 `1U`；若返回 3 张（深度图 / 法线 / 分割），结算 `3U`，再补扣 `2U`。
 
 图层拆分示例：`nanobanana3-2k` 单价为 `U`，请求 `layer_max_count: 3`。提交时预扣 `3U`；实际返回 2 张，则结算 `2U`，退还 `U`。
 
