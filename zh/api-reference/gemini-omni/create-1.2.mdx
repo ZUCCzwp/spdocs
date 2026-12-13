@@ -21,10 +21,11 @@ openapi: 'POST /v1/videos'
 - `duration` / `seconds` 仅支持 **10** 或 **15**；省略时默认 **10**
 - `resolution` 固定为 `720p`（传入其他值无效或被忽略）
 - **不支持**参考音频、首尾帧（`first_image` / `last_image`）
+- 参考视频单段时长不超过 **15** 秒
 - 以下模式**互斥**，不可混用：
   - 纯文生视频（仅 `prompt`）
   - 参考图（最多 **7** 张）
-  - 参考视频（最多 **7** 个；不可与参考图同时使用）
+  - 参考视频（仅 **1** 个；时长 ≤ **15** 秒；不可与参考图同时使用）
 
 参考素材须为公网 `https://` URL。
 
@@ -37,7 +38,7 @@ openapi: 'POST /v1/videos'
 | `aspect_ratio` / `ratio` | string | 否 | 仅 `16:9`、`9:16`；默认 `16:9` |
 | `duration` / `seconds` | int \| string | 否 | **10** 或 **15**；省略时默认 **10** |
 | `images` / `reference_images` | string[] | 否 | 参考图，最多 **7** 张 |
-| `videos` / `reference_videos` | string[] | 否 | 参考视频，最多 **7** 个 |
+| `videos` / `reference_videos` | string[] | 否 | 参考视频，仅 **1** 个；时长不超过 **15** 秒 |
 | `smart_queue` | bool | 否 | 默认 `false`。为 `true` 时，近期成功率过低会先保持 `queued`，恢复后再提交（最长约 2 小时）。详见 [智能排队](/zh/api-reference/common/smart-queue) |
 
 ## 示例
@@ -82,6 +83,21 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
     "duration": 10,
     "aspect_ratio": "9:16",
     "images": ["https://example.com/ref.jpg"]
+  }'
+```
+
+### 参考视频（≤ 15 秒）
+
+```bash
+curl -X POST 'https://sigrunai.com/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "omni-1.2",
+    "prompt": "保持人物动作，改为夜景霓虹街道",
+    "duration": 15,
+    "aspect_ratio": "16:9",
+    "videos": ["https://example.com/clip.mp4"]
   }'
 ```
 

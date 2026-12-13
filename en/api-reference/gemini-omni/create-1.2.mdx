@@ -21,10 +21,11 @@ Pass `duration` (or `seconds`) as `10` or `15`. The system selects the matching 
 - `duration` / `seconds` must be **10** or **15**; defaults to **10** when omitted
 - Resolution is fixed at `720p`
 - Reference audio and first/last frames (`first_image` / `last_image`) are **not** supported
+- Each reference video must be **15** seconds or shorter
 - These modes are **mutually exclusive**:
   - Text-to-video (`prompt` only)
   - Reference images (max **7**)
-  - Reference videos (max **7**; cannot mix with reference images)
+  - Reference video (**1** only; ≤ **15**s; cannot mix with reference images)
 
 Reference media must be public `https://` URLs.
 
@@ -37,7 +38,7 @@ Reference media must be public `https://` URLs.
 | `aspect_ratio` / `ratio` | string | no | `16:9` or `9:16` only; default `16:9` |
 | `duration` / `seconds` | int \| string | no | **10** or **15**; defaults to **10** when omitted |
 | `images` / `reference_images` | string[] | no | Reference images, max **7** |
-| `videos` / `reference_videos` | string[] | no | Reference videos, max **7** |
+| `videos` / `reference_videos` | string[] | no | Reference video, **1** only; ≤ **15** seconds |
 | `smart_queue` | bool | no | Default `false`. When `true`, a very low recent success rate keeps the task `queued` until recovery (up to about 2 hours). See [Smart queue](/en/api-reference/common/smart-queue) |
 
 ## Examples
@@ -82,6 +83,21 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
     "duration": 10,
     "aspect_ratio": "9:16",
     "images": ["https://example.com/ref.jpg"]
+  }'
+```
+
+### Reference video (≤ 15s)
+
+```bash
+curl -X POST 'https://sigrunai.com/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "omni-1.2",
+    "prompt": "Keep the character motion, restyle as a neon night street",
+    "duration": 15,
+    "aspect_ratio": "16:9",
+    "videos": ["https://example.com/clip.mp4"]
   }'
 ```
 
