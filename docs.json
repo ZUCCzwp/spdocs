@@ -81,7 +81,9 @@
               {
                 "group": "GPT Image 2.6",
                 "pages": [
-                  "en/api-reference/images/gpt-image-2.6"
+                  "en/api-reference/images/gpt-image-2.6",
+                  "en/api-reference/images/gpt-image-2.6-flare",
+                  "en/api-reference/images/gpt-image-2.6-sunburst"
                 ]
               },
               {
@@ -254,7 +256,9 @@
               {
                 "group": "GPT Image 2.6",
                 "pages": [
-                  "zh/api-reference/images/gpt-image-2.6"
+                  "zh/api-reference/images/gpt-image-2.6",
+                  "zh/api-reference/images/gpt-image-2.6-flare",
+                  "zh/api-reference/images/gpt-image-2.6-sunburst"
                 ]
               },
               {

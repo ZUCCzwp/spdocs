@@ -5,14 +5,14 @@ openapi: 'POST /v1/images'
 
 创建 GPT Image 2.6 异步生图任务。成功后返回 `task_id`，请用 [查询图片任务](/zh/api-reference/images/query) 轮询，完成后从 `result.image_url` 取图。
 
-GPT Image 2 见 [创建 GPT Image 2 任务](/zh/api-reference/images/create)。GPT Image 2.5 见 [创建 GPT Image 2.5 任务](/zh/api-reference/images/gpt-image-2.5)。Nano Banana 见 [创建 Nano Banana 任务](/zh/api-reference/images/nano-banana)。
+分模型文档：[Flare](/zh/api-reference/images/gpt-image-2.6-flare)、[Sunburst](/zh/api-reference/images/gpt-image-2.6-sunburst)。GPT Image 2 见 [创建 GPT Image 2 任务](/zh/api-reference/images/create)。GPT Image 2.5 见 [创建 GPT Image 2.5 任务](/zh/api-reference/images/gpt-image-2.5)。Nano Banana 见 [创建 Nano Banana 任务](/zh/api-reference/images/nano-banana)。
 
 ## 模型
 
-| `model` | 说明 | 计费 |
-| --- | --- | --- |
-| `gpt-image-2.6-flare` | 更快 | `per_task` |
-| `gpt-image-2.6-sunburst` | 更精细 | `per_task` |
+| `model` | 说明 | 计费 | 文档 |
+| --- | --- | --- | --- |
+| `gpt-image-2.6-flare` | 更快 | `per_task` | [Flare](/zh/api-reference/images/gpt-image-2.6-flare) |
+| `gpt-image-2.6-sunburst` | 更精细 | `per_task` | [Sunburst](/zh/api-reference/images/gpt-image-2.6-sunburst) |
 
 两个模型各自按次计费。`quality` 只影响生成效果，不改变单价。实际单价以 [模型目录](/zh/api-reference/common/model-catalog) 和创建响应里的 `cost` 为准。
 

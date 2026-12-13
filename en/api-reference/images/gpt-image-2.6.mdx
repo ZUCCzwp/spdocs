@@ -5,14 +5,14 @@ openapi: 'POST /v1/images'
 
 Create an async GPT Image 2.6 task. Poll with [Query image task](/en/api-reference/images/query) and read `result.image_url` when completed.
 
-For GPT Image 2, see [Create GPT Image 2 task](/en/api-reference/images/create). For GPT Image 2.5, see [Create GPT Image 2.5 task](/en/api-reference/images/gpt-image-2.5). For Nano Banana, see [Create Nano Banana task](/en/api-reference/images/nano-banana).
+Per-model docs: [Flare](/en/api-reference/images/gpt-image-2.6-flare), [Sunburst](/en/api-reference/images/gpt-image-2.6-sunburst). For GPT Image 2, see [Create GPT Image 2 task](/en/api-reference/images/create). For GPT Image 2.5, see [Create GPT Image 2.5 task](/en/api-reference/images/gpt-image-2.5). For Nano Banana, see [Create Nano Banana task](/en/api-reference/images/nano-banana).
 
 ## Models
 
-| `model` | Notes | Billing |
-| --- | --- | --- |
-| `gpt-image-2.6-flare` | Faster | `per_task` |
-| `gpt-image-2.6-sunburst` | Finer detail | `per_task` |
+| `model` | Notes | Billing | Docs |
+| --- | --- | --- | --- |
+| `gpt-image-2.6-flare` | Faster | `per_task` | [Flare](/en/api-reference/images/gpt-image-2.6-flare) |
+| `gpt-image-2.6-sunburst` | Finer detail | `per_task` | [Sunburst](/en/api-reference/images/gpt-image-2.6-sunburst) |
 
 Each model has its own per-task price. `quality` changes the render, not the price. Check the [model catalog](/en/api-reference/common/model-catalog) and `cost` on the create response for the current unit price.
 
