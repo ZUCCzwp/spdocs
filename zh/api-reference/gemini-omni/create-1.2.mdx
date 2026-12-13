@@ -1,0 +1,114 @@
+---
+title: '创建 Omni 1.2 视频'
+openapi: 'POST /v1/videos'
+---
+
+创建 **Omni 1.2**（`omni-1.2`）异步视频任务。使用统一入口 `POST /v1/videos`，并设置 `model` 为 `omni-1.2`。成功后返回 `task_id`，用 [查询视频任务](/zh/api-reference/common/query) 轮询，完成后从 `result.video_url` 取片。
+
+固定 10 秒档见 [创建 Omni 10s 视频](/zh/api-reference/gemini-omni/create)。
+
+## 模型
+
+| `model` | 时长 | 分辨率 | 计费 |
+| --- | --- | --- | --- |
+| `omni-1.2` | **10** / **15** 秒 | 固定 **720p** | `per_task`（按时长分档） |
+
+传入 `duration`（或 `seconds`）为 `10` 或 `15`；系统按时长落到对应计费档。实际单价以 [模型目录](/zh/api-reference/common/model-catalog) 与创建响应中的 `cost` 为准。
+
+## 约束
+
+- 画幅仅支持 `16:9`、`9:16`；默认 `16:9`
+- `duration` / `seconds` 仅支持 **10** 或 **15**；省略时默认 **10**
+- `resolution` 固定为 `720p`（传入其他值无效或被忽略）
+- **不支持**参考音频、首尾帧（`first_image` / `last_image`）
+- 以下模式**互斥**，不可混用：
+  - 纯文生视频（仅 `prompt`）
+  - 参考图（最多 **7** 张）
+  - 参考视频（最多 **7** 个；不可与参考图同时使用）
+
+参考素材须为公网 `https://` URL。
+
+## 请求参数
+
+| 字段 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `model` | string | 是 | `omni-1.2` |
+| `prompt` | string | 是 | 生成描述，不能为空 |
+| `aspect_ratio` / `ratio` | string | 否 | 仅 `16:9`、`9:16`；默认 `16:9` |
+| `duration` / `seconds` | int \| string | 否 | **10** 或 **15**；省略时默认 **10** |
+| `images` / `reference_images` | string[] | 否 | 参考图，最多 **7** 张 |
+| `videos` / `reference_videos` | string[] | 否 | 参考视频，最多 **7** 个 |
+| `smart_queue` | bool | 否 | 默认 `false`。为 `true` 时，近期成功率过低会先保持 `queued`，恢复后再提交（最长约 2 小时）。详见 [智能排队](/zh/api-reference/common/smart-queue) |
+
+## 示例
+
+### 文生视频（10 秒）
+
+```bash
+curl -X POST 'https://sigrunai.com/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "omni-1.2",
+    "prompt": "一只金毛犬在阳光下的草地奔跑，电影感跟拍",
+    "duration": 10,
+    "aspect_ratio": "16:9"
+  }'
+```
+
+### 文生视频（15 秒）
+
+```bash
+curl -X POST 'https://sigrunai.com/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "omni-1.2",
+    "prompt": "航拍海岸线，海浪缓缓拍打礁石，傍晚暖光",
+    "duration": 15,
+    "aspect_ratio": "16:9"
+  }'
+```
+
+### 参考图
+
+```bash
+curl -X POST 'https://sigrunai.com/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "omni-1.2",
+    "prompt": "角色沿街行走，镜头跟拍，光影自然",
+    "duration": 10,
+    "aspect_ratio": "9:16",
+    "images": ["https://example.com/ref.jpg"]
+  }'
+```
+
+成功响应示例：
+
+```json
+{
+  "code": 20000,
+  "msg": "提交成功",
+  "data": {
+    "task_id": "vid_xxxxxxxx",
+    "status": "queued",
+    "progress": 0,
+    "model": "omni-1.2",
+    "cost": 0,
+    "result": {}
+  }
+}
+```
+
+`cost` 为本次扣费（积分），以实际响应为准。
+
+## 轮询
+
+```bash
+curl -X GET 'https://sigrunai.com/v1/videos/vid_xxxxxxxx' \
+  -H 'Authorization: Bearer sk_xxx'
+```
+
+状态说明见 [查询视频任务](/zh/api-reference/common/query)。完成后读取 `data.result.video_url`（约保留 **3** 天，请及时转存）。

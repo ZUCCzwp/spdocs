@@ -19,6 +19,7 @@ Pass the catalog `model_name` from the [model catalog](/en/api-reference/common/
 | Image | `seedream-5.5` | Async; `resolution` (`1K` / `2K`) sets the tier; up to 8 reference images |
 | Image | `muse-image` | Per task; 1 image; up to 10 reference images; ratio optional |
 | Video | `omni` | Omni; fixed 10s, 720p |
+| Video | `omni-1.2` | Omni 1.2; 10 / 15s, 720p; per task |
 | Video | `sd2-720p-dl` | Fixed 15s; fixed 720p; per task |
 | Video | `sd2-720p-db` | 5 / 10 / 15s; fixed 720p; per task |
 | Video | `sd2-480p-ac` / `sd2-720p-ac` | 4–15s; per task; choose the model by resolution |
@@ -53,7 +54,7 @@ API paths start with `/v1`. On your own domain, replace the host with the curren
 | Create image task | `POST /v1/images` |
 | Query image task | `GET /v1/images/{task_id}` |
 | Create video task | `POST /v1/videos` |
-| Create Omni video | `POST /v1/videos` (`model=omni`) |
+| Create Omni video | `POST /v1/videos` (`model=omni` / `omni-1.2`) |
 | Query video task | `GET /v1/videos/{task_id}` |
 | Smart queue | Optional `smart_queue` on create; see [Smart queue](/en/api-reference/common/smart-queue) |
 | Upload file | `POST /v1/files` |
@@ -110,6 +111,13 @@ API paths start with `/v1`. On your own domain, replace the host with the curren
     href="/en/api-reference/gemini-omni/create"
   >
     Gemini Omni · fixed 10s 720p
+  </Card>
+  <Card
+    title="Omni 1.2"
+    icon="video"
+    href="/en/api-reference/gemini-omni/create-1.2"
+  >
+    Omni 1.2 · 10 / 15s 720p
   </Card>
   <Card
     title="Generate videos"

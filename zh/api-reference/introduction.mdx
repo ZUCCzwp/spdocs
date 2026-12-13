@@ -19,6 +19,7 @@ description: 'AI Platform OpenAPI 接入说明'
 | 图片 | `seedream-5.5` | 异步生图；用 `resolution`（`1K` / `2K`）选择档位并计费；参考图最多 8 张 |
 | 图片 | `muse-image` | 按次；每次 1 张；参考图最多 10 张；比例可省略 |
 | 视频 | `omni` | Omni；固定 10 秒、720p |
+| 视频 | `omni-1.2` | Omni 1.2；10 / 15 秒、720p；按次 |
 | 视频 | `sd2-720p-dl` | 固定 15 秒；固定 720p；按次 |
 | 视频 | `sd2-720p-db` | 5 / 10 / 15 秒；固定 720p；按次 |
 | 视频 | `sd2-480p-ac` / `sd2-720p-ac` | 4–15 秒；按次；按分辨率选模型 |
@@ -53,7 +54,7 @@ https://sigrunai.com
 | 创建图片任务 | `POST /v1/images` |
 | 查询图片任务 | `GET /v1/images/{task_id}` |
 | 创建视频任务 | `POST /v1/videos` |
-| 创建 Omni 视频 | `POST /v1/videos`（`model=omni`） |
+| 创建 Omni 视频 | `POST /v1/videos`（`model=omni` / `omni-1.2`） |
 | 查询视频任务 | `GET /v1/videos/{task_id}` |
 | 智能排队 | 创建时可选 `smart_queue`，见 [智能排队](/zh/api-reference/common/smart-queue) |
 | 上传文件 | `POST /v1/files` |
@@ -110,6 +111,13 @@ https://sigrunai.com
     href="/zh/api-reference/gemini-omni/create"
   >
     Gemini Omni · 固定 10 秒 720p
+  </Card>
+  <Card
+    title="Omni 1.2"
+    icon="video"
+    href="/zh/api-reference/gemini-omni/create-1.2"
+  >
+    Omni 1.2 · 10 / 15 秒 720p
   </Card>
   <Card
     title="生成视频"

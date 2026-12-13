@@ -117,7 +117,8 @@
               {
                 "group": "Gemini Omni",
                 "pages": [
-                  "en/api-reference/gemini-omni/create"
+                  "en/api-reference/gemini-omni/create",
+                  "en/api-reference/gemini-omni/create-1.2"
                 ]
               },
               {
@@ -289,7 +290,8 @@
               {
                 "group": "Gemini Omni",
                 "pages": [
-                  "zh/api-reference/gemini-omni/create"
+                  "zh/api-reference/gemini-omni/create",
+                  "zh/api-reference/gemini-omni/create-1.2"
                 ]
               },
               {
