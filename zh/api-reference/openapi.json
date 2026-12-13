@@ -105,6 +105,20 @@
                     "style": "photorealistic",
                     "negative_prompt": "watermark, text"
                   }
+                },
+                "midjourneyV9": {
+                  "summary": "midjourney-v9",
+                  "value": {
+                    "model": "midjourney-v9",
+                    "operation": "imagine",
+                    "prompt": "一盏青瓷台灯放在亚麻桌布上，清晨侧光，浅景深，静物摄影",
+                    "size": "3:4",
+                    "resolution": "2K",
+                    "stylize": 150,
+                    "chaos": 10,
+                    "seed": 42,
+                    "no": "文字, 水印, 边框"
+                  }
                 }
               }
             }
@@ -641,14 +655,19 @@
         "properties": {
           "model": {
             "type": "string",
-            "description": "目录 model_name：gpt-image-2、gpt-image-2.5、gpt-image-2.6（按 resolution 计费）、gpt-image-2.6-flare / gpt-image-2.6-sunburst、nano-banana-2 / nano-banana-2.1 / nano-banana-pro / nano-banana-3、seedream-5.5，或 muse-image。以前的模型名仍可提交。",
+            "description": "目录 model_name：gpt-image-2、gpt-image-2.5、gpt-image-2.6（按 resolution 计费）、gpt-image-2.6-flare / gpt-image-2.6-sunburst、nano-banana-2 / nano-banana-2.1 / nano-banana-pro / nano-banana-3、seedream-5.5、midjourney-v9，或 muse-image。以前的模型名仍可提交。",
             "example": "nano-banana-3"
           },
           "prompt": {
             "type": "string",
             "minLength": 1,
             "maxLength": 32000,
-            "description": "GPT Image 2 / Seedream 5.5 / Muse Image 最长 4000；GPT Image 2.5 与 GPT Image 2.6 最长 32000；Nano Banana 最长 10000。Nano Banana / Seedream 有参考图时可为空。Nano Banana 3 有 videos 时也可为空。Muse Image 与 GPT Image 2.5 的 prompt 必填"
+            "description": "GPT Image 2 / Seedream 5.5 / Muse Image 最长 4000；GPT Image 2.5 与 GPT Image 2.6 最长 32000；Nano Banana 最长 10000；Midjourney v9 最长 5000。Nano Banana / Seedream 有参考图时可为空。Nano Banana 3 有 videos 时也可为空。Muse Image 与 GPT Image 2.5 的 prompt 必填"
+          },
+          "operation": {
+            "type": "string",
+            "description": "仅 Midjourney v9。动作名，默认 imagine；也支持 blend、describe、upscale、variation、reroll、remix、change、simple_change、modal 等",
+            "example": "imagine"
           },
           "quality": {
             "type": "string",
@@ -995,8 +1014,41 @@
           "image_url": {
             "type": "string"
           },
+          "image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "多图结果（如 Midjourney 候选）"
+          },
           "video_url": {
             "type": "string"
+          },
+          "buttons": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "custom_id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Midjourney 后续动作按钮"
+          },
+          "descriptions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Midjourney describe 返回的文字"
+          },
+          "mj_task_id": {
+            "type": "string",
+            "description": "Midjourney 后续动作可用的任务号"
           }
         }
       },

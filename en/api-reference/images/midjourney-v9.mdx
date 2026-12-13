@@ -1,0 +1,350 @@
+---
+title: 'Create Midjourney v9 task'
+openapi: 'POST /v1/images'
+---
+
+Create an async Midjourney v9 image task. Poll with [Query image task](/en/api-reference/images/query).
+
+When generation finishes, read `data.result.image_url` (first image) and `data.result.image_urls` (all candidates). Follow-up actions also return `data.result.buttons`. For `describe`, read `data.result.descriptions`.
+
+Other image models: [GPT Image 2](/en/api-reference/images/create), [GPT Image 2.6](/en/api-reference/images/gpt-image-2.6), [Nano Banana](/en/api-reference/images/nano-banana), [Seedream 5.5](/en/api-reference/images/seedream-5.5), [Muse Image](/en/api-reference/images/muse-image).
+
+## Models
+
+| `model` | Notes | `resolution` | Billing keys |
+| --- | --- | --- | --- |
+| `midjourney-v9` | Text-to-image / reference / follow-up actions; `n` is always 1 | `1K` / `2K` / `4K` (also `1k` / `2k` / `4k`) | `midjourney-v9-1k` / `midjourney-v9-2k` / `midjourney-v9-4k` |
+
+Billing is by resolution (`per_task`, one submit per request). If you omit `resolution`, billing uses `1K`. Follow-up actions without a resolution bill as `2K`. You may also pass a billing key as `model`. Check [Model catalog](/en/api-reference/common/model-catalog) and the create response `cost` for live prices.
+
+- `1K` / `2K`: usually up to 4 candidate images.
+- `4K`: auto-upscales and usually returns one final image; do not combine with `hd`.
+
+## Request body
+
+### Common fields
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | `midjourney-v9`, or `midjourney-v9-1k` / `midjourney-v9-2k` / `midjourney-v9-4k` |
+| `operation` | string | no | Action, default `imagine`. See Actions below |
+| `prompt` | string | conditional | Required for text-to-image and most actions; up to **5000** characters |
+| `n` | int | no | Always **1** |
+| `resolution` | string | no | `1K` / `2K` / `4K`; selects the billing key |
+| `ratio` / `size` | string | no | Aspect: `auto`, `1:1`, `3:2`, `2:3`, `4:3`, `3:4`, `5:4`, `4:5`, `16:9`, `9:16`, `21:9`. `aspect_ratio` is also accepted |
+| `images` | string[] | no | Public reference URLs, max **5**. Object arrays `[{"image_url":"..."}]` are also accepted |
+| `image` | string | no | Single reference URL (for example `describe`) |
+| `response_format` | string | no | `url` (default) or `b64_json` |
+| `smart_queue` | bool | no | Default `false`. See [Smart queue](/en/api-reference/common/smart-queue) |
+
+### Optional imagine fields
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `raw` / `hd` / `tile` | bool | Raw style / HD (do not use with `4K`) / seamless tile |
+| `stylize` / `chaos` / `weird` / `seed` / `stop` | number | Style and randomness controls |
+| `no` / `negative_prompt` | string | Elements to exclude |
+| `iw` | number | Reference image weight |
+| `sref` / `sw` | string / int | Style reference and weight |
+| `dref` / `dw` | string[] / number | Depth reference and weight |
+| `personalize` | object | Personalization, for example `{"profiles":["..."]}` |
+
+### Follow-up fields
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `task_id` | string | Parent task ID. Pass this platform `task_id` (resolved automatically) or `result.mj_task_id` from query |
+| `index` | int | Candidate index **1–4** (`upscale` / `variation` / some `change` calls) |
+| `custom_id` | string | From query `result.buttons[].custom_id` |
+| `action` | string | For `change`: `UPSCALE` / `VARIATION` / `REROLL` |
+| `content` | string | For `simple_change`, for example `{mj_task_id} U1` |
+| `zoom_ratio` | number | For `modal` custom zoom |
+| `mask` / `mask_url` | string | For `modal` inpaint (same-size PNG Base64 / data URI) |
+| `enable_remix` | bool | Allow prompt edits for `remix` |
+
+## Actions
+
+| `operation` | Notes | Key fields |
+| --- | --- | --- |
+| `imagine` | Text-to-image / reference (default) | `prompt`; optional `images` |
+| `blend` | Blend images | `images` **2–5** |
+| `describe` | Reverse prompt | `image` or `images[0]` |
+| `upscale` | Upscale one candidate | `task_id` + `index` |
+| `variation` | Variation | `task_id` + `index` |
+| `reroll` | Regenerate candidates | `task_id` |
+| `high_variation` / `low_variation` | Strong / subtle variation | `task_id` + `custom_id` |
+| `zoom` / `custom_zoom` / `pan` / `inpaint` / `action` | Zoom / pan / inpaint / run button | `task_id` + `custom_id` |
+| `remix` | Remix with a new prompt | `task_id` + `custom_id` + `prompt` |
+| `change` | Basic action | `task_id` + `action` (+ `index`) |
+| `simple_change` | Short command | `content`, for example `xxx U1` / `V2` / `R` |
+| `modal` | Confirm custom zoom or inpaint | `task_id` + `zoom_ratio` or `mask` |
+
+Local multipart upload and `file_id` are not supported. Use public `http` / `https` URLs for references.
+
+## Query result
+
+| Field | Description |
+| --- | --- |
+| `result.image_url` | First image |
+| `result.image_urls` | All candidates / multi-image results |
+| `result.buttons` | Follow-up buttons (`custom_id`, `label`) |
+| `result.descriptions` | Text from `describe` |
+| `result.mj_task_id` | Task id for follow-ups; you can still pass this platform `task_id` |
+
+Download or archive generated images promptly.
+
+## Examples
+
+### Text-to-image (2K, with style controls)
+
+```bash
+curl -X POST 'https://sigrunai.com/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "midjourney-v9",
+    "operation": "imagine",
+    "prompt": "A celadon lamp on a linen tablecloth, soft morning side light, shallow depth of field, still-life photography",
+    "size": "3:4",
+    "resolution": "2K",
+    "stylize": 150,
+    "chaos": 10,
+    "seed": 42,
+    "no": "text, watermark, border"
+  }'
+```
+
+Create success response:
+
+```json
+{
+  "code": 20000,
+  "msg": "submitted",
+  "data": {
+    "task_id": "img_xxxxxxxx",
+    "status": "queued",
+    "progress": 0,
+    "model": "midjourney-v9-2k",
+    "cost": 0.2,
+    "result": {}
+  }
+}
+```
+
+### 4K final image
+
+`4K` auto-upscales and usually returns one image. Do not combine with `hd`.
+
+```bash
+curl -X POST 'https://sigrunai.com/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "midjourney-v9",
+    "prompt": "Minimal building facade, morning side light and glass reflections, ultra-sharp detail",
+    "ratio": "16:9",
+    "resolution": "4K",
+    "raw": true
+  }'
+```
+
+### Reference edit
+
+```bash
+curl -X POST 'https://sigrunai.com/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "midjourney-v9",
+    "prompt": "Keep the product outline and logo placement, switch the material to frosted glass, soft studio light",
+    "resolution": "2K",
+    "size": "1:1",
+    "images": [
+      "https://example.com/product.jpg",
+      "https://example.com/style-ref.jpg"
+    ],
+    "iw": 1.5,
+    "sw": 80
+  }'
+```
+
+### Blend
+
+```bash
+curl -X POST 'https://sigrunai.com/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "midjourney-v9",
+    "operation": "blend",
+    "prompt": "Blend composition and color from the reference images",
+    "resolution": "2K",
+    "images": [
+      "https://example.com/a.jpg",
+      "https://example.com/b.jpg",
+      "https://example.com/c.jpg"
+    ]
+  }'
+```
+
+### Describe
+
+```bash
+curl -X POST 'https://sigrunai.com/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "midjourney-v9",
+    "operation": "describe",
+    "prompt": "Reverse the prompt",
+    "image": "https://example.com/photo.jpg",
+    "resolution": "1K"
+  }'
+```
+
+### Query the parent task
+
+After generation finishes, poll and read candidates plus follow-up buttons:
+
+```bash
+curl -X GET 'https://sigrunai.com/v1/images/img_xxxxxxxx' \
+  -H 'Authorization: Bearer sk_xxx'
+```
+
+```json
+{
+  "code": 20000,
+  "msg": "ok",
+  "data": {
+    "task_id": "img_xxxxxxxx",
+    "status": "completed",
+    "progress": 100,
+    "model": "midjourney-v9-2k",
+    "cost": 0.2,
+    "result": {
+      "image_url": "https://example.com/out/1.png",
+      "image_urls": [
+        "https://example.com/out/1.png",
+        "https://example.com/out/2.png",
+        "https://example.com/out/3.png",
+        "https://example.com/out/4.png"
+      ],
+      "mj_task_id": "mj_task_xxx",
+      "buttons": [
+        { "custom_id": "MJ::JOB::upsample::1::xxx", "label": "U1" },
+        { "custom_id": "MJ::JOB::upsample::2::xxx", "label": "U2" },
+        { "custom_id": "MJ::JOB::variation::1::xxx", "label": "V1" },
+        { "custom_id": "MJ::JOB::reroll::0::xxx", "label": "🔄" }
+      ]
+    }
+  }
+}
+```
+
+For `describe`, read `result.descriptions` (string array). `image_urls` may be empty.
+
+### Upscale the second candidate
+
+You can pass this platform's parent `task_id` directly:
+
+```bash
+curl -X POST 'https://sigrunai.com/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "midjourney-v9",
+    "operation": "upscale",
+    "prompt": "Upscale the second image",
+    "task_id": "img_xxxxxxxx",
+    "index": 2,
+    "resolution": "2K"
+  }'
+```
+
+### Variation and reroll
+
+```bash
+curl -X POST 'https://sigrunai.com/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "midjourney-v9",
+    "operation": "variation",
+    "prompt": "Create a variation of the third image",
+    "task_id": "img_xxxxxxxx",
+    "index": 3
+  }'
+```
+
+```bash
+curl -X POST 'https://sigrunai.com/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "midjourney-v9",
+    "operation": "reroll",
+    "prompt": "Regenerate candidates",
+    "task_id": "img_xxxxxxxx"
+  }'
+```
+
+### Run an action with button custom_id
+
+Take `custom_id` from query `buttons`:
+
+```bash
+curl -X POST 'https://sigrunai.com/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "midjourney-v9",
+    "operation": "high_variation",
+    "prompt": "Strong variation",
+    "task_id": "img_xxxxxxxx",
+    "custom_id": "MJ::JOB::high_variation::1::xxx"
+  }'
+```
+
+```bash
+curl -X POST 'https://sigrunai.com/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "midjourney-v9",
+    "operation": "remix",
+    "prompt": "Switch to a rainy neon street while keeping the pose",
+    "task_id": "img_xxxxxxxx",
+    "custom_id": "MJ::JOB::remix::1::xxx",
+    "enable_remix": true
+  }'
+```
+
+### change / simple_change
+
+```bash
+curl -X POST 'https://sigrunai.com/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "midjourney-v9",
+    "operation": "change",
+    "prompt": "Upscale the first image",
+    "task_id": "img_xxxxxxxx",
+    "action": "UPSCALE",
+    "index": 1
+  }'
+```
+
+`content` can also be `{mj_task_id} U1` / `V2` / `R`:
+
+```bash
+curl -X POST 'https://sigrunai.com/v1/images' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "midjourney-v9",
+    "operation": "simple_change",
+    "prompt": "Upscale the first image",
+    "content": "mj_task_xxx U1"
+  }'
+```

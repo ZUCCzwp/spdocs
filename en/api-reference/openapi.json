@@ -105,6 +105,20 @@
                     "style": "photorealistic",
                     "negative_prompt": "watermark, text"
                   }
+                },
+                "midjourneyV9": {
+                  "summary": "midjourney-v9",
+                  "value": {
+                    "model": "midjourney-v9",
+                    "operation": "imagine",
+                    "prompt": "A celadon lamp on a linen tablecloth, soft morning side light, shallow depth of field, still-life photography",
+                    "size": "3:4",
+                    "resolution": "2K",
+                    "stylize": 150,
+                    "chaos": 10,
+                    "seed": 42,
+                    "no": "text, watermark, border"
+                  }
                 }
               }
             }
@@ -641,14 +655,19 @@
         "properties": {
           "model": {
             "type": "string",
-            "description": "Catalog model_name: gpt-image-2, gpt-image-2.5, gpt-image-2.6 (billed by resolution), gpt-image-2.6-flare / gpt-image-2.6-sunburst, nano-banana-2 / nano-banana-2.1 / nano-banana-pro / nano-banana-3, seedream-5.5, or muse-image. Older model names still work.",
+            "description": "Catalog model_name: gpt-image-2, gpt-image-2.5, gpt-image-2.6 (billed by resolution), gpt-image-2.6-flare / gpt-image-2.6-sunburst, nano-banana-2 / nano-banana-2.1 / nano-banana-pro / nano-banana-3, seedream-5.5, midjourney-v9, or muse-image. Older model names still work.",
             "example": "nano-banana-3"
           },
           "prompt": {
             "type": "string",
             "minLength": 1,
             "maxLength": 32000,
-            "description": "GPT Image 2 / Seedream 5.5 / Muse Image max 4000; GPT Image 2.5 and GPT Image 2.6 max 32000; Nano Banana max 10000. Nano Banana / Seedream prompt is optional when images are provided. Nano Banana 3 prompt is also optional when videos is provided. Muse Image and GPT Image 2.5 prompts are required"
+            "description": "GPT Image 2 / Seedream 5.5 / Muse Image max 4000; GPT Image 2.5 and GPT Image 2.6 max 32000; Nano Banana max 10000; Midjourney v9 max 5000. Nano Banana / Seedream prompt is optional when images are provided. Nano Banana 3 prompt is also optional when videos is provided. Muse Image and GPT Image 2.5 prompts are required"
+          },
+          "operation": {
+            "type": "string",
+            "description": "Midjourney v9 only. Action name, default imagine; also blend, describe, upscale, variation, reroll, remix, change, simple_change, modal, and related follow-ups",
+            "example": "imagine"
           },
           "quality": {
             "type": "string",
@@ -995,8 +1014,41 @@
           "image_url": {
             "type": "string"
           },
+          "image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Multi-image results (for example Midjourney candidates)"
+          },
           "video_url": {
             "type": "string"
+          },
+          "buttons": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "custom_id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Midjourney follow-up buttons"
+          },
+          "descriptions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Text from Midjourney describe"
+          },
+          "mj_task_id": {
+            "type": "string",
+            "description": "Midjourney task id for follow-up actions"
           }
         }
       },

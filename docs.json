@@ -106,6 +106,12 @@
                 ]
               },
               {
+                "group": "Midjourney v9",
+                "pages": [
+                  "en/api-reference/images/midjourney-v9"
+                ]
+              },
+              {
                 "group": "Muse Image",
                 "pages": [
                   "en/api-reference/images/muse-image"
@@ -278,6 +284,12 @@
                 "group": "Seedream 5.5",
                 "pages": [
                   "zh/api-reference/images/seedream-5.5"
+                ]
+              },
+              {
+                "group": "Midjourney v9",
+                "pages": [
+                  "zh/api-reference/images/midjourney-v9"
                 ]
               },
               {

@@ -16,6 +16,16 @@ Create and query share the same `data` shape. `data.cost` is the charged amount 
 | `completed` / `success` / `succeeded` | Done — read `result.image_url` |
 | `failed` | Failed — see `error_message` |
 
+### Result fields
+
+| Field | Description |
+| --- | --- |
+| `result.image_url` | First image |
+| `result.image_urls` | Multi-image results (for example Midjourney candidates or layer outputs) |
+| `result.buttons` | Midjourney follow-up buttons (`custom_id`, `label`) |
+| `result.descriptions` | Text from Midjourney `describe` |
+| `result.mj_task_id` | Midjourney task id for follow-up actions |
+
 ```bash
 curl -X GET 'https://sigrunai.com/v1/images/img_xxxxxxxx' \
   -H 'Authorization: Bearer sk_xxx'

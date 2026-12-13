@@ -18,6 +18,7 @@ Pass the catalog `model_name` from the [model catalog](/en/api-reference/common/
 | Image | `nano-banana-2` / `nano-banana-2.1` / `nano-banana-pro` | Async; pick the tier with `resolution` |
 | Image | `nano-banana-3` | Async; `1k` / `2k` / `4k` / `8k`; transparent, layers, SVG, video-to-image |
 | Image | `seedream-5.5` | Async; `resolution` (`1K` / `2K`) sets the tier; up to 8 reference images |
+| Image | `midjourney-v9` | Async generation and follow-up actions; `resolution` (`1K` / `2K` / `4K`) sets the tier; up to 5 reference images |
 | Image | `muse-image` | Per task; 1 image; up to 10 reference images; ratio optional |
 | Video | `omni` | Omni; fixed 10s, 720p |
 | Video | `omni-1.2` | Omni 1.2; 10 / 15s, 720p; per task |
@@ -98,6 +99,13 @@ API paths start with `/v1`. On your own domain, replace the host with the curren
     href="/en/api-reference/images/seedream-5.5"
   >
     1K / 2K, billed by resolution
+  </Card>
+  <Card
+    title="Midjourney v9"
+    icon="image"
+    href="/en/api-reference/images/midjourney-v9"
+  >
+    1K / 2K / 4K; upscale, variation, and more
   </Card>
   <Card
     title="Muse Image"

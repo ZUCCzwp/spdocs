@@ -16,6 +16,16 @@ openapi: 'GET /v1/images/{taskId}'
 | `completed` / `success` / `succeeded` | 成功，可读 `result.image_url` |
 | `failed` | 失败，见 `error_message` |
 
+### 结果字段
+
+| 字段 | 说明 |
+| --- | --- |
+| `result.image_url` | 首张图 |
+| `result.image_urls` | 多图结果（如 Midjourney 候选、图层拆分） |
+| `result.buttons` | Midjourney 后续动作按钮（含 `custom_id`、`label`） |
+| `result.descriptions` | Midjourney `describe` 返回的文字 |
+| `result.mj_task_id` | Midjourney 后续动作可用的任务号 |
+
 ```bash
 curl -X GET 'https://sigrunai.com/v1/images/img_xxxxxxxx' \
   -H 'Authorization: Bearer sk_xxx'

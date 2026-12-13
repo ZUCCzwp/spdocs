@@ -18,6 +18,7 @@ description: 'AI Platform OpenAPI 接入说明'
 | 图片 | `nano-banana-2` / `nano-banana-2.1` / `nano-banana-pro` | 异步生图；用 `resolution` 选择档位并计费 |
 | 图片 | `nano-banana-3` | 异步生图；`1k` / `2k` / `4k` / `8k`；支持透明图、图层拆分、SVG、视频参考生图 |
 | 图片 | `seedream-5.5` | 异步生图；用 `resolution`（`1K` / `2K`）选择档位并计费；参考图最多 8 张 |
+| 图片 | `midjourney-v9` | 异步生图与后续动作；用 `resolution`（`1K` / `2K` / `4K`）选择档位并计费；参考图最多 5 张 |
 | 图片 | `muse-image` | 按次；每次 1 张；参考图最多 10 张；比例可省略 |
 | 视频 | `omni` | Omni；固定 10 秒、720p |
 | 视频 | `omni-1.2` | Omni 1.2；10 / 15 秒、720p；按次 |
@@ -98,6 +99,13 @@ https://sigrunai.com
     href="/zh/api-reference/images/seedream-5.5"
   >
     1K / 2K，按 resolution 计费
+  </Card>
+  <Card
+    title="Midjourney v9"
+    icon="image"
+    href="/zh/api-reference/images/midjourney-v9"
+  >
+    1K / 2K / 4K；支持放大与变体等动作
   </Card>
   <Card
     title="Muse Image"
