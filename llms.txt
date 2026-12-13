@@ -14,7 +14,7 @@ Auth: Authorization: Bearer <API Key>
 - [Key balance](/zh/api-reference/common/key-balance.mdx): GET /v1/key/balance
 - [Balance webhook](/zh/api-reference/common/balance-webhook.mdx)
 - [Create image](/zh/api-reference/images/create.mdx): POST /v1/images (gpt-image-2)
-- [GPT Image 2.6](/zh/api-reference/images/gpt-image-2.6.mdx): POST /v1/images · overview
+- [GPT Image 2.6](/zh/api-reference/images/gpt-image-2.6.mdx): POST /v1/images · model gpt-image-2.6 · billed by resolution
 - [GPT Image 2.6 Flare](/zh/api-reference/images/gpt-image-2.6-flare.mdx): POST /v1/images · model gpt-image-2.6-flare
 - [GPT Image 2.6 Sunburst](/zh/api-reference/images/gpt-image-2.6-sunburst.mdx): POST /v1/images · model gpt-image-2.6-sunburst
 - [Query image](/zh/api-reference/images/query.mdx): GET /v1/images/{task_id}
@@ -39,7 +39,7 @@ Auth: Authorization: Bearer <API Key>
 - [Key balance](/en/api-reference/common/key-balance.mdx): GET /v1/key/balance
 - [Balance webhook](/en/api-reference/common/balance-webhook.mdx)
 - [Create image](/en/api-reference/images/create.mdx)
-- [GPT Image 2.6](/en/api-reference/images/gpt-image-2.6.mdx): POST /v1/images · overview
+- [GPT Image 2.6](/en/api-reference/images/gpt-image-2.6.mdx): POST /v1/images · model gpt-image-2.6 · billed by resolution
 - [GPT Image 2.6 Flare](/en/api-reference/images/gpt-image-2.6-flare.mdx): POST /v1/images · model gpt-image-2.6-flare
 - [GPT Image 2.6 Sunburst](/en/api-reference/images/gpt-image-2.6-sunburst.mdx): POST /v1/images · model gpt-image-2.6-sunburst
 - [Query image](/en/api-reference/images/query.mdx)
