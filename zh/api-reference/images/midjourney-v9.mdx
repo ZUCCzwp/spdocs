@@ -69,15 +69,17 @@ openapi: 'POST /v1/images'
 | `imagine` | 文生 / 参考图（默认） | `prompt`；可选 `images` |
 | `blend` | 混图 | `images` **2–5** 张 |
 | `describe` | 反推提示词 | `image` 或 `images[0]` |
-| `upscale` | 放大选中候选 | `task_id` + `index` |
-| `variation` | 变体 | `task_id` + `index` |
-| `reroll` | 重新生成候选 | `task_id` |
-| `high_variation` / `low_variation` | 高 / 低幅度变体 | `task_id` + `custom_id` |
+| `upscale` | 放大选中候选（等价于 `change` + `UPSCALE`） | 本平台父任务 `task_id` + `index` |
+| `variation` | 变体（等价于 `change` + `VARIATION`） | 本平台父任务 `task_id` + `index` |
+| `reroll` | 重新生成候选（等价于 `change` + `REROLL`） | 本平台父任务 `task_id` |
+| `change` | 基础动作 | `task_id` + `action`=`UPSCALE` / `VARIATION` / `REROLL`（放大/变体另需 `index`） |
+| `simple_change` | 简写命令 | `content`，如 `{mj_task_id} U1` / `V2` / `R` |
+| `high_variation` / `low_variation` | 高 / 低幅度变体 | `task_id` + `custom_id`（来自查询 `buttons`） |
 | `zoom` / `custom_zoom` / `pan` / `inpaint` / `action` | 扩展视野 / 平移 / 局部重绘 / 执行按钮 | `task_id` + `custom_id` |
 | `remix` | 改提示词重混 | `task_id` + `custom_id` + `prompt` |
-| `change` | 基础动作 | `task_id` + `action`（+ `index`） |
-| `simple_change` | 简写命令 | `content`，如 `xxx U1` / `V2` / `R` |
 | `modal` | 确认自定义缩放或局部重绘 | `task_id` + `zoom_ratio` 或 `mask` |
+
+后续动作优先传本平台父任务 `task_id`（创建 imagine 返回的 `task_id`）。`simple_change` 可用查询结果中的 `result.mj_task_id`。依赖 `custom_id` 的动作需先读查询结果里的 `result.buttons`。
 
 当前不支持本地 multipart 上传或 `file_id`；参考图请使用公网 `http` / `https` URL。
 

@@ -69,15 +69,17 @@ Billing is by resolution (`per_task`, one submit per request). If you omit `reso
 | `imagine` | Text-to-image / reference (default) | `prompt`; optional `images` |
 | `blend` | Blend images | `images` **2–5** |
 | `describe` | Reverse prompt | `image` or `images[0]` |
-| `upscale` | Upscale one candidate | `task_id` + `index` |
-| `variation` | Variation | `task_id` + `index` |
-| `reroll` | Regenerate candidates | `task_id` |
-| `high_variation` / `low_variation` | Strong / subtle variation | `task_id` + `custom_id` |
+| `upscale` | Upscale one candidate (same as `change` + `UPSCALE`) | this platform parent `task_id` + `index` |
+| `variation` | Variation (same as `change` + `VARIATION`) | this platform parent `task_id` + `index` |
+| `reroll` | Regenerate candidates (same as `change` + `REROLL`) | this platform parent `task_id` |
+| `change` | Basic action | `task_id` + `action`=`UPSCALE` / `VARIATION` / `REROLL` (upscale/variation also need `index`) |
+| `simple_change` | Short command | `content`, for example `{mj_task_id} U1` / `V2` / `R` |
+| `high_variation` / `low_variation` | Strong / subtle variation | `task_id` + `custom_id` from query `buttons` |
 | `zoom` / `custom_zoom` / `pan` / `inpaint` / `action` | Zoom / pan / inpaint / run button | `task_id` + `custom_id` |
 | `remix` | Remix with a new prompt | `task_id` + `custom_id` + `prompt` |
-| `change` | Basic action | `task_id` + `action` (+ `index`) |
-| `simple_change` | Short command | `content`, for example `xxx U1` / `V2` / `R` |
 | `modal` | Confirm custom zoom or inpaint | `task_id` + `zoom_ratio` or `mask` |
+
+For follow-ups, prefer this platform's parent `task_id` from the imagine create response. `simple_change` can use `result.mj_task_id` from query. Actions that need `custom_id` require reading `result.buttons` first.
 
 Local multipart upload and `file_id` are not supported. Use public `http` / `https` URLs for references.
 
