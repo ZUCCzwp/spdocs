@@ -69,9 +69,9 @@ Billing is by resolution (`per_task`, one submit per request). If you omit `reso
 | `imagine` | Text-to-image / reference (default) | `prompt`; optional `images` |
 | `blend` | Blend images | `images` **2–5** |
 | `describe` | Reverse prompt | `image` or `images[0]` |
-| `upscale` | Upscale one candidate (submitted as `simple_change` `{mj_task_id} U{index}`) | this platform parent `task_id` + `index` |
-| `variation` | Variation (submitted as `simple_change` `{mj_task_id} V{index}`) | this platform parent `task_id` + `index` |
-| `reroll` | Regenerate candidates (submitted as `simple_change` `{mj_task_id} R`) | this platform parent `task_id` |
+| `upscale` | Upscale one candidate (usually returns 1 image) | this platform parent `task_id` + `index` |
+| `variation` | Variation | this platform parent `task_id` + `index` |
+| `reroll` | Regenerate candidates | this platform parent `task_id`; more reliable with `custom_id` when available |
 | `change` | Basic action | `task_id` + `action`=`UPSCALE` / `VARIATION` / `REROLL` (upscale/variation also need `index`) |
 | `simple_change` | Short command | `content`, for example `{mj_task_id} U1` / `V2` / `R` |
 | `high_variation` / `low_variation` | Strong / subtle variation | `task_id` + `custom_id` from query `buttons` |

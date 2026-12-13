@@ -69,9 +69,9 @@ openapi: 'POST /v1/images'
 | `imagine` | 文生 / 参考图（默认） | `prompt`；可选 `images` |
 | `blend` | 混图 | `images` **2–5** 张 |
 | `describe` | 反推提示词 | `image` 或 `images[0]` |
-| `upscale` | 放大选中候选（按 `simple_change` `{mj_task_id} U{index}` 提交） | 本平台父任务 `task_id` + `index` |
-| `variation` | 变体（按 `simple_change` `{mj_task_id} V{index}` 提交） | 本平台父任务 `task_id` + `index` |
-| `reroll` | 重新生成候选（按 `simple_change` `{mj_task_id} R` 提交） | 本平台父任务 `task_id` |
+| `upscale` | 放大选中候选（通常返回 1 张） | 本平台父任务 `task_id` + `index` |
+| `variation` | 变体 | 本平台父任务 `task_id` + `index` |
+| `reroll` | 重新生成候选 | 本平台父任务 `task_id`；有 `custom_id` 时更稳 |
 | `change` | 基础动作 | `task_id` + `action`=`UPSCALE` / `VARIATION` / `REROLL`（放大/变体另需 `index`） |
 | `simple_change` | 简写命令 | `content`，如 `{mj_task_id} U1` / `V2` / `R` |
 | `high_variation` / `low_variation` | 高 / 低幅度变体 | `task_id` + `custom_id`（来自查询 `buttons`） |
