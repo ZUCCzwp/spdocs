@@ -1,0 +1,91 @@
+---
+title: '创建 Kling 4.5 视频'
+openapi: 'POST /v1/videos'
+---
+
+创建 **Kling 4.5** 视频任务。路径为统一的 `POST /v1/videos`，`model` 设为 `kling-4.5`。完成后从 [查询视频任务](/zh/api-reference/common/query) 的 `result.video_url` 取片。
+
+计费方式为 `per_second`（按秒）。用 `resolution` 选择档位；费用 = 该分辨率单价 × 请求时长。实际单价以 [模型目录](/zh/api-reference/common/model-catalog) 与创建响应中的 `cost` 为准。
+
+## 模型
+
+| `model` | 计费 | 时长 | 分辨率 |
+| --- | --- | --- | --- |
+| `kling-4.5` | `per_second`（按秒） | **4–45** 秒（默认 **5**） | `480p`（默认）/ `1080p` |
+
+## 模式判定
+
+| 模式 | 传参 |
+| --- | --- |
+| 文生视频 | 不传首尾帧 |
+| 首帧 | 传 `first_image` |
+| 首尾帧 | 传 `first_image` 与 `last_image` |
+
+尾帧必须同时有首帧。首尾帧合计最多 **2** 张图。本接口**不支持**参考视频与参考音频。
+
+## 请求参数
+
+| 字段 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `model` | string | 是 | `kling-4.5` |
+| `prompt` | string | 条件 | 文生视频必填；仅首帧时可省略；最长约 22000 字 |
+| `duration` / `seconds` | int \| string | 否 | **4–45**；默认 **5**；字符串亦可（如 `"10"`） |
+| `aspect_ratio` / `ratio` | string | 否 | `21:9` / `16:9` / `4:3` / `1:1` / `3:4` / `9:16`；默认 `16:9` |
+| `resolution` | string | 否 | `480p` 或 `1080p`；默认 `480p` |
+| `first_image` / `first_image_url` | string | 否 | 首帧公网 `https://` URL |
+| `last_image` / `last_image_url` | string | 否 | 尾帧公网 `https://` URL；必须同时有首帧 |
+| `smart_queue` | bool | 否 | 默认 `false`。为 `true` 时，近期成功率过低会先保持 `queued`，恢复后再提交（最长约 2 小时）。详见 [智能排队](/zh/api-reference/common/smart-queue) |
+
+## 示例
+
+### 文生视频
+
+```bash
+curl -X POST 'https://sigrunai.com/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "kling-4.5",
+    "prompt": "清晨的海面泛起金光，镜头缓缓推近",
+    "duration": 10,
+    "aspect_ratio": "16:9",
+    "resolution": "480p"
+  }'
+```
+
+### 首帧
+
+```bash
+curl -X POST 'https://sigrunai.com/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "kling-4.5",
+    "prompt": "镜头从近处缓缓升高",
+    "duration": 10,
+    "aspect_ratio": "16:9",
+    "resolution": "480p",
+    "first_image": "https://example.com/first.jpg"
+  }'
+```
+
+### 首尾帧（1080p）
+
+```bash
+curl -X POST 'https://sigrunai.com/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "kling-4.5",
+    "prompt": "镜头从海边逐渐移向远处的灯塔",
+    "duration": 10,
+    "aspect_ratio": "16:9",
+    "resolution": "1080p",
+    "first_image": "https://example.com/first.jpg",
+    "last_image": "https://example.com/last.jpg"
+  }'
+```
+
+## 响应
+
+创建成功后返回统一任务结构（含 `task_id`、`status`、`cost` 等）。任务完成后通过查询接口读取 `result.video_url`。
