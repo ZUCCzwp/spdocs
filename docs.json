@@ -178,6 +178,12 @@
                 ]
               },
               {
+                "group": "PixVerse V7",
+                "pages": [
+                  "en/api-reference/pixverse/create"
+                ]
+              },
+              {
                 "group": "Wan 3",
                 "pages": [
                   "en/api-reference/wan/create",
@@ -369,6 +375,12 @@
                 "group": "HappyWan",
                 "pages": [
                   "zh/api-reference/happywan/create"
+                ]
+              },
+              {
+                "group": "PixVerse V7",
+                "pages": [
+                  "zh/api-reference/pixverse/create"
                 ]
               },
               {

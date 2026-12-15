@@ -1,0 +1,105 @@
+---
+title: '创建 PixVerse V7 视频'
+openapi: 'POST /v1/videos'
+---
+
+创建 **PixVerse V7** 视频任务。路径为统一的 `POST /v1/videos`，`model` 设为 `pixverse-v7`。完成后从 [查询视频任务](/zh/api-reference/common/query) 的 `result.video_url` 取片。
+
+计费方式为 `per_task`（按次）。时长只控制成片秒数，不参与乘价。实际单价以 [模型目录](/zh/api-reference/common/model-catalog) 与创建响应中的 `cost` 为准。成片默认含音效。
+
+## 模型
+
+| `model` | 计费 | 时长 | 分辨率 |
+| --- | --- | --- | --- |
+| `pixverse-v7` | `per_task`（按次） | **3–60** 秒（默认 **5**） | `720p` |
+
+## 模式判定
+
+| 模式 | 传参 |
+| --- | --- |
+| 文生视频 | 不传图片 / 视频 / 音频参考与首尾帧，或全部传空 |
+| 首帧 / 首尾帧 | 传 `first_image`（及可选 `last_image`） |
+| 参考内容生成 | 传入参考图、参考视频和/或参考音频 |
+
+尾帧必须同时有首帧。首尾帧**不可**与参考图 / 参考视频 / 参考音频混用。参考素材建议在 `prompt` 中说明作用与编号。
+
+## 参考素材限制
+
+| 类型 | 上限 |
+| --- | --- |
+| 图片 | **30** |
+| 视频 | **5** |
+| 音频 | **5** |
+
+参考素材须为公网 `https://` URL。
+
+## 请求参数
+
+| 字段 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `model` | string | 是 | `pixverse-v7` |
+| `prompt` | string | 是 | 生成描述；最多 **20000** 个字符 |
+| `duration` / `seconds` | int \| string | 否 | **3–60**；默认 **5**；字符串亦可（如 `"5"`） |
+| `aspect_ratio` / `ratio` | string | 否 | `16:9` / `9:16` / `1:1` / `4:3` / `3:4` / `21:9` / `3:2` / `2:3`；默认 `16:9` |
+| `resolution` | string | 否 | 仅 `720p`；默认 `720p` |
+| `first_image` / `first_image_url` | string | 否 | 首帧 URL；与参考素材互斥 |
+| `last_image` / `last_image_url` | string | 否 | 尾帧 URL；必须同时有首帧 |
+| `images` / `reference_images` | string[] | 否 | 参考图，最多 **30** 张 |
+| `videos` / `reference_videos` | string[] | 否 | 参考视频，最多 **5** 个 |
+| `audios` / `reference_audios` | string[] | 否 | 参考音频，最多 **5** 段 |
+| `smart_queue` | bool | 否 | 默认 `false`。为 `true` 时，近期成功率过低会先保持 `queued`，恢复后再提交（最长约 2 小时）。详见 [智能排队](/zh/api-reference/common/smart-queue) |
+
+## 示例
+
+### 文生视频（5 秒，720p）
+
+```bash
+curl -X POST 'https://sigrunai.com/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "pixverse-v7",
+    "prompt": "猫沿窗台轻步走过，午后阳光洒在木质地板上，镜头缓慢跟随",
+    "duration": 5,
+    "aspect_ratio": "16:9",
+    "resolution": "720p"
+  }'
+```
+
+### 首尾帧
+
+```bash
+curl -X POST 'https://sigrunai.com/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "pixverse-v7",
+    "prompt": "从首帧平滑过渡到尾帧，保持主体一致，镜头缓慢推进",
+    "duration": 8,
+    "aspect_ratio": "16:9",
+    "resolution": "720p",
+    "first_image": "https://example.com/first.jpg",
+    "last_image": "https://example.com/last.jpg"
+  }'
+```
+
+### 参考图 + 参考视频
+
+```bash
+curl -X POST 'https://sigrunai.com/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "pixverse-v7",
+    "prompt": "参考图片 1 的构图与色调，延续视频 1 的镜头节奏",
+    "duration": 10,
+    "aspect_ratio": "9:16",
+    "resolution": "720p",
+    "images": ["https://example.com/ref.jpg"],
+    "videos": ["https://example.com/ref.mp4"]
+  }'
+```
+
+## 响应
+
+创建成功后返回统一任务结构（含 `task_id`、`status`、`cost` 等）。任务完成后通过查询接口读取 `result.video_url`。
