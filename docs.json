@@ -166,6 +166,12 @@
                 ]
               },
               {
+                "group": "HappyWan",
+                "pages": [
+                  "en/api-reference/happywan/create"
+                ]
+              },
+              {
                 "group": "Wan 3",
                 "pages": [
                   "en/api-reference/wan/create",
@@ -345,6 +351,12 @@
                 "group": "MAGI-2",
                 "pages": [
                   "zh/api-reference/magi/create"
+                ]
+              },
+              {
+                "group": "HappyWan",
+                "pages": [
+                  "zh/api-reference/happywan/create"
                 ]
               },
               {

@@ -1,0 +1,106 @@
+---
+title: 'Create HappyWan video'
+openapi: 'POST /v1/videos'
+---
+
+Create a **HappyWan** video via `POST /v1/videos` with `model` set to `happywan`. Poll [Query video task](/en/api-reference/common/query) for `result.video_url`.
+
+Billing is `per_second`. Pick the tier with `resolution`; cost = unit price for that resolution × requested duration. Check the live unit price in the [model catalog](/en/api-reference/common/model-catalog) and the `cost` field on create. Output includes audio by default.
+
+## Models
+
+| `model` | Billing | Duration | Resolution |
+| --- | --- | --- | --- |
+| `happywan` | `per_second` | **20–45** seconds | `480p` / `720p` / `1080p` (default `480p`) |
+
+## Mode selection
+
+| Mode | How to call |
+| --- | --- |
+| Text-to-video | Omit image / video / audio refs and first/last frames, or pass empty values |
+| First / first+last frame | Pass `first_image` (and optional `last_image`) |
+| Reference-guided | Pass reference images, video, and/or audio |
+
+`last_image` requires `first_image`. First/last frames can be combined with reference images. Describe each reference’s role and index in `prompt`.
+
+## Reference limits
+
+| Type | Max |
+| --- | --- |
+| Images | **50** |
+| Videos | **1** |
+| Audios | **10** |
+
+Reference media must be public `https://` URLs.
+
+## Request fields
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | `happywan` |
+| `prompt` | string | yes | Generation prompt |
+| `duration` / `seconds` | int \| string | no | **20–45**; default **20**; string values such as `"20"` are accepted |
+| `aspect_ratio` / `ratio` | string | no | `16:9` / `9:16` / `1:1` / `4:3` / `3:4` / `21:9` / `adaptive`; default `16:9` |
+| `resolution` | string | no | `480p` / `720p` / `1080p`; default `480p` |
+| `first_image` / `first_image_url` | string | no | First-frame URL |
+| `last_image` / `last_image_url` | string | no | Last-frame URL; requires first frame |
+| `images` / `reference_images` | string[] | no | Reference images, max **50** |
+| `videos` / `reference_videos` | string[] | no | Reference videos, max **1** |
+| `audios` / `reference_audios` | string[] | no | Reference audios, max **10** |
+| `negative_prompt` | string | no | Content to avoid |
+| `smart_queue` | bool | no | Default `false`. When `true`, a very low recent success rate keeps the task `queued` until recovery (up to about 2 hours). See [Smart queue](/en/api-reference/common/smart-queue) |
+
+## Examples
+
+### Text-to-video (20s, 480p)
+
+```bash
+curl -X POST 'https://sigrunai.com/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "happywan",
+    "prompt": "Morning mist lifting over a lake, distant mountains emerging, slow camera push-in",
+    "duration": 20,
+    "aspect_ratio": "16:9",
+    "resolution": "480p"
+  }'
+```
+
+### 720p first and last frame
+
+```bash
+curl -X POST 'https://sigrunai.com/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "happywan",
+    "prompt": "Smooth transition from the first frame to the last, keep the subject consistent, slow push-in",
+    "duration": 25,
+    "aspect_ratio": "16:9",
+    "resolution": "720p",
+    "first_image": "https://example.com/first.jpg",
+    "last_image": "https://example.com/last.jpg"
+  }'
+```
+
+### Reference image + audio (1080p)
+
+```bash
+curl -X POST 'https://sigrunai.com/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "happywan",
+    "prompt": "Follow the composition and palette of image 1, timed to the rhythm of audio 1",
+    "duration": 30,
+    "aspect_ratio": "9:16",
+    "resolution": "1080p",
+    "images": ["https://example.com/ref.jpg"],
+    "audios": ["https://example.com/bgm.mp3"]
+  }'
+```
+
+## Response
+
+A successful create returns the shared task payload (`task_id`, `status`, `cost`, and related fields). After completion, read `result.video_url` from the query endpoint.

@@ -30,6 +30,7 @@ Auth: Authorization: Bearer <API Key>
 - [Seedance 2.5](/zh/api-reference/seedance/25/create.mdx): POST /v1/videos · model sd2.5-480p / sd2.5-720p / sd2.5-1080p（按秒）
 - [Seedance 2.5 720p AC](/zh/api-reference/seedance/25/create-720p-ac.mdx): POST /v1/videos · model sd2.5-720p-ac
 - [Muse Video](/zh/api-reference/muse/create.mdx): POST /v1/videos · model muse-video / muse-video-20s / muse-video-30s / muse-video-40s / muse-video-50s / muse-video-60s
+- [HappyWan](/zh/api-reference/happywan/create.mdx): POST /v1/videos · model happywan（按秒；用 resolution 选 480p / 720p / 1080p）
 
 ## English
 
@@ -57,3 +58,4 @@ Auth: Authorization: Bearer <API Key>
 - [Seedance 2.5](/en/api-reference/seedance/25/create.mdx): POST /v1/videos · model sd2.5-480p / sd2.5-720p / sd2.5-1080p
 - [Seedance 2.5 720p AC](/en/api-reference/seedance/25/create-720p-ac.mdx)
 - [Muse Video](/en/api-reference/muse/create.mdx): POST /v1/videos · model muse-video / muse-video-20s / muse-video-30s / muse-video-40s / muse-video-50s / muse-video-60s
+- [HappyWan](/en/api-reference/happywan/create.mdx): POST /v1/videos · model happywan (per second; pick 480p / 720p / 1080p with resolution)

@@ -1,0 +1,106 @@
+---
+title: '创建 HappyWan 视频'
+openapi: 'POST /v1/videos'
+---
+
+创建 **HappyWan** 视频任务。路径为统一的 `POST /v1/videos`，`model` 设为 `happywan`。完成后从 [查询视频任务](/zh/api-reference/common/query) 的 `result.video_url` 取片。
+
+计费方式为 `per_second`（按秒）。用 `resolution` 选择档位；费用 = 该分辨率单价 × 请求时长。实际单价以 [模型目录](/zh/api-reference/common/model-catalog) 与创建响应中的 `cost` 为准。成片默认含音频。
+
+## 模型
+
+| `model` | 计费 | 时长 | 分辨率 |
+| --- | --- | --- | --- |
+| `happywan` | `per_second`（按秒） | **20–45** 秒 | `480p` / `720p` / `1080p`（默认 `480p`） |
+
+## 模式判定
+
+| 模式 | 传参 |
+| --- | --- |
+| 文生视频 | 不传图片 / 视频 / 音频参考与首尾帧，或全部传空 |
+| 首帧 / 首尾帧 | 传 `first_image`（及可选 `last_image`） |
+| 参考内容生成 | 传入参考图、参考视频和/或参考音频 |
+
+尾帧必须同时有首帧。首尾帧可与参考图一起使用。参考素材建议在 `prompt` 中说明作用与编号。
+
+## 参考素材限制
+
+| 类型 | 上限 |
+| --- | --- |
+| 图片 | **50** |
+| 视频 | **1** |
+| 音频 | **10** |
+
+参考素材须为公网 `https://` URL。
+
+## 请求参数
+
+| 字段 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `model` | string | 是 | `happywan` |
+| `prompt` | string | 是 | 生成描述 |
+| `duration` / `seconds` | int \| string | 否 | **20–45**；默认 **20**；字符串亦可（如 `"20"`） |
+| `aspect_ratio` / `ratio` | string | 否 | `16:9` / `9:16` / `1:1` / `4:3` / `3:4` / `21:9` / `adaptive`；默认 `16:9` |
+| `resolution` | string | 否 | `480p` / `720p` / `1080p`；默认 `480p` |
+| `first_image` / `first_image_url` | string | 否 | 首帧 URL |
+| `last_image` / `last_image_url` | string | 否 | 尾帧 URL；必须同时有首帧 |
+| `images` / `reference_images` | string[] | 否 | 参考图，最多 **50** 张 |
+| `videos` / `reference_videos` | string[] | 否 | 参考视频，最多 **1** 个 |
+| `audios` / `reference_audios` | string[] | 否 | 参考音频，最多 **10** 段 |
+| `negative_prompt` | string | 否 | 不要出现的内容 |
+| `smart_queue` | bool | 否 | 默认 `false`。为 `true` 时，近期成功率过低会先保持 `queued`，恢复后再提交（最长约 2 小时）。详见 [智能排队](/zh/api-reference/common/smart-queue) |
+
+## 示例
+
+### 文生视频（20 秒，480p）
+
+```bash
+curl -X POST 'https://sigrunai.com/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "happywan",
+    "prompt": "湖面薄雾缓缓散开，远山轮廓逐渐清晰，镜头缓慢推进",
+    "duration": 20,
+    "aspect_ratio": "16:9",
+    "resolution": "480p"
+  }'
+```
+
+### 720p 首尾帧
+
+```bash
+curl -X POST 'https://sigrunai.com/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "happywan",
+    "prompt": "从首帧平滑过渡到尾帧，保持主体一致，镜头缓慢推进",
+    "duration": 25,
+    "aspect_ratio": "16:9",
+    "resolution": "720p",
+    "first_image": "https://example.com/first.jpg",
+    "last_image": "https://example.com/last.jpg"
+  }'
+```
+
+### 参考图 + 参考音频（1080p）
+
+```bash
+curl -X POST 'https://sigrunai.com/v1/videos' \
+  -H 'Authorization: Bearer sk_xxx' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "happywan",
+    "prompt": "参考图片 1 的构图与色调，配合音频 1 的节奏生成短片",
+    "duration": 30,
+    "aspect_ratio": "9:16",
+    "resolution": "1080p",
+    "images": ["https://example.com/ref.jpg"],
+    "audios": ["https://example.com/bgm.mp3"]
+  }'
+```
+
+## 响应
+
+创建成功后返回统一任务结构（含 `task_id`、`status`、`cost` 等）。任务完成后通过查询接口读取 `result.video_url`。
