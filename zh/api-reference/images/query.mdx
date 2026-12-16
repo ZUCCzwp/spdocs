@@ -1,7 +1,18 @@
 ---
 title: '查询图片任务'
-openapi: 'GET /v1/images/{taskId}'
+openapi: 'zh/api-reference/openapi.json GET /v1/images/{taskId}'
+description: '用 task_id 查询图片任务状态与结果。'
 ---
+
+<RequestExample>
+
+```bash curl
+curl --request GET \
+  --url https://sigrunai.com/v1/images/img_xxxxxxxx \
+  --header 'Authorization: Bearer sk_xxx'
+```
+
+</RequestExample>
 
 > 图片地址（`result.image_url`）保存有效期约 **3 天**，请及时转存。
 

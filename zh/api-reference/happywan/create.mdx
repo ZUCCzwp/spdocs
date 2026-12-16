@@ -1,7 +1,45 @@
 ---
 title: '创建 HappyWan 视频'
-openapi: 'POST /v1/videos'
+openapi: 'zh/api-reference/specs/happywan-create.json POST /v1/videos'
+description: '创建 HappyWan 视频任务。'
 ---
+
+<RequestExample>
+
+```bash curl
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "happywan",
+    "prompt": "湖面薄雾缓缓散开，远山轮廓逐渐清晰，镜头缓慢推进",
+    "duration": 20,
+    "aspect_ratio": "16:9",
+    "resolution": "480p"
+  }'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "code": 20000,
+  "msg": "提交成功",
+  "data": {
+    "task_id": "video_xxxxxxxx",
+    "status": "queued",
+    "progress": 0,
+    "model": "happywan",
+    "cost": 0.2,
+    "result": {}
+  }
+}
+```
+
+</ResponseExample>
 
 创建 **HappyWan** 视频任务。路径为统一的 `POST /v1/videos`，`model` 设为 `happywan`。完成后从 [查询视频任务](/zh/api-reference/common/query) 的 `result.video_url` 取片。
 

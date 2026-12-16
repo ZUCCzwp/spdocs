@@ -1,7 +1,34 @@
 ---
 title: 'Get user account balance'
-openapi: 'GET /v1/user/balance'
+openapi: 'en/api-reference/openapi.json GET /v1/user/balance'
+description: 'Returns the points balance for the account that owns the current API key.'
 ---
+
+<RequestExample>
+
+```bash curl
+curl --request GET \
+  --url https://sigrunai.com/v1/user/balance \
+  --header 'Authorization: Bearer YOUR_API_KEY'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "code": 20000,
+  "msg": "ok",
+  "data": {
+    "balance": 100.5,
+    "used_coin": 20.3,
+    "available": 80.2
+  }
+}
+```
+
+</ResponseExample>
 
 Returns the **points balance** for the account that owns the current API key. OpenAPI charges debit this balance. Call this before creating jobs if you want to confirm funds.
 

@@ -1,7 +1,36 @@
 ---
 title: '上传文件'
-openapi: 'POST /v1/files'
+openapi: 'zh/api-reference/openapi.json POST /v1/files'
+description: '上传图片、视频或音频参考素材，返回可在创建任务时使用的公网 url。'
 ---
+
+<RequestExample>
+
+```bash curl
+curl --request POST \
+  --url https://sigrunai.com/v1/files \
+  --header 'Authorization: Bearer sk_xxx' \
+  --form 'file=@./ref.png'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "code": 20000,
+  "msg": "ok",
+  "data": {
+    "url": "https://cdn.sigrunai.com/openapi/files/xxxxxxxx.png",
+    "name": "ref.png",
+    "media_type": "image",
+    "bytes": 123456
+  }
+}
+```
+
+</ResponseExample>
 
 上传图片、视频或音频参考素材，返回可在创建任务时使用的公网 `url`。
 

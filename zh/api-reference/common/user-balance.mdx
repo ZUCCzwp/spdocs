@@ -1,7 +1,34 @@
 ---
 title: '查询用户账户余额'
-openapi: 'GET /v1/user/balance'
+openapi: 'zh/api-reference/openapi.json GET /v1/user/balance'
+description: '查询当前 API Key 所属用户的积分账户余额。'
 ---
+
+<RequestExample>
+
+```bash curl
+curl --request GET \
+  --url https://sigrunai.com/v1/user/balance \
+  --header 'Authorization: Bearer YOUR_API_KEY'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "code": 20000,
+  "msg": "ok",
+  "data": {
+    "balance": 100.5,
+    "used_coin": 20.3,
+    "available": 80.2
+  }
+}
+```
+
+</ResponseExample>
 
 查询当前 API Key 所属用户的**积分账户余额**。OpenAPI 调用产生的费用从该账户扣除；创建任务前可先调用本接口确认可用余额是否充足。
 

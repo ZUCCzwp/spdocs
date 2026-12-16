@@ -1,0 +1,2022 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "AI Platform OpenAPI",
+    "description": "异步图片与视频生成。创建后轮询 task_id；结果 URL 约保留 3 天。",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://sigrunai.com",
+      "description": "AI Platform 生产环境"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/v1/images": {
+      "post": {
+        "summary": "Create image task",
+        "description": "Create an async GPT Image 2, GPT Image 2.5, GPT Image 2.6, Nano Banana, Seedream 5.5, or Muse Image task.",
+        "operationId": "createImage",
+        "tags": [
+          "Images"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImageCreateRequest"
+              },
+              "examples": {
+                "gptImage2": {
+                  "summary": "gpt-image-2",
+                  "value": {
+                    "model": "gpt-image-2",
+                    "prompt": "Minimal product still life, white background, soft light",
+                    "quality": "medium",
+                    "n": 1,
+                    "ratio": "1:1"
+                  }
+                },
+                "gptImage25": {
+                  "summary": "gpt-image-2.5",
+                  "value": {
+                    "model": "gpt-image-2.5",
+                    "prompt": "a blue cup on a wooden table, soft daylight",
+                    "quality": "medium",
+                    "n": 1,
+                    "ratio": "1:1",
+                    "resolution": "1k"
+                  }
+                },
+                "gptImage26": {
+                  "summary": "gpt-image-2.6",
+                  "value": {
+                    "model": "gpt-image-2.6",
+                    "prompt": "Minimal product still life, white background, soft light",
+                    "n": 1,
+                    "ratio": "1:1",
+                    "resolution": "1k"
+                  }
+                },
+                "gptImage26Flare": {
+                  "summary": "gpt-image-2.6-flare",
+                  "value": {
+                    "model": "gpt-image-2.6-flare",
+                    "prompt": "Minimal product still life, white background, soft light",
+                    "quality": "medium",
+                    "n": 1,
+                    "ratio": "1:1",
+                    "resolution": "1k",
+                    "output_format": "png"
+                  }
+                },
+                "nanoBanana2": {
+                  "summary": "nano-banana-2",
+                  "value": {
+                    "model": "nano-banana-2",
+                    "prompt": "Cinematic sunset over a lake, golden light on distant mountains",
+                    "ratio": "16:9",
+                    "resolution": "2k"
+                  }
+                },
+                "nanoBananaPro": {
+                  "summary": "nano-banana-pro",
+                  "value": {
+                    "model": "nano-banana-pro",
+                    "prompt": "Keep the product look, switch to soft studio lighting",
+                    "ratio": "1:1",
+                    "resolution": "4k",
+                    "images": [
+                      "https://example.com/product.jpg"
+                    ]
+                  }
+                },
+                "seedream55": {
+                  "summary": "seedream-5.5",
+                  "value": {
+                    "model": "seedream-5.5",
+                    "prompt": "A blue cup on a wooden table, soft natural light",
+                    "ratio": "1:1",
+                    "resolution": "1K"
+                  }
+                },
+                "museImage": {
+                  "summary": "muse-image",
+                  "value": {
+                    "model": "muse-image",
+                    "prompt": "A misty forest at dawn, photorealistic",
+                    "ratio": "16:9",
+                    "style": "photorealistic",
+                    "negative_prompt": "watermark, text"
+                  }
+                },
+                "midjourneyV9": {
+                  "summary": "midjourney-v9",
+                  "value": {
+                    "model": "midjourney-v9",
+                    "operation": "imagine",
+                    "prompt": "A celadon lamp on a linen tablecloth, soft morning side light, shallow depth of field, still-life photography",
+                    "size": "3:4",
+                    "resolution": "2K",
+                    "stylize": 150,
+                    "chaos": 10,
+                    "seed": 42,
+                    "no": "text, watermark, border"
+                  }
+                },
+                "gptImage26Sunburst": {
+                  "summary": "gpt-image-2.6-sunburst",
+                  "value": {
+                    "model": "gpt-image-2.6-sunburst",
+                    "prompt": "Minimal product still life, white background, soft light",
+                    "quality": "medium",
+                    "n": 1,
+                    "ratio": "1:1"
+                  }
+                },
+                "nanoBanana21": {
+                  "summary": "nano-banana-2.1",
+                  "value": {
+                    "model": "nano-banana-2.1",
+                    "prompt": "Cinematic sunset over a lake, golden light on distant mountains",
+                    "ratio": "16:9",
+                    "resolution": "2k"
+                  }
+                },
+                "nanoBanana3": {
+                  "summary": "nano-banana-3",
+                  "value": {
+                    "model": "nano-banana-3",
+                    "prompt": "Minimalist architectural photography, morning sunlight on glass facade, crisp detail",
+                    "ratio": "16:9",
+                    "resolution": "4k"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "提交成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskQueryResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid params, or the body could not be parsed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "invalid_json": {
+                    "summary": "Invalid JSON",
+                    "value": {
+                      "code": 400,
+                      "msg": "invalid JSON body",
+                      "error": {
+                        "message": "invalid JSON body",
+                        "type": "invalid_request_error",
+                        "code": "invalid_json"
+                      }
+                    }
+                  },
+                  "missing_prompt": {
+                    "summary": "Missing prompt",
+                    "value": {
+                      "code": 400,
+                      "msg": "prompt 不能为空",
+                      "error": {
+                        "message": "prompt 不能为空",
+                        "type": "invalid_request_error",
+                        "code": "invalid_request"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key missing, invalid, disabled, or expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "Incorrect API key provided",
+                  "error": {
+                    "message": "Incorrect API key provided",
+                    "type": "invalid_request_error",
+                    "code": "invalid_api_key"
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Account credits insufficient, or API key quota exhausted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "insufficient_balance": {
+                    "summary": "Insufficient balance",
+                    "value": {
+                      "code": 402,
+                      "msg": "余额不足",
+                      "error": {
+                        "message": "余额不足",
+                        "type": "insufficient_quota",
+                        "code": "insufficient_quota"
+                      }
+                    }
+                  },
+                  "key_quota": {
+                    "summary": "Key quota exhausted",
+                    "value": {
+                      "code": 402,
+                      "msg": "API key quota exceeded",
+                      "error": {
+                        "message": "API key quota exceeded",
+                        "type": "insufficient_quota",
+                        "code": "insufficient_quota"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown model",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 404,
+                  "msg": "模型不存在",
+                  "error": {
+                    "message": "模型不存在",
+                    "type": "invalid_request_error",
+                    "code": "model_not_found"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "Rate limit exceeded"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server error, or the service is temporarily unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 500,
+                  "msg": "服务暂不可用",
+                  "error": {
+                    "message": "服务暂不可用",
+                    "type": "api_error",
+                    "code": "internal_error"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "curl",
+            "source": "curl --request POST \\\n  --url https://sigrunai.com/v1/images \\\n  --header 'Authorization: Bearer sk_xxx' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"model\": \"gpt-image-2\",\n    \"prompt\": \"Minimal product still life, white background, soft light\",\n    \"quality\": \"medium\",\n    \"n\": 1,\n    \"ratio\": \"1:1\"\n  }'"
+          }
+        ]
+      }
+    },
+    "/v1/images/{taskId}": {
+      "get": {
+        "summary": "查询图片任务",
+        "operationId": "getImage",
+        "tags": [
+          "Images"
+        ],
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "任务详情",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskQueryResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key missing, invalid, disabled, or expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "Incorrect API key provided",
+                  "error": {
+                    "message": "Incorrect API key provided",
+                    "type": "invalid_request_error",
+                    "code": "invalid_api_key"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Task not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 404,
+                  "msg": "任务不存在",
+                  "error": {
+                    "message": "任务不存在",
+                    "type": "invalid_request_error",
+                    "code": "image_not_found"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "Rate limit exceeded"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Query failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 500,
+                  "msg": "查询失败",
+                  "error": {
+                    "message": "查询失败",
+                    "type": "api_error",
+                    "code": "internal_error"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "curl",
+            "source": "curl --request GET \\\n  --url https://sigrunai.com/v1/images/{taskId} \\\n  --header 'Authorization: Bearer sk_xxx'"
+          }
+        ]
+      }
+    },
+    "/v1/models": {
+      "get": {
+        "summary": "OpenAI model list",
+        "description": "Lists enabled models in the OpenAI GET /v1/models shape. data[].id is the catalog model_name to send as model. Older model names still work on create. Requires an API key. New API's Fetch models button calls this URL.",
+        "operationId": "listModels",
+        "tags": [
+          "Models"
+        ],
+        "responses": {
+          "200": {
+            "description": "Model list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "object",
+                    "data"
+                  ],
+                  "properties": {
+                    "object": {
+                      "type": "string",
+                      "example": "list"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "object": {
+                            "type": "string",
+                            "example": "model"
+                          },
+                          "created": {
+                            "type": "integer"
+                          },
+                          "owned_by": {
+                            "type": "string",
+                            "example": "sigrunai"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "object": "list",
+                  "data": [
+                    {
+                      "id": "wan3-ac",
+                      "object": "model",
+                      "created": 0,
+                      "owned_by": "sigrunai"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key missing, invalid, disabled, or expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "Incorrect API key provided",
+                  "error": {
+                    "message": "Incorrect API key provided",
+                    "type": "invalid_request_error",
+                    "code": "invalid_api_key"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "Rate limit exceeded"
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "curl",
+            "source": "curl --request GET \\\n  --url https://sigrunai.com/v1/models \\\n  --header 'Authorization: Bearer sk_xxx'"
+          }
+        ]
+      }
+    },
+    "/v1/videos": {
+      "post": {
+        "summary": "Create a Seedance 2.5 video",
+        "operationId": "createVideo",
+        "tags": [
+          "Videos"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VideoCreateRequest"
+              },
+              "examples": {
+                "seedance2_5": {
+                  "summary": "seedance2.5",
+                  "value": {
+                    "model": "seedance2.5",
+                    "prompt": "A cat walking through a garden, cinematic",
+                    "aspect_ratio": "16:9",
+                    "duration": 8
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Submitted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskQueryResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid params, or the body could not be parsed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "invalid_json": {
+                    "summary": "Invalid JSON",
+                    "value": {
+                      "code": 400,
+                      "msg": "invalid JSON body",
+                      "error": {
+                        "message": "invalid JSON body",
+                        "type": "invalid_request_error",
+                        "code": "invalid_json"
+                      }
+                    }
+                  },
+                  "missing_prompt": {
+                    "summary": "Missing prompt",
+                    "value": {
+                      "code": 400,
+                      "msg": "prompt 不能为空",
+                      "error": {
+                        "message": "prompt 不能为空",
+                        "type": "invalid_request_error",
+                        "code": "invalid_request"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key missing, invalid, disabled, or expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "Incorrect API key provided",
+                  "error": {
+                    "message": "Incorrect API key provided",
+                    "type": "invalid_request_error",
+                    "code": "invalid_api_key"
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Account credits insufficient, or API key quota exhausted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "insufficient_balance": {
+                    "summary": "Insufficient balance",
+                    "value": {
+                      "code": 402,
+                      "msg": "余额不足",
+                      "error": {
+                        "message": "余额不足",
+                        "type": "insufficient_quota",
+                        "code": "insufficient_quota"
+                      }
+                    }
+                  },
+                  "key_quota": {
+                    "summary": "Key quota exhausted",
+                    "value": {
+                      "code": 402,
+                      "msg": "API key quota exceeded",
+                      "error": {
+                        "message": "API key quota exceeded",
+                        "type": "insufficient_quota",
+                        "code": "insufficient_quota"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown model",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 404,
+                  "msg": "模型不存在",
+                  "error": {
+                    "message": "模型不存在",
+                    "type": "invalid_request_error",
+                    "code": "model_not_found"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "Rate limit exceeded"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server error, or the service is temporarily unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 500,
+                  "msg": "服务暂不可用",
+                  "error": {
+                    "message": "服务暂不可用",
+                    "type": "api_error",
+                    "code": "internal_error"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "curl",
+            "source": "curl --request POST \\\n  --url https://sigrunai.com/v1/videos \\\n  --header 'Authorization: Bearer sk_xxx' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"model\": \"seedance2.5\",\n    \"prompt\": \"A cat walking through a garden, cinematic\",\n    \"aspect_ratio\": \"16:9\",\n    \"duration\": 8\n  }'"
+          }
+        ],
+        "description": "Create a Seedance 2.5 video asynchronously."
+      }
+    },
+    "/v1/videos/{taskId}": {
+      "get": {
+        "summary": "Query video task",
+        "operationId": "getVideo",
+        "tags": [
+          "Videos"
+        ],
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Task detail",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskQueryResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key missing, invalid, disabled, or expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "Incorrect API key provided",
+                  "error": {
+                    "message": "Incorrect API key provided",
+                    "type": "invalid_request_error",
+                    "code": "invalid_api_key"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Task not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 404,
+                  "msg": "任务不存在",
+                  "error": {
+                    "message": "任务不存在",
+                    "type": "invalid_request_error",
+                    "code": "video_not_found"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "Rate limit exceeded"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Query failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 500,
+                  "msg": "查询失败",
+                  "error": {
+                    "message": "查询失败",
+                    "type": "api_error",
+                    "code": "internal_error"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "curl",
+            "source": "curl --request GET \\\n  --url https://sigrunai.com/v1/videos/{taskId} \\\n  --header 'Authorization: Bearer sk_xxx'"
+          }
+        ]
+      }
+    },
+    "/v1/veo/frames": {
+      "post": {
+        "summary": "Create Veo 3.1 video",
+        "description": "Dedicated Veo 3.1 Fast / Lite endpoint. Models: veo3.1-fast, veo3.1-lite, veo3.1-lite-hd. Supports text-to-video, up to 3 reference images, or first/last frames (mutually exclusive). Poll GET /v1/videos/{task_id}.",
+        "operationId": "createVeoFrames",
+        "tags": [
+          "Videos"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VeoFramesCreateRequest"
+              },
+              "examples": {
+                "textToVideo": {
+                  "summary": "Text-to-video",
+                  "value": {
+                    "model": "veo",
+                    "prompt": "A golden retriever running across a sunny meadow, cinematic tracking shot",
+                    "resolution": "720p",
+                    "orientation": "landscape"
+                  }
+                },
+                "referenceImages": {
+                  "summary": "Reference images",
+                  "value": {
+                    "model": "veo",
+                    "prompt": "Keep subject and style consistent; slow push-in",
+                    "resolution": "1080p",
+                    "orientation": "portrait",
+                    "images": [
+                      "https://example.com/ref1.jpg",
+                      "https://example.com/ref2.jpg"
+                    ]
+                  }
+                },
+                "firstLastFrames": {
+                  "summary": "First / last frames",
+                  "value": {
+                    "model": "veo",
+                    "prompt": "Smooth push from close-up to wide shot",
+                    "resolution": "720p",
+                    "aspect_ratio": "16:9",
+                    "first_frame_url": "https://example.com/first.jpg",
+                    "last_frame_url": "https://example.com/last.jpg"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Submitted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskQueryResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid params, or the body could not be parsed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "invalid_json": {
+                    "summary": "Invalid JSON",
+                    "value": {
+                      "code": 400,
+                      "msg": "invalid JSON body",
+                      "error": {
+                        "message": "invalid JSON body",
+                        "type": "invalid_request_error",
+                        "code": "invalid_json"
+                      }
+                    }
+                  },
+                  "missing_prompt": {
+                    "summary": "Missing prompt",
+                    "value": {
+                      "code": 400,
+                      "msg": "prompt 不能为空",
+                      "error": {
+                        "message": "prompt 不能为空",
+                        "type": "invalid_request_error",
+                        "code": "invalid_request"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key missing, invalid, disabled, or expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "Incorrect API key provided",
+                  "error": {
+                    "message": "Incorrect API key provided",
+                    "type": "invalid_request_error",
+                    "code": "invalid_api_key"
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Account credits insufficient, or API key quota exhausted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "insufficient_balance": {
+                    "summary": "Insufficient balance",
+                    "value": {
+                      "code": 402,
+                      "msg": "余额不足",
+                      "error": {
+                        "message": "余额不足",
+                        "type": "insufficient_quota",
+                        "code": "insufficient_quota"
+                      }
+                    }
+                  },
+                  "key_quota": {
+                    "summary": "Key quota exhausted",
+                    "value": {
+                      "code": 402,
+                      "msg": "API key quota exceeded",
+                      "error": {
+                        "message": "API key quota exceeded",
+                        "type": "insufficient_quota",
+                        "code": "insufficient_quota"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown model",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 404,
+                  "msg": "模型不存在",
+                  "error": {
+                    "message": "模型不存在",
+                    "type": "invalid_request_error",
+                    "code": "model_not_found"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "Rate limit exceeded"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server error, or the service is temporarily unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 500,
+                  "msg": "服务暂不可用",
+                  "error": {
+                    "message": "服务暂不可用",
+                    "type": "api_error",
+                    "code": "internal_error"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "curl",
+            "source": "curl --request POST \\\n  --url https://sigrunai.com/v1/veo/frames \\\n  --header 'Authorization: Bearer sk_xxx' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"model\": \"veo\",\n    \"prompt\": \"A golden retriever running across a sunny meadow, cinematic tracking shot\",\n    \"resolution\": \"720p\",\n    \"orientation\": \"landscape\"\n  }'"
+          }
+        ]
+      }
+    },
+    "/v1/files": {
+      "post": {
+        "summary": "上传文件",
+        "description": "multipart 上传图片/视频/音频，返回公网 url。",
+        "operationId": "uploadFile",
+        "tags": [
+          "Common"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "file"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "上传成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FileUploadResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Missing file field, or the file does not meet limits",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "missing_multipart": {
+                    "summary": "Not multipart",
+                    "value": {
+                      "code": 400,
+                      "msg": "multipart form required (field: file)"
+                    }
+                  },
+                  "missing_file": {
+                    "summary": "Missing file",
+                    "value": {
+                      "code": 400,
+                      "msg": "missing form field: file"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key missing, invalid, disabled, or expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "Incorrect API key provided",
+                  "error": {
+                    "message": "Incorrect API key provided",
+                    "type": "invalid_request_error",
+                    "code": "invalid_api_key"
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Account credits insufficient, or API key quota exhausted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "insufficient_balance": {
+                    "summary": "Insufficient balance",
+                    "value": {
+                      "code": 402,
+                      "msg": "余额不足",
+                      "error": {
+                        "message": "余额不足",
+                        "type": "insufficient_quota",
+                        "code": "insufficient_quota"
+                      }
+                    }
+                  },
+                  "key_quota": {
+                    "summary": "Key quota exhausted",
+                    "value": {
+                      "code": 402,
+                      "msg": "API key quota exceeded",
+                      "error": {
+                        "message": "API key quota exceeded",
+                        "type": "insufficient_quota",
+                        "code": "insufficient_quota"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "Rate limit exceeded"
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "curl",
+            "source": "curl --request POST \\\n  --url https://sigrunai.com/v1/files \\\n  --header 'Authorization: Bearer sk_xxx' \\\n  --form 'file=@./ref.png'"
+          }
+        ]
+      }
+    },
+    "/v1/model/catalog": {
+      "get": {
+        "summary": "查询模型目录",
+        "description": "无需鉴权。返回当前启用的公开计费模型。",
+        "operationId": "modelCatalog",
+        "tags": [
+          "Common"
+        ],
+        "security": [],
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "模型列表",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "请求过于频繁"
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "curl",
+            "source": "curl --request GET \\\n  --url https://sigrunai.com/v1/model/catalog"
+          }
+        ]
+      }
+    },
+    "/v1/user/balance": {
+      "get": {
+        "summary": "Get user account balance",
+        "description": "Returns points balance for the account that owns the current API key.",
+        "operationId": "getUserBalance",
+        "tags": [
+          "Account"
+        ],
+        "responses": {
+          "200": {
+            "description": "Balance",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserBalanceResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key missing, invalid, disabled, or expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "Incorrect API key provided",
+                  "error": {
+                    "message": "Incorrect API key provided",
+                    "type": "invalid_request_error",
+                    "code": "invalid_api_key"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "Rate limit exceeded"
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "curl",
+            "source": "curl --request GET \\\n  --url https://sigrunai.com/v1/user/balance \\\n  --header 'Authorization: Bearer sk_xxx'"
+          }
+        ]
+      }
+    },
+    "/v1/key/balance": {
+      "get": {
+        "summary": "Get API key quota balance",
+        "description": "Returns call quota for the current API key (independent of account points).",
+        "operationId": "getKeyBalance",
+        "tags": [
+          "Account"
+        ],
+        "responses": {
+          "200": {
+            "description": "Key quota",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KeyBalanceResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key missing, invalid, disabled, or expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "Incorrect API key provided",
+                  "error": {
+                    "message": "Incorrect API key provided",
+                    "type": "invalid_request_error",
+                    "code": "invalid_api_key"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "Rate limit exceeded"
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "curl",
+            "source": "curl --request GET \\\n  --url https://sigrunai.com/v1/key/balance \\\n  --header 'Authorization: Bearer sk_xxx'"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "API Key",
+        "description": "控制台创建的 API Key，格式：Bearer sk_xxx"
+      }
+    },
+    "schemas": {
+      "ImageCreateRequest": {
+        "type": "object",
+        "required": [
+          "model"
+        ],
+        "properties": {
+          "model": {
+            "type": "string",
+            "description": "Catalog model_name: gpt-image-2, gpt-image-2.5, gpt-image-2.6 (billed by resolution), gpt-image-2.6-flare / gpt-image-2.6-sunburst, nano-banana-2 / nano-banana-2.1 / nano-banana-pro / nano-banana-3, seedream-5.5, midjourney-v9, or muse-image. Older model names still work."
+          },
+          "prompt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32000,
+            "description": "GPT Image 2 / Seedream 5.5 / Muse Image max 4000; GPT Image 2.5 and GPT Image 2.6 max 32000; Nano Banana max 10000; Midjourney v9 max 5000. Nano Banana / Seedream prompt is optional when images are provided. Nano Banana 3 prompt is also optional when videos is provided. Muse Image and GPT Image 2.5 prompts are required"
+          },
+          "operation": {
+            "type": "string",
+            "description": "Midjourney v9 only. Action name, default imagine; also blend, describe, upscale, variation, reroll, remix, change, simple_change, modal, and related follow-ups",
+            "example": "imagine"
+          },
+          "quality": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "default": "auto",
+            "description": "GPT Image 2: auto / low / medium / high, billed by tier. GPT Image 2.5 accepts auto / low / medium / high without changing the price. GPT Image 2.6 also accepts xhigh / max without changing the price"
+          },
+          "n": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4,
+            "default": 1,
+            "description": "GPT Image 2 accepts 1–4. GPT Image 2.5, GPT Image 2.6, Nano Banana, Seedream 5.5, and Muse Image accept 1 only"
+          },
+          "ratio": {
+            "type": "string"
+          },
+          "size": {
+            "type": "string",
+            "description": "Alias of ratio. GPT Image 2.5 accepts an aspect ratio or a pixel size such as 1024x1024. GPT Image 2.6 accepts auto or an aspect ratio, not a pixel size. Muse Image reduces a pixel size to its ratio"
+          },
+          "resolution": {
+            "type": "string",
+            "description": "GPT Image 2.5: 1k / 4k, default 1k. GPT Image 2.6 accepts 1k only. Nano Banana 2 / 2.1 / Pro: 0.5k/1k/2k/4k depending on the model. Nano Banana 3: 1k / 2k / 4k / 8k"
+          },
+          "images": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 16,
+            "description": "Reference image URLs. GPT Image 2.5 does not accept reference images. GPT Image 2 max 15; GPT Image 2.6 max 16; Nano Banana 2 / 2.1 / Pro max 5; Nano Banana 3 max 14; Seedream 5.5 max 8; Muse Image max 10. GPT Image 2.6 svg and gif cannot include reference images. Mutually exclusive with videos on Nano Banana 3"
+          },
+          "videos": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 1,
+            "description": "Nano Banana 3 only. One public video URL for video-to-image. Mutually exclusive with images. Returns one still image"
+          },
+          "background": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "opaque",
+              "transparent"
+            ],
+            "description": "Nano Banana 3 only. Use transparent for cutouts and stickers"
+          },
+          "layer": {
+            "type": "boolean",
+            "default": false,
+            "description": "Nano Banana 3 only. When true, deliver stackable layers and settle by returned layer count"
+          },
+          "layer_max_count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6,
+            "default": 4,
+            "description": "Nano Banana 3 only. Layer cap when layer is true"
+          },
+          "output_format": {
+            "type": "string",
+            "enum": [
+              "png",
+              "jpeg",
+              "webp",
+              "svg",
+              "gif"
+            ],
+            "description": "GPT Image 2.6: png / jpeg / webp / svg / gif; jpg is treated as jpeg; for gif omit size or send auto. Nano Banana 3: png / jpeg / webp / svg; defaults to png when background is transparent"
+          },
+          "style": {
+            "type": "string",
+            "maxLength": 1000,
+            "description": "Muse Image only. Free-text style such as photorealistic, anime, or cinematic"
+          },
+          "negative_prompt": {
+            "type": "string",
+            "maxLength": 1000,
+            "description": "Muse Image only. What should not appear, kept apart from prompt"
+          },
+          "smart_queue": {
+            "type": "boolean",
+            "default": false,
+            "description": "When true, a very low recent success rate keeps the task queued until recovery (up to about 2 hours)"
+          }
+        }
+      },
+      "VideoCreateRequest": {
+        "type": "object",
+        "required": [
+          "model",
+          "prompt"
+        ],
+        "properties": {
+          "model": {
+            "type": "string",
+            "description": "Catalog model_name: omni, omni-1.2, veo, grok, minimax-h3, minimax-h3-max, kling, kling-4.5, seedance2.5, sd2-480p-ac, sd2-720p-ac, sd2-720p-dl, sd2-720p-db, seedance2.0-mini-ac, seedance2.0-fast, seedance2.5-ac, seedance2.5-flash-ac, wan3, wan3-ac, magi-2, happywan, pixverse-v7, wan3.0-prime, or muse-video. Use resolution or quality to pick a tier. Older model names still work.",
+            "example": "seedance2.5"
+          },
+          "prompt": {
+            "type": "string"
+          },
+          "duration": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "description": "omni-10s: fixed 10; omni-1.2: 10/15; sd2-*-ac: 4–15; sd2-720p-dl: fixed 15; sd2-720p-db: 5/10/15; seedance2.0-mini-ac: 4–15; seedance2.0-fast: 4–15 (480p/720p); sd2.5-480p / sd2.5-720p / sd2.5-1080p: 5–30; sd2.5-720p-ac, sd2.5-flash-ac; wan3-480p / wan3-720p / wan3-1080p: 10–30; wan3-480p-ac / wan3-720p-ac: 2–30; wan3-1080p-ac: 2–24; magi-2-480p-ac / magi-2-720p-ac / magi-2-1080p-ac: 4–30; kling-4.5: 4–45 (pick 480p/1080p with resolution); happywan: 20–45 (pick 480p/720p/1080p with resolution); pixverse-v7: 3–60 (fixed 720p, default 5); wan3.0-prime-720p: 10–30; wan3.0-prime-1080p: 8–30; Muse Video: 1–60, billed as muse-video (1–10, default 5s when omitted; muse-video-10s is the same) or muse-video-20s through muse-video-60s"
+          },
+          "seconds": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "description": "Alias of duration"
+          },
+          "aspect_ratio": {
+            "type": "string"
+          },
+          "ratio": {
+            "type": "string",
+            "description": "Alias of aspect_ratio"
+          },
+          "orientation": {
+            "type": "string",
+            "description": "portrait/landscape may imply aspect ratio"
+          },
+          "size": {
+            "type": "string"
+          },
+          "resolution": {
+            "type": "string",
+            "description": "omni / omni-1.2 are fixed at 720p. Muse Video supports 720p only"
+          },
+          "first_image": {
+            "type": "string",
+            "format": "uri",
+            "description": "First-frame URL. Used by omni and Muse Video; not supported by omni-1.2"
+          },
+          "last_image": {
+            "type": "string",
+            "format": "uri",
+            "description": "Last-frame URL; use with first_image. Muse Video also requires a first frame"
+          },
+          "images": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "reference_images": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "videos": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "reference_videos": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "reference_video_durations": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 30
+            },
+            "description": "Required with reference videos for kling-4.0; same length as videos; seconds 1–30. Billable seconds = output duration + sum of these values."
+          },
+          "reference_audio_durations": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 5,
+              "maximum": 30
+            },
+            "description": "Required with reference audios for kling-4.0; same length as audios; seconds 5–30 (validation only, not billed)."
+          },
+          "audios": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "reference_audios": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "first_image_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Alias of first_image. Accepted by Muse Video"
+          },
+          "last_image_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Alias of last_image. Muse Video requires a first frame as well"
+          },
+          "image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "description": "Reference image URLs. Muse Video: frames plus references, up to 10 on the 10s tier and 9 on the 20–60s tiers"
+          },
+          "reference_image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "description": "Alias of images"
+          },
+          "camera_movement": {
+            "type": "string",
+            "description": "Muse Video camera move, free text, up to 1000 characters"
+          },
+          "style": {
+            "type": "string",
+            "description": "Muse Video style, free text, up to 1000 characters"
+          },
+          "negative_prompt": {
+            "type": "string",
+            "description": "Muse Video negative prompt, separate from prompt, up to 1000 characters"
+          },
+          "smart_queue": {
+            "type": "boolean",
+            "default": false,
+            "description": "When true, a very low recent success rate keeps the task queued until recovery (up to about 2 hours)"
+          }
+        }
+      },
+      "VeoFramesCreateRequest": {
+        "type": "object",
+        "required": [
+          "prompt"
+        ],
+        "properties": {
+          "model": {
+            "type": "string",
+            "description": "veo3.1-fast (default), veo3.1-lite, veo3.1-lite-hd",
+            "example": "veo3.1-fast"
+          },
+          "prompt": {
+            "type": "string"
+          },
+          "resolution": {
+            "type": "string",
+            "description": "720p or 1080p; 4k is not supported",
+            "example": "720p"
+          },
+          "orientation": {
+            "type": "string",
+            "description": "landscape (16:9) or portrait (9:16)",
+            "example": "landscape"
+          },
+          "aspect_ratio": {
+            "type": "string",
+            "description": "16:9 or 9:16; can replace orientation"
+          },
+          "ratio": {
+            "type": "string"
+          },
+          "images": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 3,
+            "description": "Up to 3 reference images; mutually exclusive with first/last frames"
+          },
+          "image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 3
+          },
+          "first_frame_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "last_frame_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "first_image": {
+            "type": "string",
+            "format": "uri"
+          },
+          "last_image": {
+            "type": "string",
+            "format": "uri"
+          },
+          "smart_queue": {
+            "type": "boolean",
+            "default": false,
+            "description": "When true, a very low recent success rate keeps the task queued until recovery (up to about 2 hours)"
+          }
+        }
+      },
+      "TaskResult": {
+        "type": "object",
+        "properties": {
+          "image_url": {
+            "type": "string"
+          },
+          "image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Multi-image results (for example Midjourney candidates)"
+          },
+          "video_url": {
+            "type": "string"
+          },
+          "buttons": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "custom_id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Midjourney follow-up buttons"
+          },
+          "descriptions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Text from Midjourney describe"
+          },
+          "mj_task_id": {
+            "type": "string",
+            "description": "Midjourney task id for follow-up actions"
+          }
+        }
+      },
+      "TaskQueryData": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "description": "queued / processing / completed / failed 等"
+          },
+          "progress": {
+            "type": "integer"
+          },
+          "model": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "integer"
+          },
+          "completed_at": {
+            "type": "integer"
+          },
+          "cost": {
+            "type": "number"
+          },
+          "error_message": {
+            "type": "string"
+          },
+          "result": {
+            "$ref": "#/components/schemas/TaskResult"
+          }
+        }
+      },
+      "FileUploadResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "example": 20000
+          },
+          "msg": {
+            "type": "string"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "name": {
+                "type": "string"
+              },
+              "media_type": {
+                "type": "string",
+                "enum": [
+                  "image",
+                  "video",
+                  "audio"
+                ]
+              },
+              "bytes": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      },
+      "TaskQueryResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "example": 20000
+          },
+          "msg": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/TaskQueryData"
+          }
+        }
+      },
+      "CatalogItem": {
+        "type": "object",
+        "properties": {
+          "model_name": {
+            "type": "string"
+          },
+          "display_name": {
+            "type": "string"
+          },
+          "model_type": {
+            "type": "string"
+          },
+          "price_mode": {
+            "type": "string"
+          },
+          "unit_price": {
+            "type": "number"
+          },
+          "official_price": {
+            "type": "number"
+          },
+          "remark": {
+            "type": "string"
+          },
+          "group": {
+            "type": "string"
+          }
+        }
+      },
+      "CatalogResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "example": 20000
+          },
+          "msg": {
+            "type": "string"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "list": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/CatalogItem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "UserBalanceResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "example": 20000
+          },
+          "msg": {
+            "type": "string"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "balance": {
+                "type": "number"
+              },
+              "used_coin": {
+                "type": "number"
+              },
+              "available": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      },
+      "KeyBalanceResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "example": 20000
+          },
+          "msg": {
+            "type": "string"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "total_quota": {
+                "type": "number"
+              },
+              "used_quota": {
+                "type": "number"
+              },
+              "available_quota": {
+                "type": "number"
+              },
+              "unlimited": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      },
+      "PlatformError": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "description": "On HTTP 200, success is 20000. On failure, JSON code matches the HTTP status"
+          },
+          "msg": {
+            "type": "string"
+          },
+          "error": {
+            "type": "object",
+            "properties": {
+              "message": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "code": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

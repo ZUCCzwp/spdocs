@@ -1,7 +1,44 @@
 ---
 title: 'Create Nano Banana 3 task'
-openapi: 'POST /v1/images'
+openapi: 'en/api-reference/specs/images-nano-banana-3.json POST /v1/images'
+description: 'Create an async Nano Banana 3 image task with up to 8K resolution, up to 14 reference images, transparent backgrounds, layer decomposition, SVG output, and video-to-image.'
 ---
+
+<RequestExample>
+
+```bash curl
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "nano-banana-3",
+    "prompt": "Minimalist architectural photography, morning sunlight on glass facade, crisp detail",
+    "ratio": "16:9",
+    "resolution": "4k"
+  }'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "code": 20000,
+  "msg": "submitted",
+  "data": {
+    "task_id": "img_xxxxxxxx",
+    "status": "queued",
+    "progress": 0,
+    "model": "nano-banana-3",
+    "cost": 0.2,
+    "result": {}
+  }
+}
+```
+
+</ResponseExample>
 
 Create an async Nano Banana 3 image task with up to **8K** resolution, up to **14** reference images, **transparent backgrounds**, **layer decomposition**, **SVG** output, and **video-to-image**. Poll with [Query image task](/en/api-reference/images/query). Read `data.result.image_url` for standard generation, and `data.result.image_urls` when multiple images are delivered.
 

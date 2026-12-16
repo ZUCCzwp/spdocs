@@ -1,7 +1,45 @@
 ---
 title: 'Create Kling 4.0 video'
-openapi: 'POST /v1/videos'
+openapi: 'en/api-reference/specs/kling40-create.json POST /v1/videos'
+description: 'Asynchronously generate Kling 4.0 videos.'
 ---
+
+<RequestExample>
+
+```bash curl
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "kling",
+    "prompt": "A night drive through a neon city, cinematic tracking shot",
+    "aspect_ratio": "16:9",
+    "resolution": "720p",
+    "duration": 15
+  }'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "code": 20000,
+  "msg": "submitted",
+  "data": {
+    "task_id": "video_xxxxxxxx",
+    "status": "queued",
+    "progress": 0,
+    "model": "kling",
+    "cost": 0.2,
+    "result": {}
+  }
+}
+```
+
+</ResponseExample>
 
 Asynchronously generate **Kling 4.0** videos. Use the shared entry `POST /v1/videos` with `model` set to `kling` (or a billing key). On success you get a `task_id`; poll [Query video task](/en/api-reference/common/query) and read `result.video_url` when completed.
 

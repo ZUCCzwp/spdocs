@@ -1,7 +1,45 @@
 ---
 title: 'Create Muse Video'
-openapi: 'POST /v1/videos'
+openapi: 'en/api-reference/specs/muse-create.json POST /v1/videos'
+description: 'Create async Muse Video jobs via the shared POST /v1/videos endpoint.'
 ---
+
+<RequestExample>
+
+```bash curl
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "muse-video",
+    "prompt": "A hot-air balloon rising out of morning fog in a valley",
+    "duration": 8,
+    "aspect_ratio": "16:9",
+    "camera_movement": "zoom_in"
+  }'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "code": 20000,
+  "msg": "submitted",
+  "data": {
+    "task_id": "video_xxxxxxxx",
+    "status": "queued",
+    "progress": 0,
+    "model": "muse-video",
+    "cost": 0.2,
+    "result": {}
+  }
+}
+```
+
+</ResponseExample>
 
 Create async **Muse Video** jobs via the shared `POST /v1/videos` endpoint. On success you get a `task_id`; poll with [Query video task](/en/api-reference/common/query) and read `result.video_url` when completed.
 

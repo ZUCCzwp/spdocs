@@ -1,7 +1,18 @@
 ---
 title: 'Query image task'
-openapi: 'GET /v1/images/{taskId}'
+openapi: 'en/api-reference/openapi.json GET /v1/images/{taskId}'
+description: 'Query image task status and result with task_id.'
 ---
+
+<RequestExample>
+
+```bash curl
+curl --request GET \
+  --url https://sigrunai.com/v1/images/img_xxxxxxxx \
+  --header 'Authorization: Bearer sk_xxx'
+```
+
+</RequestExample>
 
 > Image URLs (`result.image_url`) are kept for about **3 days**. Download promptly.
 

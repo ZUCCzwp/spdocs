@@ -1,7 +1,45 @@
 ---
 title: '创建 MiniMax H3 视频'
-openapi: 'POST /v1/videos'
+openapi: 'zh/api-reference/specs/minimax-h3-create.json POST /v1/videos'
+description: '异步生成 MiniMax H3 系列视频。'
 ---
+
+<RequestExample>
+
+```bash curl
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "minimax-h3",
+    "prompt": "未来城市的夜晚，无人驾驶跑车穿过雨后的霓虹街道，电影质感",
+    "aspect_ratio": "16:9",
+    "resolution": "768p",
+    "duration": 10
+  }'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "code": 20000,
+  "msg": "提交成功",
+  "data": {
+    "task_id": "video_xxxxxxxx",
+    "status": "queued",
+    "progress": 0,
+    "model": "minimax-h3",
+    "cost": 0.2,
+    "result": {}
+  }
+}
+```
+
+</ResponseExample>
 
 异步生成 **MiniMax H3** 系列视频。使用统一入口 `POST /v1/videos`，设置 `model` 为下列之一。成功返回 `task_id`，用 [查询视频任务](/zh/api-reference/common/query) 轮询，完成后从 `result.video_url` 取片。
 

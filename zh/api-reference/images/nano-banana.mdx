@@ -1,7 +1,44 @@
 ---
 title: '创建 Nano Banana 任务'
-openapi: 'POST /v1/images'
+openapi: 'zh/api-reference/specs/images-nano-banana.json POST /v1/images'
+description: '创建 Nano Banana 异步生图任务。'
 ---
+
+<RequestExample>
+
+```bash curl
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "nano-banana-2",
+    "prompt": "电影感日落湖面，金色光线洒在远山",
+    "ratio": "16:9",
+    "resolution": "2k"
+  }'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "code": 20000,
+  "msg": "提交成功",
+  "data": {
+    "task_id": "img_xxxxxxxx",
+    "status": "queued",
+    "progress": 0,
+    "model": "nano-banana-2",
+    "cost": 0.2,
+    "result": {}
+  }
+}
+```
+
+</ResponseExample>
 
 创建 Nano Banana 异步生图任务。成功后返回 `task_id`，请用 [查询图片任务](/zh/api-reference/images/query) 轮询，完成后从 `result.image_url` 取图。
 

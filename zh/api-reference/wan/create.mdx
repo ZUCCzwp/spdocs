@@ -1,7 +1,44 @@
 ---
 title: '创建 Wan 3 视频'
-openapi: 'POST /v1/videos'
+openapi: 'zh/api-reference/specs/wan-create.json POST /v1/videos'
+description: '异步生成 Wan 3 视频。'
 ---
+
+<RequestExample>
+
+```bash curl
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "wan3",
+    "prompt": "雨后霓虹街道，镜头缓慢向前推进",
+    "aspect_ratio": "16:9",
+    "duration": 15
+  }'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "code": 20000,
+  "msg": "提交成功",
+  "data": {
+    "task_id": "video_xxxxxxxx",
+    "status": "queued",
+    "progress": 0,
+    "model": "wan3",
+    "cost": 0.2,
+    "result": {}
+  }
+}
+```
+
+</ResponseExample>
 
 异步生成 **Wan 3** 视频。使用统一入口 `POST /v1/videos`，按分辨率选择计费键 `wan3`、`wan3` 或 `wan3`。成功返回 `task_id`，用 [查询视频任务](/zh/api-reference/common/query) 轮询，完成后从 `result.video_url` 取片。
 

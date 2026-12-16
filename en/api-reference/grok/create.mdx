@@ -1,7 +1,45 @@
 ---
 title: 'Create Grok Imagine Video 1.5'
-openapi: 'POST /v1/videos'
+openapi: 'en/api-reference/specs/grok-create.json POST /v1/videos'
+description: 'Create async Grok Imagine Video 1.5 jobs via the shared POST /v1/videos endpoint.'
 ---
+
+<RequestExample>
+
+```bash curl
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "grok",
+    "prompt": "A cinematic ad for a futuristic tech product",
+    "aspect_ratio": "16:9",
+    "resolution": "720p",
+    "duration": 9
+  }'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "code": 20000,
+  "msg": "submitted",
+  "data": {
+    "task_id": "video_xxxxxxxx",
+    "status": "queued",
+    "progress": 0,
+    "model": "grok",
+    "cost": 0.2,
+    "result": {}
+  }
+}
+```
+
+</ResponseExample>
 
 Create async **Grok Imagine Video 1.5** jobs via the shared `POST /v1/videos` endpoint. Set `model` to one of the values below. On success you get a `task_id`; poll with [Query video task](/en/api-reference/common/query) and read `result.video_url` when completed.
 

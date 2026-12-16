@@ -1,0 +1,2023 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "AI Platform OpenAPI",
+    "description": "异步图片与视频生成。创建后轮询 task_id；结果 URL 约保留 3 天。",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://sigrunai.com",
+      "description": "AI Platform 生产环境"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/v1/images": {
+      "post": {
+        "summary": "创建图片任务",
+        "description": "创建 GPT Image 2、GPT Image 2.5、GPT Image 2.6、Nano Banana、Seedream 5.5 或 Muse Image 生图任务。",
+        "operationId": "createImage",
+        "tags": [
+          "Images"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImageCreateRequest"
+              },
+              "examples": {
+                "gptImage2": {
+                  "summary": "gpt-image-2",
+                  "value": {
+                    "model": "gpt-image-2",
+                    "prompt": "极简产品静物，白色背景，柔光",
+                    "quality": "medium",
+                    "n": 1,
+                    "ratio": "1:1"
+                  }
+                },
+                "gptImage25": {
+                  "summary": "gpt-image-2.5",
+                  "value": {
+                    "model": "gpt-image-2.5",
+                    "prompt": "一只蓝色杯子放在木桌上，柔和的自然光",
+                    "quality": "medium",
+                    "n": 1,
+                    "ratio": "1:1",
+                    "resolution": "1k"
+                  }
+                },
+                "gptImage26": {
+                  "summary": "gpt-image-2.6",
+                  "value": {
+                    "model": "gpt-image-2.6",
+                    "prompt": "极简产品静物，白色背景，柔光",
+                    "n": 1,
+                    "ratio": "1:1",
+                    "resolution": "1k"
+                  }
+                },
+                "gptImage26Flare": {
+                  "summary": "gpt-image-2.6-flare",
+                  "value": {
+                    "model": "gpt-image-2.6-flare",
+                    "prompt": "极简产品静物，白色背景，柔光",
+                    "quality": "medium",
+                    "n": 1,
+                    "ratio": "1:1",
+                    "resolution": "1k",
+                    "output_format": "png"
+                  }
+                },
+                "nanoBanana2": {
+                  "summary": "nano-banana-2",
+                  "value": {
+                    "model": "nano-banana-2",
+                    "prompt": "电影感日落湖面，金色光线洒在远山",
+                    "ratio": "16:9",
+                    "resolution": "2k"
+                  }
+                },
+                "nanoBananaPro": {
+                  "summary": "nano-banana-pro",
+                  "value": {
+                    "model": "nano-banana-pro",
+                    "prompt": "保持产品外观，换成摄影棚柔光背景",
+                    "ratio": "1:1",
+                    "resolution": "4k",
+                    "images": [
+                      "https://example.com/product.jpg"
+                    ]
+                  }
+                },
+                "seedream55": {
+                  "summary": "seedream-5.5",
+                  "value": {
+                    "model": "seedream-5.5",
+                    "prompt": "一只蓝色杯子放在木桌上，柔和的自然光",
+                    "ratio": "1:1",
+                    "resolution": "1K"
+                  }
+                },
+                "museImage": {
+                  "summary": "muse-image",
+                  "value": {
+                    "model": "muse-image",
+                    "prompt": "清晨的森林，阳光穿过薄雾，写实摄影",
+                    "ratio": "16:9",
+                    "style": "photorealistic",
+                    "negative_prompt": "watermark, text"
+                  }
+                },
+                "midjourneyV9": {
+                  "summary": "midjourney-v9",
+                  "value": {
+                    "model": "midjourney-v9",
+                    "operation": "imagine",
+                    "prompt": "一盏青瓷台灯放在亚麻桌布上，清晨侧光，浅景深，静物摄影",
+                    "size": "3:4",
+                    "resolution": "2K",
+                    "stylize": 150,
+                    "chaos": 10,
+                    "seed": 42,
+                    "no": "文字, 水印, 边框"
+                  }
+                },
+                "gptImage26Sunburst": {
+                  "summary": "gpt-image-2.6-sunburst",
+                  "value": {
+                    "model": "gpt-image-2.6-sunburst",
+                    "prompt": "极简产品静物，白色背景，柔光",
+                    "quality": "medium",
+                    "n": 1,
+                    "ratio": "1:1"
+                  }
+                },
+                "nanoBanana21": {
+                  "summary": "nano-banana-2.1",
+                  "value": {
+                    "model": "nano-banana-2.1",
+                    "prompt": "电影感日落湖面，金色光线洒在远山",
+                    "ratio": "16:9",
+                    "resolution": "2k"
+                  }
+                },
+                "nanoBanana3": {
+                  "summary": "nano-banana-3",
+                  "value": {
+                    "model": "nano-banana-3",
+                    "prompt": "极简建筑摄影，清晨斜射阳光与玻璃幕墙倒影，超清细节",
+                    "ratio": "16:9",
+                    "resolution": "4k"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "提交成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskQueryResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误或请求无法解析",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "invalid_json": {
+                    "summary": "非法 JSON",
+                    "value": {
+                      "code": 400,
+                      "msg": "invalid JSON body",
+                      "error": {
+                        "message": "invalid JSON body",
+                        "type": "invalid_request_error",
+                        "code": "invalid_json"
+                      }
+                    }
+                  },
+                  "missing_prompt": {
+                    "summary": "缺少 prompt",
+                    "value": {
+                      "code": 400,
+                      "msg": "prompt 不能为空",
+                      "error": {
+                        "message": "prompt 不能为空",
+                        "type": "invalid_request_error",
+                        "code": "invalid_request"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key 缺失、无效、已禁用或已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "Incorrect API key provided",
+                  "error": {
+                    "message": "Incorrect API key provided",
+                    "type": "invalid_request_error",
+                    "code": "invalid_api_key"
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "账户积分不足，或 API Key 额度已用尽",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "insufficient_balance": {
+                    "summary": "余额不足",
+                    "value": {
+                      "code": 402,
+                      "msg": "余额不足",
+                      "error": {
+                        "message": "余额不足",
+                        "type": "insufficient_quota",
+                        "code": "insufficient_quota"
+                      }
+                    }
+                  },
+                  "key_quota": {
+                    "summary": "Key 额度用尽",
+                    "value": {
+                      "code": 402,
+                      "msg": "API key quota exceeded",
+                      "error": {
+                        "message": "API key quota exceeded",
+                        "type": "insufficient_quota",
+                        "code": "insufficient_quota"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "模型不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 404,
+                  "msg": "模型不存在",
+                  "error": {
+                    "message": "模型不存在",
+                    "type": "invalid_request_error",
+                    "code": "model_not_found"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "Rate limit exceeded"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器错误，或服务暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 500,
+                  "msg": "服务暂不可用",
+                  "error": {
+                    "message": "服务暂不可用",
+                    "type": "api_error",
+                    "code": "internal_error"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "curl",
+            "source": "curl --request POST \\\n  --url https://sigrunai.com/v1/images \\\n  --header 'Authorization: Bearer sk_xxx' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"model\": \"gpt-image-2\",\n    \"prompt\": \"极简产品静物，白色背景，柔光\",\n    \"quality\": \"medium\",\n    \"n\": 1,\n    \"ratio\": \"1:1\"\n  }'"
+          }
+        ]
+      }
+    },
+    "/v1/images/{taskId}": {
+      "get": {
+        "summary": "查询图片任务",
+        "operationId": "getImage",
+        "tags": [
+          "Images"
+        ],
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "任务详情",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskQueryResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key 缺失、无效、已禁用或已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "Incorrect API key provided",
+                  "error": {
+                    "message": "Incorrect API key provided",
+                    "type": "invalid_request_error",
+                    "code": "invalid_api_key"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "任务不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 404,
+                  "msg": "任务不存在",
+                  "error": {
+                    "message": "任务不存在",
+                    "type": "invalid_request_error",
+                    "code": "image_not_found"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "Rate limit exceeded"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "查询失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 500,
+                  "msg": "查询失败",
+                  "error": {
+                    "message": "查询失败",
+                    "type": "api_error",
+                    "code": "internal_error"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "curl",
+            "source": "curl --request GET \\\n  --url https://sigrunai.com/v1/images/{taskId} \\\n  --header 'Authorization: Bearer sk_xxx'"
+          }
+        ]
+      }
+    },
+    "/v1/models": {
+      "get": {
+        "summary": "OpenAI 模型列表",
+        "description": "返回当前启用的模型，格式与 OpenAI GET /v1/models 相同。data[].id 等于模型目录中的 model_name。需要 API Key。New API 渠道「获取模型列表」请求的就是这个地址。",
+        "operationId": "listModels",
+        "tags": [
+          "Models"
+        ],
+        "responses": {
+          "200": {
+            "description": "模型列表",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "object",
+                    "data"
+                  ],
+                  "properties": {
+                    "object": {
+                      "type": "string",
+                      "example": "list"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "object": {
+                            "type": "string",
+                            "example": "model"
+                          },
+                          "created": {
+                            "type": "integer"
+                          },
+                          "owned_by": {
+                            "type": "string",
+                            "example": "sigrunai"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "object": "list",
+                  "data": [
+                    {
+                      "id": "wan3-720p",
+                      "object": "model",
+                      "created": 0,
+                      "owned_by": "sigrunai"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key 缺失、无效、已禁用或已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "Incorrect API key provided",
+                  "error": {
+                    "message": "Incorrect API key provided",
+                    "type": "invalid_request_error",
+                    "code": "invalid_api_key"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "Rate limit exceeded"
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "curl",
+            "source": "curl --request GET \\\n  --url https://sigrunai.com/v1/models \\\n  --header 'Authorization: Bearer sk_xxx'"
+          }
+        ]
+      }
+    },
+    "/v1/videos": {
+      "post": {
+        "summary": "创建 HappyWan 视频",
+        "operationId": "createVideo",
+        "tags": [
+          "Videos"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VideoCreateRequest"
+              },
+              "examples": {
+                "happywan": {
+                  "summary": "happywan",
+                  "value": {
+                    "model": "happywan",
+                    "prompt": "湖面薄雾缓缓散开，远山轮廓逐渐清晰，镜头缓慢推进",
+                    "duration": 20,
+                    "aspect_ratio": "16:9",
+                    "resolution": "480p"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "提交成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskQueryResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误或请求无法解析",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "invalid_json": {
+                    "summary": "非法 JSON",
+                    "value": {
+                      "code": 400,
+                      "msg": "invalid JSON body",
+                      "error": {
+                        "message": "invalid JSON body",
+                        "type": "invalid_request_error",
+                        "code": "invalid_json"
+                      }
+                    }
+                  },
+                  "missing_prompt": {
+                    "summary": "缺少 prompt",
+                    "value": {
+                      "code": 400,
+                      "msg": "prompt 不能为空",
+                      "error": {
+                        "message": "prompt 不能为空",
+                        "type": "invalid_request_error",
+                        "code": "invalid_request"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key 缺失、无效、已禁用或已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "Incorrect API key provided",
+                  "error": {
+                    "message": "Incorrect API key provided",
+                    "type": "invalid_request_error",
+                    "code": "invalid_api_key"
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "账户积分不足，或 API Key 额度已用尽",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "insufficient_balance": {
+                    "summary": "余额不足",
+                    "value": {
+                      "code": 402,
+                      "msg": "余额不足",
+                      "error": {
+                        "message": "余额不足",
+                        "type": "insufficient_quota",
+                        "code": "insufficient_quota"
+                      }
+                    }
+                  },
+                  "key_quota": {
+                    "summary": "Key 额度用尽",
+                    "value": {
+                      "code": 402,
+                      "msg": "API key quota exceeded",
+                      "error": {
+                        "message": "API key quota exceeded",
+                        "type": "insufficient_quota",
+                        "code": "insufficient_quota"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "模型不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 404,
+                  "msg": "模型不存在",
+                  "error": {
+                    "message": "模型不存在",
+                    "type": "invalid_request_error",
+                    "code": "model_not_found"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "Rate limit exceeded"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器错误，或服务暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 500,
+                  "msg": "服务暂不可用",
+                  "error": {
+                    "message": "服务暂不可用",
+                    "type": "api_error",
+                    "code": "internal_error"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "curl",
+            "source": "curl --request POST \\\n  --url https://sigrunai.com/v1/videos \\\n  --header 'Authorization: Bearer sk_xxx' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"model\": \"happywan\",\n    \"prompt\": \"湖面薄雾缓缓散开，远山轮廓逐渐清晰，镜头缓慢推进\",\n    \"duration\": 20,\n    \"aspect_ratio\": \"16:9\",\n    \"resolution\": \"480p\"\n  }'"
+          }
+        ],
+        "description": "创建 HappyWan 视频任务。"
+      }
+    },
+    "/v1/videos/{taskId}": {
+      "get": {
+        "summary": "查询视频任务",
+        "operationId": "getVideo",
+        "tags": [
+          "Videos"
+        ],
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "任务详情",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskQueryResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key 缺失、无效、已禁用或已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "Incorrect API key provided",
+                  "error": {
+                    "message": "Incorrect API key provided",
+                    "type": "invalid_request_error",
+                    "code": "invalid_api_key"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "任务不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 404,
+                  "msg": "任务不存在",
+                  "error": {
+                    "message": "任务不存在",
+                    "type": "invalid_request_error",
+                    "code": "video_not_found"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "Rate limit exceeded"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "查询失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 500,
+                  "msg": "查询失败",
+                  "error": {
+                    "message": "查询失败",
+                    "type": "api_error",
+                    "code": "internal_error"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "curl",
+            "source": "curl --request GET \\\n  --url https://sigrunai.com/v1/videos/{taskId} \\\n  --header 'Authorization: Bearer sk_xxx'"
+          }
+        ]
+      }
+    },
+    "/v1/veo/frames": {
+      "post": {
+        "summary": "创建 Veo 3.1 视频",
+        "description": "Veo 3.1 Fast / Lite 专用入口。model：veo3.1-fast、veo3.1-lite、veo3.1-lite-hd。支持文生、最多 3 张参考图、首尾帧（互斥）。完成后用 GET /v1/videos/{task_id} 轮询。",
+        "operationId": "createVeoFrames",
+        "tags": [
+          "Videos"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VeoFramesCreateRequest"
+              },
+              "examples": {
+                "textToVideo": {
+                  "summary": "文生视频",
+                  "value": {
+                    "model": "veo",
+                    "prompt": "一只金毛犬在阳光下的草地奔跑，电影感跟拍",
+                    "resolution": "720p",
+                    "orientation": "landscape"
+                  }
+                },
+                "referenceImages": {
+                  "summary": "参考图",
+                  "value": {
+                    "model": "veo",
+                    "prompt": "保持主体与风格一致，缓慢推近镜头",
+                    "resolution": "1080p",
+                    "orientation": "portrait",
+                    "images": [
+                      "https://example.com/ref1.jpg",
+                      "https://example.com/ref2.jpg"
+                    ]
+                  }
+                },
+                "firstLastFrames": {
+                  "summary": "首尾帧",
+                  "value": {
+                    "model": "veo",
+                    "prompt": "镜头从近景平滑推到远景",
+                    "resolution": "720p",
+                    "aspect_ratio": "16:9",
+                    "first_frame_url": "https://example.com/first.jpg",
+                    "last_frame_url": "https://example.com/last.jpg"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "提交成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskQueryResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误或请求无法解析",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "invalid_json": {
+                    "summary": "非法 JSON",
+                    "value": {
+                      "code": 400,
+                      "msg": "invalid JSON body",
+                      "error": {
+                        "message": "invalid JSON body",
+                        "type": "invalid_request_error",
+                        "code": "invalid_json"
+                      }
+                    }
+                  },
+                  "missing_prompt": {
+                    "summary": "缺少 prompt",
+                    "value": {
+                      "code": 400,
+                      "msg": "prompt 不能为空",
+                      "error": {
+                        "message": "prompt 不能为空",
+                        "type": "invalid_request_error",
+                        "code": "invalid_request"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key 缺失、无效、已禁用或已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "Incorrect API key provided",
+                  "error": {
+                    "message": "Incorrect API key provided",
+                    "type": "invalid_request_error",
+                    "code": "invalid_api_key"
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "账户积分不足，或 API Key 额度已用尽",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "insufficient_balance": {
+                    "summary": "余额不足",
+                    "value": {
+                      "code": 402,
+                      "msg": "余额不足",
+                      "error": {
+                        "message": "余额不足",
+                        "type": "insufficient_quota",
+                        "code": "insufficient_quota"
+                      }
+                    }
+                  },
+                  "key_quota": {
+                    "summary": "Key 额度用尽",
+                    "value": {
+                      "code": 402,
+                      "msg": "API key quota exceeded",
+                      "error": {
+                        "message": "API key quota exceeded",
+                        "type": "insufficient_quota",
+                        "code": "insufficient_quota"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "模型不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 404,
+                  "msg": "模型不存在",
+                  "error": {
+                    "message": "模型不存在",
+                    "type": "invalid_request_error",
+                    "code": "model_not_found"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "Rate limit exceeded"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器错误，或服务暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 500,
+                  "msg": "服务暂不可用",
+                  "error": {
+                    "message": "服务暂不可用",
+                    "type": "api_error",
+                    "code": "internal_error"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "curl",
+            "source": "curl --request POST \\\n  --url https://sigrunai.com/v1/veo/frames \\\n  --header 'Authorization: Bearer sk_xxx' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"model\": \"veo\",\n    \"prompt\": \"一只金毛犬在阳光下的草地奔跑，电影感跟拍\",\n    \"resolution\": \"720p\",\n    \"orientation\": \"landscape\"\n  }'"
+          }
+        ]
+      }
+    },
+    "/v1/files": {
+      "post": {
+        "summary": "上传文件",
+        "description": "multipart 上传图片/视频/音频，返回公网 url。",
+        "operationId": "uploadFile",
+        "tags": [
+          "Common"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "file"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "上传成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FileUploadResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "缺少 file 字段，或文件不符合限制",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "missing_multipart": {
+                    "summary": "非 multipart",
+                    "value": {
+                      "code": 400,
+                      "msg": "multipart form required (field: file)"
+                    }
+                  },
+                  "missing_file": {
+                    "summary": "缺少 file",
+                    "value": {
+                      "code": 400,
+                      "msg": "missing form field: file"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key 缺失、无效、已禁用或已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "Incorrect API key provided",
+                  "error": {
+                    "message": "Incorrect API key provided",
+                    "type": "invalid_request_error",
+                    "code": "invalid_api_key"
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "账户积分不足，或 API Key 额度已用尽",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "insufficient_balance": {
+                    "summary": "余额不足",
+                    "value": {
+                      "code": 402,
+                      "msg": "余额不足",
+                      "error": {
+                        "message": "余额不足",
+                        "type": "insufficient_quota",
+                        "code": "insufficient_quota"
+                      }
+                    }
+                  },
+                  "key_quota": {
+                    "summary": "Key 额度用尽",
+                    "value": {
+                      "code": 402,
+                      "msg": "API key quota exceeded",
+                      "error": {
+                        "message": "API key quota exceeded",
+                        "type": "insufficient_quota",
+                        "code": "insufficient_quota"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "Rate limit exceeded"
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "curl",
+            "source": "curl --request POST \\\n  --url https://sigrunai.com/v1/files \\\n  --header 'Authorization: Bearer sk_xxx' \\\n  --form 'file=@./ref.png'"
+          }
+        ]
+      }
+    },
+    "/v1/model/catalog": {
+      "get": {
+        "summary": "查询模型目录",
+        "description": "无需鉴权。返回当前启用的公开计费模型。",
+        "operationId": "modelCatalog",
+        "tags": [
+          "Common"
+        ],
+        "security": [],
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "模型列表",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "请求过于频繁"
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "curl",
+            "source": "curl --request GET \\\n  --url https://sigrunai.com/v1/model/catalog"
+          }
+        ]
+      }
+    },
+    "/v1/user/balance": {
+      "get": {
+        "summary": "查询用户账户余额",
+        "description": "返回当前 API Key 所属用户的积分余额。",
+        "operationId": "getUserBalance",
+        "tags": [
+          "Account"
+        ],
+        "responses": {
+          "200": {
+            "description": "余额信息",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserBalanceResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key 缺失、无效、已禁用或已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "Incorrect API key provided",
+                  "error": {
+                    "message": "Incorrect API key provided",
+                    "type": "invalid_request_error",
+                    "code": "invalid_api_key"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "Rate limit exceeded"
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "curl",
+            "source": "curl --request GET \\\n  --url https://sigrunai.com/v1/user/balance \\\n  --header 'Authorization: Bearer sk_xxx'"
+          }
+        ]
+      }
+    },
+    "/v1/key/balance": {
+      "get": {
+        "summary": "查询 API Key 额度余额",
+        "description": "返回当前 API Key 的调用额度（与账户积分独立）。",
+        "operationId": "getKeyBalance",
+        "tags": [
+          "Account"
+        ],
+        "responses": {
+          "200": {
+            "description": "Key 额度",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KeyBalanceResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key 缺失、无效、已禁用或已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "Incorrect API key provided",
+                  "error": {
+                    "message": "Incorrect API key provided",
+                    "type": "invalid_request_error",
+                    "code": "invalid_api_key"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "Rate limit exceeded"
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "curl",
+            "source": "curl --request GET \\\n  --url https://sigrunai.com/v1/key/balance \\\n  --header 'Authorization: Bearer sk_xxx'"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "API Key",
+        "description": "控制台创建的 API Key，格式：Bearer sk_xxx"
+      }
+    },
+    "schemas": {
+      "ImageCreateRequest": {
+        "type": "object",
+        "required": [
+          "model"
+        ],
+        "properties": {
+          "model": {
+            "type": "string",
+            "description": "目录 model_name：gpt-image-2、gpt-image-2.5、gpt-image-2.6（按 resolution 计费）、gpt-image-2.6-flare / gpt-image-2.6-sunburst、nano-banana-2 / nano-banana-2.1 / nano-banana-pro / nano-banana-3、seedream-5.5、midjourney-v9，或 muse-image。以前的模型名仍可提交。"
+          },
+          "prompt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32000,
+            "description": "GPT Image 2 / Seedream 5.5 / Muse Image 最长 4000；GPT Image 2.5 与 GPT Image 2.6 最长 32000；Nano Banana 最长 10000；Midjourney v9 最长 5000。Nano Banana / Seedream 有参考图时可为空。Nano Banana 3 有 videos 时也可为空。Muse Image 与 GPT Image 2.5 的 prompt 必填"
+          },
+          "operation": {
+            "type": "string",
+            "description": "仅 Midjourney v9。动作名，默认 imagine；也支持 blend、describe、upscale、variation、reroll、remix、change、simple_change、modal 等",
+            "example": "imagine"
+          },
+          "quality": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "default": "auto",
+            "description": "GPT Image 2：auto / low / medium / high，并按档计费。GPT Image 2.5 支持 auto / low / medium / high，不改变单价。GPT Image 2.6 另支持 xhigh / max，不改变单价"
+          },
+          "n": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4,
+            "default": 1,
+            "description": "GPT Image 2 为 1–4。GPT Image 2.5、GPT Image 2.6、Nano Banana、Seedream 5.5 与 Muse Image 只支持 1"
+          },
+          "ratio": {
+            "type": "string"
+          },
+          "size": {
+            "type": "string",
+            "description": "ratio 别名。GPT Image 2.5 接受画面比例，或 1024x1024 这类像素尺寸。GPT Image 2.6 只接受 auto 或画面比例，不接受像素尺寸。Muse Image 会把像素尺寸折成比例"
+          },
+          "resolution": {
+            "type": "string",
+            "description": "GPT Image 2.5：1k / 4k，默认 1k。GPT Image 2.6 只支持 1k。Nano Banana 2 / 2.1 / Pro：0.5k/1k/2k/4k（视模型而定）。Nano Banana 3：1k / 2k / 4k / 8k"
+          },
+          "images": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 16,
+            "description": "参考图 URL。GPT Image 2.5 不支持参考图。GPT Image 2 最多 15；GPT Image 2.6 最多 16；Nano Banana 2 / 2.1 / Pro 最多 5；Nano Banana 3 最多 14；Seedream 5.5 最多 8；Muse Image 最多 10。GPT Image 2.6 的 svg / gif 不能带参考图。Nano Banana 3 与 videos 互斥"
+          },
+          "videos": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 1,
+            "description": "仅 Nano Banana 3。传 1 个公网视频直链做视频参考生图，生成 1 张图。与 images 互斥"
+          },
+          "background": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "opaque",
+              "transparent"
+            ],
+            "description": "仅 Nano Banana 3。transparent 用于抠图与透明贴纸"
+          },
+          "layer": {
+            "type": "boolean",
+            "default": false,
+            "description": "仅 Nano Banana 3。为 true 时按图层交付，并按实际返回张数结算"
+          },
+          "layer_max_count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6,
+            "default": 4,
+            "description": "仅 Nano Banana 3。layer 为 true 时的图层上限"
+          },
+          "output_format": {
+            "type": "string",
+            "enum": [
+              "png",
+              "jpeg",
+              "webp",
+              "svg",
+              "gif"
+            ],
+            "description": "GPT Image 2.6：png / jpeg / webp / svg / gif；jpg 按 jpeg 处理；gif 的 size 只能省略或传 auto。Nano Banana 3：png / jpeg / webp / svg；background 为 transparent 时默认 png"
+          },
+          "style": {
+            "type": "string",
+            "maxLength": 1000,
+            "description": "仅 Muse Image。自由文本风格，例如 photorealistic、anime、cinematic"
+          },
+          "negative_prompt": {
+            "type": "string",
+            "maxLength": 1000,
+            "description": "仅 Muse Image。不希望出现的内容，与 prompt 分开"
+          },
+          "smart_queue": {
+            "type": "boolean",
+            "default": false,
+            "description": "为 true 时，近期成功率过低会先保持 queued，恢复后再提交（最长约 2 小时）"
+          }
+        }
+      },
+      "VideoCreateRequest": {
+        "type": "object",
+        "required": [
+          "model",
+          "prompt"
+        ],
+        "properties": {
+          "model": {
+            "type": "string",
+            "description": "目录 model_name：omni、omni-1.2、veo、grok、minimax-h3、minimax-h3-max、kling、kling-4.5、seedance2.5、sd2-480p-ac、sd2-720p-ac、sd2-720p-dl、sd2-720p-db、seedance2.0-mini-ac、seedance2.0-fast、seedance2.5-ac、seedance2.5-flash-ac、wan3、wan3-ac、magi-2、happywan、pixverse-v7、wan3.0-prime，或 muse-video。用 resolution 或 quality 选择档位。以前的模型名仍可提交。",
+            "example": "happywan"
+          },
+          "prompt": {
+            "type": "string"
+          },
+          "duration": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "description": "omni-10s：固定 10；omni-1.2：10/15；sd2-*-ac：4–15；sd2-720p-dl：固定 15；sd2-720p-db：5/10/15；seedance2.0-mini-ac：4–15；seedance2.0-fast：4–15（480p/720p）；sd2.5-480p / sd2.5-720p / sd2.5-1080p：5–30；sd2.5-720p-ac、sd2.5-flash-ac：4–30；wan3-480p / wan3-720p / wan3-1080p：10–30；wan3-480p-ac / wan3-720p-ac：2–30；wan3-1080p-ac：2–24；magi-2-480p-ac / magi-2-720p-ac / magi-2-1080p-ac：4–30；kling-4.5：4–45（用 resolution 选 480p/1080p）；happywan：20–45（用 resolution 选 480p/720p/1080p）；pixverse-v7：3–60（固定 720p，默认 5）；wan3.0-prime-720p：10–30；wan3.0-prime-1080p：8–30；Muse Video：1–60，按时长落到 muse-video（1–10，省略时 5 秒；muse-video-10s 同义）或 muse-video-20s … muse-video-60s"
+          },
+          "seconds": {
+            "oneOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "description": "duration 别名"
+          },
+          "aspect_ratio": {
+            "type": "string"
+          },
+          "ratio": {
+            "type": "string",
+            "description": "aspect_ratio 别名"
+          },
+          "orientation": {
+            "type": "string",
+            "description": "portrait/landscape 可推导比例"
+          },
+          "size": {
+            "type": "string"
+          },
+          "resolution": {
+            "type": "string",
+            "description": "omni / omni-1.2 固定 720p。Muse Video 仅支持 720p"
+          },
+          "first_image": {
+            "type": "string",
+            "format": "uri",
+            "description": "首帧 URL。omni 与 Muse Video 可用；omni-1.2 不支持"
+          },
+          "last_image": {
+            "type": "string",
+            "format": "uri",
+            "description": "尾帧 URL；需与 first_image 一起使用。Muse Video 同样要求同时有首帧"
+          },
+          "images": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "reference_images": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "videos": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "reference_videos": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "reference_video_durations": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 30
+            },
+            "description": "kling-4.0 传入参考视频时必填，与 videos 等长，单位秒（1～30）。计费秒数 = 输出时长 + 各项之和"
+          },
+          "reference_audio_durations": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 5,
+              "maximum": 30
+            },
+            "description": "kling-4.0 传入参考音频时必填，与 audios 等长，单位秒（5～30）；仅校验，不计入计费秒数"
+          },
+          "audios": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "reference_audios": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "first_image_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "first_image 别名。Muse Video 可用"
+          },
+          "last_image_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "last_image 别名。Muse Video 可用，且必须同时有首帧"
+          },
+          "image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "description": "参考图 URL。Muse Video：与首尾帧合计，10 秒档最多 10 张，20–60 秒档最多 9 张"
+          },
+          "reference_image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "description": "images 别名"
+          },
+          "camera_movement": {
+            "type": "string",
+            "description": "Muse Video 运镜，自由文本，最长 1000 字"
+          },
+          "style": {
+            "type": "string",
+            "description": "Muse Video 风格，自由文本，最长 1000 字"
+          },
+          "negative_prompt": {
+            "type": "string",
+            "description": "Muse Video 负向提示，与 prompt 分开，最长 1000 字"
+          },
+          "smart_queue": {
+            "type": "boolean",
+            "default": false,
+            "description": "为 true 时，近期成功率过低会先保持 queued，恢复后再提交（最长约 2 小时）"
+          }
+        }
+      },
+      "VeoFramesCreateRequest": {
+        "type": "object",
+        "required": [
+          "prompt"
+        ],
+        "properties": {
+          "model": {
+            "type": "string",
+            "description": "veo3.1-fast（默认）、veo3.1-lite、veo3.1-lite-hd",
+            "example": "veo3.1-fast"
+          },
+          "prompt": {
+            "type": "string"
+          },
+          "resolution": {
+            "type": "string",
+            "description": "720p 或 1080p；不支持 4k",
+            "example": "720p"
+          },
+          "orientation": {
+            "type": "string",
+            "description": "landscape（16:9）或 portrait（9:16）",
+            "example": "landscape"
+          },
+          "aspect_ratio": {
+            "type": "string",
+            "description": "16:9 或 9:16；可代替 orientation"
+          },
+          "ratio": {
+            "type": "string"
+          },
+          "images": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 3,
+            "description": "参考图，最多 3 张；与首尾帧互斥"
+          },
+          "image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 3
+          },
+          "first_frame_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "last_frame_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "first_image": {
+            "type": "string",
+            "format": "uri"
+          },
+          "last_image": {
+            "type": "string",
+            "format": "uri"
+          },
+          "smart_queue": {
+            "type": "boolean",
+            "default": false,
+            "description": "为 true 时，近期成功率过低会先保持 queued，恢复后再提交（最长约 2 小时）"
+          }
+        }
+      },
+      "TaskResult": {
+        "type": "object",
+        "properties": {
+          "image_url": {
+            "type": "string"
+          },
+          "image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "多图结果（如 Midjourney 候选）"
+          },
+          "video_url": {
+            "type": "string"
+          },
+          "buttons": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "custom_id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Midjourney 后续动作按钮"
+          },
+          "descriptions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Midjourney describe 返回的文字"
+          },
+          "mj_task_id": {
+            "type": "string",
+            "description": "Midjourney 后续动作可用的任务号"
+          }
+        }
+      },
+      "TaskQueryData": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "description": "queued / processing / completed / failed 等"
+          },
+          "progress": {
+            "type": "integer"
+          },
+          "model": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "integer"
+          },
+          "completed_at": {
+            "type": "integer"
+          },
+          "cost": {
+            "type": "number"
+          },
+          "error_message": {
+            "type": "string"
+          },
+          "result": {
+            "$ref": "#/components/schemas/TaskResult"
+          }
+        }
+      },
+      "FileUploadResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "example": 20000
+          },
+          "msg": {
+            "type": "string"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "name": {
+                "type": "string"
+              },
+              "media_type": {
+                "type": "string",
+                "enum": [
+                  "image",
+                  "video",
+                  "audio"
+                ]
+              },
+              "bytes": {
+                "type": "integer"
+              }
+            }
+          }
+        }
+      },
+      "TaskQueryResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "example": 20000
+          },
+          "msg": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/TaskQueryData"
+          }
+        }
+      },
+      "CatalogItem": {
+        "type": "object",
+        "properties": {
+          "model_name": {
+            "type": "string"
+          },
+          "display_name": {
+            "type": "string"
+          },
+          "model_type": {
+            "type": "string"
+          },
+          "price_mode": {
+            "type": "string"
+          },
+          "unit_price": {
+            "type": "number"
+          },
+          "official_price": {
+            "type": "number"
+          },
+          "remark": {
+            "type": "string"
+          },
+          "group": {
+            "type": "string"
+          }
+        }
+      },
+      "CatalogResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "example": 20000
+          },
+          "msg": {
+            "type": "string"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "list": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/CatalogItem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "UserBalanceResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "example": 20000
+          },
+          "msg": {
+            "type": "string"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "balance": {
+                "type": "number"
+              },
+              "used_coin": {
+                "type": "number"
+              },
+              "available": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      },
+      "KeyBalanceResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "example": 20000
+          },
+          "msg": {
+            "type": "string"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "total_quota": {
+                "type": "number"
+              },
+              "used_quota": {
+                "type": "number"
+              },
+              "available_quota": {
+                "type": "number"
+              },
+              "unlimited": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      },
+      "PlatformError": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "description": "HTTP 200 时成功为 20000。失败时 JSON code 与 HTTP 状态码相同"
+          },
+          "msg": {
+            "type": "string"
+          },
+          "error": {
+            "type": "object",
+            "properties": {
+              "message": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "code": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

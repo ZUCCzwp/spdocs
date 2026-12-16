@@ -55,6 +55,16 @@
                   }
                 },
                 "gptImage26": {
+                  "summary": "gpt-image-2.6",
+                  "value": {
+                    "model": "gpt-image-2.6",
+                    "prompt": "Minimal product still life, white background, soft light",
+                    "n": 1,
+                    "ratio": "1:1",
+                    "resolution": "1k"
+                  }
+                },
+                "gptImage26Flare": {
                   "summary": "gpt-image-2.6-flare",
                   "value": {
                     "model": "gpt-image-2.6-flare",
@@ -118,6 +128,34 @@
                     "chaos": 10,
                     "seed": 42,
                     "no": "text, watermark, border"
+                  }
+                },
+                "gptImage26Sunburst": {
+                  "summary": "gpt-image-2.6-sunburst",
+                  "value": {
+                    "model": "gpt-image-2.6-sunburst",
+                    "prompt": "Minimal product still life, white background, soft light",
+                    "quality": "medium",
+                    "n": 1,
+                    "ratio": "1:1"
+                  }
+                },
+                "nanoBanana21": {
+                  "summary": "nano-banana-2.1",
+                  "value": {
+                    "model": "nano-banana-2.1",
+                    "prompt": "Cinematic sunset over a lake, golden light on distant mountains",
+                    "ratio": "16:9",
+                    "resolution": "2k"
+                  }
+                },
+                "nanoBanana3": {
+                  "summary": "nano-banana-3",
+                  "value": {
+                    "model": "nano-banana-3",
+                    "prompt": "Minimalist architectural photography, morning sunlight on glass facade, crisp detail",
+                    "ratio": "16:9",
+                    "resolution": "4k"
                   }
                 }
               }
@@ -1575,8 +1613,7 @@
         "properties": {
           "model": {
             "type": "string",
-            "description": "Catalog model_name: gpt-image-2, gpt-image-2.5, gpt-image-2.6 (billed by resolution), gpt-image-2.6-flare / gpt-image-2.6-sunburst, nano-banana-2 / nano-banana-2.1 / nano-banana-pro / nano-banana-3, seedream-5.5, midjourney-v9, or muse-image. Older model names still work.",
-            "example": "nano-banana-3"
+            "description": "Catalog model_name: gpt-image-2, gpt-image-2.5, gpt-image-2.6 (billed by resolution), gpt-image-2.6-flare / gpt-image-2.6-sunburst, nano-banana-2 / nano-banana-2.1 / nano-banana-pro / nano-banana-3, seedream-5.5, midjourney-v9, or muse-image. Older model names still work."
           },
           "prompt": {
             "type": "string",
@@ -1696,8 +1733,7 @@
         "properties": {
           "model": {
             "type": "string",
-            "description": "Catalog model_name: omni, omni-1.2, veo, grok, minimax-h3, minimax-h3-max, kling, kling-4.5, seedance2.5, sd2-480p-ac, sd2-720p-ac, sd2-720p-dl, sd2-720p-db, seedance2.0-mini-ac, seedance2.0-fast, seedance2.5-ac, seedance2.5-flash-ac, wan3, wan3-ac, magi-2, happywan, pixverse-v7, wan3.0-prime, or muse-video. Use resolution or quality to pick a tier. Older model names still work.",
-            "example": "omni"
+            "description": "Catalog model_name: omni, omni-1.2, veo, grok, minimax-h3, minimax-h3-max, kling, kling-4.5, seedance2.5, sd2-480p-ac, sd2-720p-ac, sd2-720p-dl, sd2-720p-db, seedance2.0-mini-ac, seedance2.0-fast, seedance2.5-ac, seedance2.5-flash-ac, wan3, wan3-ac, magi-2, happywan, pixverse-v7, wan3.0-prime, or muse-video. Use resolution or quality to pick a tier. Older model names still work."
           },
           "prompt": {
             "type": "string"

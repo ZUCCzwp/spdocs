@@ -55,6 +55,16 @@
                   }
                 },
                 "gptImage26": {
+                  "summary": "gpt-image-2.6",
+                  "value": {
+                    "model": "gpt-image-2.6",
+                    "prompt": "极简产品静物，白色背景，柔光",
+                    "n": 1,
+                    "ratio": "1:1",
+                    "resolution": "1k"
+                  }
+                },
+                "gptImage26Flare": {
                   "summary": "gpt-image-2.6-flare",
                   "value": {
                     "model": "gpt-image-2.6-flare",
@@ -118,6 +128,34 @@
                     "chaos": 10,
                     "seed": 42,
                     "no": "文字, 水印, 边框"
+                  }
+                },
+                "gptImage26Sunburst": {
+                  "summary": "gpt-image-2.6-sunburst",
+                  "value": {
+                    "model": "gpt-image-2.6-sunburst",
+                    "prompt": "极简产品静物，白色背景，柔光",
+                    "quality": "medium",
+                    "n": 1,
+                    "ratio": "1:1"
+                  }
+                },
+                "nanoBanana21": {
+                  "summary": "nano-banana-2.1",
+                  "value": {
+                    "model": "nano-banana-2.1",
+                    "prompt": "电影感日落湖面，金色光线洒在远山",
+                    "ratio": "16:9",
+                    "resolution": "2k"
+                  }
+                },
+                "nanoBanana3": {
+                  "summary": "nano-banana-3",
+                  "value": {
+                    "model": "nano-banana-3",
+                    "prompt": "极简建筑摄影，清晨斜射阳光与玻璃幕墙倒影，超清细节",
+                    "ratio": "16:9",
+                    "resolution": "4k"
                   }
                 }
               }
@@ -1575,8 +1613,7 @@
         "properties": {
           "model": {
             "type": "string",
-            "description": "目录 model_name：gpt-image-2、gpt-image-2.5、gpt-image-2.6（按 resolution 计费）、gpt-image-2.6-flare / gpt-image-2.6-sunburst、nano-banana-2 / nano-banana-2.1 / nano-banana-pro / nano-banana-3、seedream-5.5、midjourney-v9，或 muse-image。以前的模型名仍可提交。",
-            "example": "nano-banana-3"
+            "description": "目录 model_name：gpt-image-2、gpt-image-2.5、gpt-image-2.6（按 resolution 计费）、gpt-image-2.6-flare / gpt-image-2.6-sunburst、nano-banana-2 / nano-banana-2.1 / nano-banana-pro / nano-banana-3、seedream-5.5、midjourney-v9，或 muse-image。以前的模型名仍可提交。"
           },
           "prompt": {
             "type": "string",
@@ -1696,8 +1733,7 @@
         "properties": {
           "model": {
             "type": "string",
-            "description": "目录 model_name：omni、omni-1.2、veo、grok、minimax-h3、minimax-h3-max、kling、kling-4.5、seedance2.5、sd2-480p-ac、sd2-720p-ac、sd2-720p-dl、sd2-720p-db、seedance2.0-mini-ac、seedance2.0-fast、seedance2.5-ac、seedance2.5-flash-ac、wan3、wan3-ac、magi-2、happywan、pixverse-v7、wan3.0-prime，或 muse-video。用 resolution 或 quality 选择档位。以前的模型名仍可提交。",
-            "example": "omni"
+            "description": "目录 model_name：omni、omni-1.2、veo、grok、minimax-h3、minimax-h3-max、kling、kling-4.5、seedance2.5、sd2-480p-ac、sd2-720p-ac、sd2-720p-dl、sd2-720p-db、seedance2.0-mini-ac、seedance2.0-fast、seedance2.5-ac、seedance2.5-flash-ac、wan3、wan3-ac、magi-2、happywan、pixverse-v7、wan3.0-prime，或 muse-video。用 resolution 或 quality 选择档位。以前的模型名仍可提交。"
           },
           "prompt": {
             "type": "string"

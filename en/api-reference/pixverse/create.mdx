@@ -1,7 +1,45 @@
 ---
 title: 'Create PixVerse V7 video'
-openapi: 'POST /v1/videos'
+openapi: 'en/api-reference/specs/pixverse-create.json POST /v1/videos'
+description: 'Create a PixVerse V7 video via POST /v1/videos with model set to pixverse-v7.'
 ---
+
+<RequestExample>
+
+```bash curl
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "pixverse-v7",
+    "prompt": "A cat walks along a windowsill as afternoon light falls on the wood floor, camera following slowly",
+    "duration": 5,
+    "aspect_ratio": "16:9",
+    "resolution": "720p"
+  }'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "code": 20000,
+  "msg": "submitted",
+  "data": {
+    "task_id": "video_xxxxxxxx",
+    "status": "queued",
+    "progress": 0,
+    "model": "pixverse-v7",
+    "cost": 0.2,
+    "result": {}
+  }
+}
+```
+
+</ResponseExample>
 
 Create a **PixVerse V7** video via `POST /v1/videos` with `model` set to `pixverse-v7`. Poll [Query video task](/en/api-reference/common/query) for `result.video_url`.
 

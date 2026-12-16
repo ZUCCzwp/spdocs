@@ -1,7 +1,45 @@
 ---
 title: 'Seedance 2.0 Mini 720p'
-openapi: 'POST /v1/videos'
+openapi: 'en/api-reference/specs/seedance-20-create-mini-720p.json POST /v1/videos'
+description: 'Create a Seedance 2.0 Mini 720p video via POST /v1/videos with model set to seedance2.0-mini-ac.'
 ---
+
+<RequestExample>
+
+```bash curl
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "seedance2.0-mini-ac",
+    "prompt": "A cat running across a lawn, tracking shot",
+    "duration": 8,
+    "aspect_ratio": "16:9",
+    "images": ["https://example.com/cat.png"]
+  }'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "code": 20000,
+  "msg": "submitted",
+  "data": {
+    "task_id": "video_xxxxxxxx",
+    "status": "queued",
+    "progress": 0,
+    "model": "seedance2.0-mini-ac",
+    "cost": 0.2,
+    "result": {}
+  }
+}
+```
+
+</ResponseExample>
 
 Create a Seedance **2.0 Mini 720p** video via `POST /v1/videos` with `model` set to `seedance2.0-mini-ac`. Poll [Query video task](/en/api-reference/common/query) for `result.video_url`.
 

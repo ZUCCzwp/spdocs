@@ -1,7 +1,45 @@
 ---
 title: '创建 Seedance 2.5 Flash AC 视频'
-openapi: 'POST /v1/videos'
+openapi: 'zh/api-reference/specs/seedance-25-create-flash-ac.json POST /v1/videos'
+description: '创建 Seedance 2.5 Flash AC 视频任务。'
 ---
+
+<RequestExample>
+
+```bash curl
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "seedance2.5-flash-ac",
+    "prompt": "一只猫在草地上奔跑，跟拍镜头",
+    "duration": 8,
+    "aspect_ratio": "9:16",
+    "images": ["https://example.com/cat.png"]
+  }'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "code": 20000,
+  "msg": "提交成功",
+  "data": {
+    "task_id": "video_xxxxxxxx",
+    "status": "queued",
+    "progress": 0,
+    "model": "seedance2.5-flash-ac",
+    "cost": 0.2,
+    "result": {}
+  }
+}
+```
+
+</ResponseExample>
 
 创建 Seedance **2.5 Flash AC** 视频任务。路径为统一的 `POST /v1/videos`，`model` 设为 `seedance2.5-flash-ac`。完成后从 [查询视频任务](/zh/api-reference/common/query) 的 `result.video_url` 取片。
 

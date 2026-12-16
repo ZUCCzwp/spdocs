@@ -1,7 +1,36 @@
 ---
 title: '查询 API Key 额度余额'
-openapi: 'GET /v1/key/balance'
+openapi: 'zh/api-reference/openapi.json GET /v1/key/balance'
+description: '查询当前 API Key 的调用额度（与账户积分余额独立）。'
 ---
+
+<RequestExample>
+
+```bash curl
+curl --request GET \
+  --url https://sigrunai.com/v1/key/balance \
+  --header 'Authorization: Bearer YOUR_API_KEY'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "code": 20000,
+  "msg": "ok",
+  "data": {
+    "name": "production-key",
+    "total_quota": 1000,
+    "used_quota": 120.5,
+    "available_quota": 879.5,
+    "unlimited": false
+  }
+}
+```
+
+</ResponseExample>
 
 查询当前 API Key 的**调用额度**（与账户积分余额独立）。若在控制台为该 Key 设置了 `total_quota`，则按额度限制；未设置时视为不限额。
 

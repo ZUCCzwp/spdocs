@@ -1,7 +1,44 @@
 ---
 title: '创建 Nano Banana 3 任务'
-openapi: 'POST /v1/images'
+openapi: 'zh/api-reference/specs/images-nano-banana-3.json POST /v1/images'
+description: '创建 Nano Banana 3 异步生图任务，最高支持 8K 分辨率、最多 14 张参考图，以及透明图、图层拆分、SVG、视频参考生图等能力。'
 ---
+
+<RequestExample>
+
+```bash curl
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "nano-banana-3",
+    "prompt": "极简建筑摄影，清晨斜射阳光与玻璃幕墙倒影，超清细节",
+    "ratio": "16:9",
+    "resolution": "4k"
+  }'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "code": 20000,
+  "msg": "提交成功",
+  "data": {
+    "task_id": "img_xxxxxxxx",
+    "status": "queued",
+    "progress": 0,
+    "model": "nano-banana-3",
+    "cost": 0.2,
+    "result": {}
+  }
+}
+```
+
+</ResponseExample>
 
 创建 Nano Banana 3 异步生图任务，最高支持 **8K** 分辨率、最多 **14** 张参考图，以及**透明图**、**图层拆分**、**SVG**、**视频参考生图**等能力。成功后返回 `task_id`，请用 [查询图片任务](/zh/api-reference/images/query) 轮询。普通生图读取 `data.result.image_url`；多图交付同时读取 `data.result.image_urls`。
 

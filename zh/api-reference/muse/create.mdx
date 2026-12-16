@@ -1,7 +1,45 @@
 ---
 title: '创建 Muse Video'
-openapi: 'POST /v1/videos'
+openapi: 'zh/api-reference/specs/muse-create.json POST /v1/videos'
+description: '异步生成 Muse Video。'
 ---
+
+<RequestExample>
+
+```bash curl
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "muse-video",
+    "prompt": "热气球从山谷的晨雾中缓缓升起",
+    "duration": 8,
+    "aspect_ratio": "16:9",
+    "camera_movement": "zoom_in"
+  }'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "code": 20000,
+  "msg": "提交成功",
+  "data": {
+    "task_id": "video_xxxxxxxx",
+    "status": "queued",
+    "progress": 0,
+    "model": "muse-video",
+    "cost": 0.2,
+    "result": {}
+  }
+}
+```
+
+</ResponseExample>
 
 异步生成 **Muse Video**。使用统一入口 `POST /v1/videos`。成功返回 `task_id`，用 [查询视频任务](/zh/api-reference/common/query) 轮询，完成后从 `result.video_url` 取片。
 

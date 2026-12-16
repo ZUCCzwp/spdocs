@@ -1,7 +1,44 @@
 ---
 title: 'Create a MAGI-2 video'
-openapi: 'POST /v1/videos'
+openapi: 'en/api-reference/specs/magi-create.json POST /v1/videos'
+description: 'Create a MAGI-2 video asynchronously.'
 ---
+
+<RequestExample>
+
+```bash curl
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "magi-2",
+    "prompt": "A cinematic aerial of a coastal sunset, slow push-in, fine light",
+    "aspect_ratio": "16:9",
+    "duration": 5
+  }'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "code": 20000,
+  "msg": "submitted",
+  "data": {
+    "task_id": "video_xxxxxxxx",
+    "status": "queued",
+    "progress": 0,
+    "model": "magi-2",
+    "cost": 0.2,
+    "result": {}
+  }
+}
+```
+
+</ResponseExample>
 
 Create a **MAGI-2** video asynchronously. Use `POST /v1/videos` with a billing key: `magi-2`, `magi-2`, or `magi-2`. On success you get a `task_id`. Poll [Query video task](/en/api-reference/common/query) and read `result.video_url` when the task completes.
 

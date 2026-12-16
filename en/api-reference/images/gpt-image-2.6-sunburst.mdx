@@ -1,7 +1,47 @@
 ---
 title: 'Create GPT Image 2.6 Sunburst task'
-openapi: 'POST /v1/images'
+openapi: 'en/api-reference/specs/images-gpt-image-2.6-sunburst.json POST /v1/images'
+description: 'Create an async GPT Image 2.6 Sunburst task.'
 ---
+
+<RequestExample>
+
+```bash curl
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "gpt-image-2.6-sunburst",
+    "prompt": "Minimal product still life, white background, soft light",
+    "quality": "max",
+    "n": 1,
+    "ratio": "1:1",
+    "resolution": "1k",
+    "output_format": "png"
+  }'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "code": 20000,
+  "msg": "submitted",
+  "data": {
+    "task_id": "img_xxxxxxxx",
+    "status": "queued",
+    "progress": 0,
+    "model": "gpt-image-2.6-sunburst",
+    "cost": 0.2,
+    "result": {}
+  }
+}
+```
+
+</ResponseExample>
 
 Create an async GPT Image 2.6 Sunburst task. Poll with [Query image task](/en/api-reference/images/query) and read `result.image_url` when completed.
 

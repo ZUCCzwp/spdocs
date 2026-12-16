@@ -1,7 +1,45 @@
 ---
 title: '创建 Muse Image 任务'
-openapi: 'POST /v1/images'
+openapi: 'zh/api-reference/specs/images-muse-image.json POST /v1/images'
+description: '创建 Muse Image 生图任务。'
 ---
+
+<RequestExample>
+
+```bash curl
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "muse-image",
+    "prompt": "清晨的森林，阳光穿过薄雾，写实摄影",
+    "ratio": "16:9",
+    "style": "photorealistic",
+    "negative_prompt": "watermark, text"
+  }'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "code": 20000,
+  "msg": "提交成功",
+  "data": {
+    "task_id": "img_xxxxxxxx",
+    "status": "queued",
+    "progress": 0,
+    "model": "muse-image",
+    "cost": 0.2,
+    "result": {}
+  }
+}
+```
+
+</ResponseExample>
 
 创建 Muse Image 生图任务。成功后返回 `task_id`，请用 [查询图片任务](/zh/api-reference/images/query) 轮询，完成后从 `result.image_url` 取图。生成通常较快，创建响应里也可能已经是 `completed`。
 

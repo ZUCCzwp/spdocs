@@ -1,7 +1,36 @@
 ---
 title: 'Upload file'
-openapi: 'POST /v1/files'
+openapi: 'en/api-reference/openapi.json POST /v1/files'
+description: 'Upload an image, video, or audio reference and get a public url you can pass into create-task requests.'
 ---
+
+<RequestExample>
+
+```bash curl
+curl --request POST \
+  --url https://sigrunai.com/v1/files \
+  --header 'Authorization: Bearer sk_xxx' \
+  --form 'file=@./ref.png'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "code": 20000,
+  "msg": "ok",
+  "data": {
+    "url": "https://cdn.sigrunai.com/openapi/files/xxxxxxxx.png",
+    "name": "ref.png",
+    "media_type": "image",
+    "bytes": 123456
+  }
+}
+```
+
+</ResponseExample>
 
 Upload an image, video, or audio reference and get a public `url` you can pass into create-task requests.
 

@@ -1,7 +1,45 @@
 ---
 title: 'Create HappyWan video'
-openapi: 'POST /v1/videos'
+openapi: 'en/api-reference/specs/happywan-create.json POST /v1/videos'
+description: 'Create a HappyWan video via POST /v1/videos with model set to happywan.'
 ---
+
+<RequestExample>
+
+```bash curl
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "happywan",
+    "prompt": "Morning mist lifting over a lake, distant mountains emerging, slow camera push-in",
+    "duration": 20,
+    "aspect_ratio": "16:9",
+    "resolution": "480p"
+  }'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "code": 20000,
+  "msg": "submitted",
+  "data": {
+    "task_id": "video_xxxxxxxx",
+    "status": "queued",
+    "progress": 0,
+    "model": "happywan",
+    "cost": 0.2,
+    "result": {}
+  }
+}
+```
+
+</ResponseExample>
 
 Create a **HappyWan** video via `POST /v1/videos` with `model` set to `happywan`. Poll [Query video task](/en/api-reference/common/query) for `result.video_url`.
 

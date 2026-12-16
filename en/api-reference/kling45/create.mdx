@@ -1,7 +1,45 @@
 ---
 title: 'Create Kling 4.5 video'
-openapi: 'POST /v1/videos'
+openapi: 'en/api-reference/specs/kling45-create.json POST /v1/videos'
+description: 'Create a Kling 4.5 video via POST /v1/videos with model set to kling-4.5.'
 ---
+
+<RequestExample>
+
+```bash curl
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "kling-4.5",
+    "prompt": "Morning light on the sea, camera slowly pushing in",
+    "duration": 10,
+    "aspect_ratio": "16:9",
+    "resolution": "480p"
+  }'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "code": 20000,
+  "msg": "submitted",
+  "data": {
+    "task_id": "video_xxxxxxxx",
+    "status": "queued",
+    "progress": 0,
+    "model": "kling-4.5",
+    "cost": 0.2,
+    "result": {}
+  }
+}
+```
+
+</ResponseExample>
 
 Create a **Kling 4.5** video via `POST /v1/videos` with `model` set to `kling-4.5`. Poll [Query video task](/en/api-reference/common/query) for `result.video_url`.
 

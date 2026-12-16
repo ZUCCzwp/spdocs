@@ -1,7 +1,43 @@
 ---
 title: 'Create Omni 10s video'
-openapi: 'POST /v1/videos'
+openapi: 'en/api-reference/specs/gemini-omni-create.json POST /v1/videos'
+description: 'Create an async Omni 10s (omni) video task via the unified entry POST /v1/videos with model set to omni.'
 ---
+
+<RequestExample>
+
+```bash curl
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "omni",
+    "prompt": "A golden retriever running across a sunny meadow, cinematic tracking shot",
+    "aspect_ratio": "16:9"
+  }'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "code": 20000,
+  "msg": "submitted",
+  "data": {
+    "task_id": "video_xxxxxxxx",
+    "status": "queued",
+    "progress": 0,
+    "model": "omni",
+    "cost": 0.2,
+    "result": {}
+  }
+}
+```
+
+</ResponseExample>
 
 Create an async **Omni 10s** (`omni`) video task via the unified entry `POST /v1/videos` with `model` set to `omni`. Poll with [Query video task](/en/api-reference/common/query) and read `result.video_url` when completed.
 

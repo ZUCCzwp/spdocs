@@ -1,7 +1,17 @@
 ---
 title: '查询模型目录'
-openapi: 'GET /v1/model/catalog'
+openapi: 'zh/api-reference/openapi.json GET /v1/model/catalog'
+description: '返回当前启用的模型：model_name、展示名、类型、默认单价与计费方式。'
 ---
+
+<RequestExample>
+
+```bash curl
+curl --request GET \
+  --url https://sigrunai.com/v1/model/catalog
+```
+
+</RequestExample>
 
 返回当前启用的模型：`model_name`、展示名、类型、默认单价与计费方式。创建任务时把 `model_name` 作为 `model`。同一 `model_name` 下用 `resolution` 或 `quality` 选择档位。以前的模型名仍然可以提交。
 

@@ -1,7 +1,45 @@
 ---
 title: 'Seedance 2.0 Fast'
-openapi: 'POST /v1/videos'
+openapi: 'en/api-reference/specs/seedance-20-create-fast.json POST /v1/videos'
+description: 'Create a Seedance 2.0 Fast video via POST /v1/videos with model set to seedance2.0-fast.'
 ---
+
+<RequestExample>
+
+```bash curl
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "seedance2.0-fast",
+    "prompt": "Sunset over the ocean, slow push-in, golden light on the water",
+    "duration": 5,
+    "aspect_ratio": "16:9",
+    "resolution": "720p"
+  }'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "code": 20000,
+  "msg": "submitted",
+  "data": {
+    "task_id": "video_xxxxxxxx",
+    "status": "queued",
+    "progress": 0,
+    "model": "seedance2.0-fast",
+    "cost": 0.2,
+    "result": {}
+  }
+}
+```
+
+</ResponseExample>
 
 Create a Seedance **2.0 Fast** video via `POST /v1/videos` with `model` set to `seedance2.0-fast`. Poll [Query video task](/en/api-reference/common/query) for `result.video_url`.
 

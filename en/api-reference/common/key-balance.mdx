@@ -1,7 +1,36 @@
 ---
 title: 'Get API key quota balance'
-openapi: 'GET /v1/key/balance'
+openapi: 'en/api-reference/openapi.json GET /v1/key/balance'
+description: 'Returns the call quota for the current API key (independent of account points).'
 ---
+
+<RequestExample>
+
+```bash curl
+curl --request GET \
+  --url https://sigrunai.com/v1/key/balance \
+  --header 'Authorization: Bearer YOUR_API_KEY'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "code": 20000,
+  "msg": "ok",
+  "data": {
+    "name": "production-key",
+    "total_quota": 1000,
+    "used_quota": 120.5,
+    "available_quota": 879.5,
+    "unlimited": false
+  }
+}
+```
+
+</ResponseExample>
 
 Returns the **call quota** for the current API key (independent of account points). If you set `total_quota` in the console, the key is capped; `0` means unlimited.
 

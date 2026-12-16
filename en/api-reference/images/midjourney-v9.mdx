@@ -1,7 +1,49 @@
 ---
 title: 'Create Midjourney v9 task'
-openapi: 'POST /v1/images'
+openapi: 'en/api-reference/specs/images-midjourney-v9.json POST /v1/images'
+description: 'Create an async Midjourney v9 image task.'
 ---
+
+<RequestExample>
+
+```bash curl
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "midjourney-v9",
+    "operation": "imagine",
+    "prompt": "A celadon lamp on a linen tablecloth, soft morning side light, shallow depth of field, still-life photography",
+    "size": "3:4",
+    "resolution": "2K",
+    "stylize": 150,
+    "chaos": 10,
+    "seed": 42,
+    "no": "text, watermark, border"
+  }'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "code": 20000,
+  "msg": "submitted",
+  "data": {
+    "task_id": "img_xxxxxxxx",
+    "status": "queued",
+    "progress": 0,
+    "model": "midjourney-v9",
+    "cost": 0.2,
+    "result": {}
+  }
+}
+```
+
+</ResponseExample>
 
 Create an async Midjourney v9 image task. Poll with [Query image task](/en/api-reference/images/query).
 

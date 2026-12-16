@@ -1,7 +1,44 @@
 ---
 title: 'Create Veo 3.1 video'
-openapi: 'POST /v1/veo/frames'
+openapi: 'en/api-reference/openapi.json POST /v1/veo/frames'
+description: 'Asynchronously generate Veo 3.1 videos.'
 ---
+
+<RequestExample>
+
+```bash curl
+curl --request POST \
+  --url https://sigrunai.com/v1/veo/frames \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "veo",
+    "prompt": "A golden retriever running across a sunny meadow, cinematic tracking shot",
+    "resolution": "720p",
+    "orientation": "landscape"
+  }'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "code": 20000,
+  "msg": "submitted",
+  "data": {
+    "task_id": "video_xxxxxxxx",
+    "status": "queued",
+    "progress": 0,
+    "model": "veo",
+    "cost": 0.2,
+    "result": {}
+  }
+}
+```
+
+</ResponseExample>
 
 Asynchronously generate **Veo 3.1** videos. Prefer the dedicated endpoint `POST /v1/veo/frames`; you can also use the shared `POST /v1/videos` with the same `model` values. On success you get a `task_id`; poll [Query video task](/en/api-reference/common/query) and read `result.video_url` when completed.
 

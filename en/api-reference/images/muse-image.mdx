@@ -1,7 +1,45 @@
 ---
 title: 'Create Muse Image task'
-openapi: 'POST /v1/images'
+openapi: 'en/api-reference/specs/images-muse-image.json POST /v1/images'
+description: 'Create a Muse Image task.'
 ---
+
+<RequestExample>
+
+```bash curl
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "muse-image",
+    "prompt": "A misty forest at dawn, photorealistic",
+    "ratio": "16:9",
+    "style": "photorealistic",
+    "negative_prompt": "watermark, text"
+  }'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "code": 20000,
+  "msg": "submitted",
+  "data": {
+    "task_id": "img_xxxxxxxx",
+    "status": "queued",
+    "progress": 0,
+    "model": "muse-image",
+    "cost": 0.2,
+    "result": {}
+  }
+}
+```
+
+</ResponseExample>
 
 Create a Muse Image task. Poll with [Query image task](/en/api-reference/images/query) and read `result.image_url` when completed. Generation is usually fast, so the create response may already be `completed`.
 

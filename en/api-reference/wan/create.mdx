@@ -1,7 +1,44 @@
 ---
 title: 'Create a Wan 3 video'
-openapi: 'POST /v1/videos'
+openapi: 'en/api-reference/specs/wan-create.json POST /v1/videos'
+description: 'Create a Wan 3 video asynchronously.'
 ---
+
+<RequestExample>
+
+```bash curl
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "wan3",
+    "prompt": "A rainy neon street, camera pushing slowly forward",
+    "aspect_ratio": "16:9",
+    "duration": 15
+  }'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "code": 20000,
+  "msg": "submitted",
+  "data": {
+    "task_id": "video_xxxxxxxx",
+    "status": "queued",
+    "progress": 0,
+    "model": "wan3",
+    "cost": 0.2,
+    "result": {}
+  }
+}
+```
+
+</ResponseExample>
 
 Create a **Wan 3** video asynchronously. Use `POST /v1/videos` with a billing key: `wan3`, `wan3`, or `wan3`. On success you get a `task_id`. Poll [Query video task](/en/api-reference/common/query) and read `result.video_url` when the task completes.
 

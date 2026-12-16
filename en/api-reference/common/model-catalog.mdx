@@ -1,7 +1,17 @@
 ---
 title: 'Model catalog'
-openapi: 'GET /v1/model/catalog'
+openapi: 'en/api-reference/openapi.json GET /v1/model/catalog'
+description: 'Lists enabled models: model_name, display name, type, default unit price, and pricing mode.'
 ---
+
+<RequestExample>
+
+```bash curl
+curl --request GET \
+  --url https://sigrunai.com/v1/model/catalog
+```
+
+</RequestExample>
 
 Lists enabled models: `model_name`, display name, type, default unit price, and pricing mode. Pass `model_name` as `model` when you create a task. Use `resolution` or `quality` to choose a tier of that model. Older model names still work.
 
