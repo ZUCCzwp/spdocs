@@ -48,10 +48,11 @@ Reference media must be public `https://` URLs.
 ### Text-to-video
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "omni",
     "prompt": "A golden retriever running across a sunny meadow, cinematic tracking shot",
     "aspect_ratio": "16:9"
@@ -61,10 +62,11 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
 ### First and last frames
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "omni",
     "prompt": "Smooth push from close-up to wide shot with natural lighting",
     "aspect_ratio": "9:16",
@@ -95,8 +97,9 @@ Success response:
 ## Polling
 
 ```bash
-curl -X GET 'https://sigrunai.com/v1/videos/vid_xxxxxxxx' \
-  -H 'Authorization: Bearer sk_xxx'
+curl --request GET \
+  --url https://sigrunai.com/v1/videos/vid_xxxxxxxx \
+  --header 'Authorization: Bearer sk_xxx'
 ```
 
 See [Query video task](/en/api-reference/common/query) for status values. When completed, read `data.result.video_url` (kept for about **3** days — download promptly).

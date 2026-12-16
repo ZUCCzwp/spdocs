@@ -54,10 +54,11 @@ Reference media must be publicly reachable URLs.
 ### Text-to-video
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "wan3.0-prime",
     "prompt": "Neon street after rain, slow camera push-in",
     "aspect_ratio": "16:9",
@@ -68,10 +69,11 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
 ### 1080p with a reference image
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "wan3.0-prime",
     "prompt": "The person from the reference walks through a rainy street",
     "aspect_ratio": "9:16",

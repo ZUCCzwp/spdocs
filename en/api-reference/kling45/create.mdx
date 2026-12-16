@@ -41,10 +41,11 @@ Billing is `per_second`. Pick the tier with `resolution`; cost = unit price for 
 ### Text-to-video
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "kling-4.5",
     "prompt": "Morning light on the sea, camera slowly pushing in",
     "duration": 10,
@@ -56,10 +57,11 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
 ### First frame
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "kling-4.5",
     "prompt": "Camera rises slowly from a close shot",
     "duration": 10,
@@ -72,10 +74,11 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
 ### First and last frame (1080p)
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "kling-4.5",
     "prompt": "Camera moves from the shore toward a distant lighthouse",
     "duration": 10,

@@ -37,9 +37,11 @@ New API 等 OpenAI 兼容网关拉模型列表时，用需要 API Key 的 `GET /
 ### 示例
 
 ```bash
-curl -X GET 'https://sigrunai.com/v1/model/catalog'
+curl --request GET \
+  --url https://sigrunai.com/v1/model/catalog
 ```
 
 ```bash
-curl -X GET 'https://sigrunai.com/v1/model/catalog?search=seedance'
+curl --request GET \
+  --url https://sigrunai.com/v1/model/catalog?search=seedance
 ```

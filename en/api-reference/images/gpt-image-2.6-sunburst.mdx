@@ -39,10 +39,11 @@ You can also put quality in the model id, for example `gpt-image-2.6-sunburst-ma
 ### Text to image
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "gpt-image-2.6-sunburst",
     "prompt": "Minimal product still life, white background, soft light",
     "quality": "max",
@@ -56,10 +57,11 @@ curl -X POST 'https://sigrunai.com/v1/images' \
 ### Edit with a reference image
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "gpt-image-2.6-sunburst",
     "prompt": "Keep the product, switch to a soft studio background",
     "quality": "high",

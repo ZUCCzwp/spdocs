@@ -44,10 +44,11 @@ Images, videos, and audios combined may total at most **9**. References must be 
 ### Text-to-video
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "minimax-h3",
     "prompt": "A cinematic night drive through neon rain in a future city",
     "aspect_ratio": "16:9",
@@ -59,10 +60,11 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
 ### Single image reference
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "minimax-h3",
     "prompt": "Use image 1 as the product hero for a clean spin showcase ad",
     "aspect_ratio": "16:9",
@@ -75,10 +77,11 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
 ### Image + video + audio
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "minimax-h3-max",
     "prompt": "Image 1 for product look, video 1 for camera motion, audio 1 for edit rhythm",
     "aspect_ratio": "16:9",

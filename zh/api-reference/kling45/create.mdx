@@ -41,10 +41,11 @@ openapi: 'POST /v1/videos'
 ### 文生视频
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "kling-4.5",
     "prompt": "清晨的海面泛起金光，镜头缓缓推近",
     "duration": 10,
@@ -56,10 +57,11 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
 ### 首帧
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "kling-4.5",
     "prompt": "镜头从近处缓缓升高",
     "duration": 10,
@@ -72,10 +74,11 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
 ### 首尾帧（1080p）
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "kling-4.5",
     "prompt": "镜头从海边逐渐移向远处的灯塔",
     "duration": 10,

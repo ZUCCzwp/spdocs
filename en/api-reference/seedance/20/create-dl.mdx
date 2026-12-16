@@ -31,10 +31,11 @@ Reference assets must be public `https://` URLs.
 ## Example
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "sd2-720p-dl",
     "prompt": "A cat running on grass, tracking shot",
     "duration": 15,

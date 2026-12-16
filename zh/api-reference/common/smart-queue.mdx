@@ -28,10 +28,11 @@ description: '创建任务时用 smart_queue 在成功率过低时先排队'
 ## 示例
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "seedance2.5",
     "prompt": "一只猫在草地上奔跑，跟拍镜头",
     "resolution": "720p",

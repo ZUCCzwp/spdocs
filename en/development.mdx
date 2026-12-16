@@ -20,22 +20,40 @@ On success, use `data.result.image_url` or `data.result.video_url`. On failure, 
 
 Poll every 2–5 seconds and set a sensible timeout.
 
+Curl examples in these docs use the standard long options: `--request`, `--url`, `--header`, and `--data`.
+
 ## Response shape
 
-Successful calls return `code: 20000` with payload in `data`. Create and query share the same `data` schema.
+Successful calls return HTTP `200` and `code: 20000`, with payload in `data`. Create and query share the same `data` schema. On failure, JSON `code` matches the HTTP status. See [Error codes](/en/api-reference/common/errors) for the full tables and curl examples.
 
-### Common codes
+### HTTP status codes
+
+| HTTP | Description |
+| --- | --- |
+| 200 | Success. If the task later fails, HTTP stays 200 and the reason is in `data.error_message` |
+| 400 | JSON could not be parsed, a required field is missing, or params do not match the model |
+| 401 | API key missing, invalid, disabled, or expired |
+| 402 | Account credits are insufficient, or the API key quota is exhausted |
+| 404 | Unknown path, unknown model, or missing task |
+| 429 | Too many requests |
+| 500 | Server error, or the service is temporarily unavailable |
+
+### Common JSON codes
 
 | Code | Meaning | What to do |
 | --- | --- | --- |
-| 20000 | Success | — |
-| 20002 | Invalid params | Check `model`, duration, aspect ratio |
-| 20001 | Auth failed | Rotate or recreate the API key |
-| -1 | Server error | Retry later |
+| 20000 | Success (HTTP `200`) | For async tasks, keep polling `task_id` |
+| 400 | Invalid params | Fix `model`, duration, aspect ratio, and other fields named in `msg` |
+| 401 | Auth failed | Check or recreate the API key |
+| 402 | Insufficient balance or exhausted key quota | Recharge, or raise / replace the key quota |
+| 404 | Unknown model or task | Check `model` or `task_id` |
+| 429 | Too many requests | Back off, then retry |
+| 500 | Server error, or the service is temporarily unavailable | Retry later |
 
 ## Best practices
 
 1. **Persist media promptly**: result URLs are kept about **3 days**.
 2. **Check the catalog**: confirm live `model` IDs via the [model catalog](/en/api-reference/common/model-catalog).
 3. **Reconcile with `cost`**: `data.cost` is the charged amount (credits).
-4. **Protect keys**: never commit API keys to public repos.
+4. **Retry carefully**: back off on `429` and `500`. Fix the request before retrying `400`, `401`, `402`, or `404`.
+5. **Protect keys**: never commit API keys to public repos.

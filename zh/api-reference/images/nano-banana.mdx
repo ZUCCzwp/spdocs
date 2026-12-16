@@ -35,10 +35,11 @@ GPT Image 2 见 [创建 GPT Image 2 任务](/zh/api-reference/images/create)。G
 ### 文生图（Nano Banana 2）
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "nano-banana-2",
     "prompt": "电影感日落湖面，金色光线洒在远山",
     "ratio": "16:9",
@@ -49,10 +50,11 @@ curl -X POST 'https://sigrunai.com/v1/images' \
 ### 图生图（Nano Banana Pro）
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "nano-banana-pro",
     "prompt": "保持产品外观，换成摄影棚柔光背景",
     "ratio": "1:1",
@@ -64,10 +66,11 @@ curl -X POST 'https://sigrunai.com/v1/images' \
 ### Nano Banana 2.1
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "nano-banana-2.1",
     "prompt": "产品海报，清晰中文标题，干净背景",
     "ratio": "1:1",

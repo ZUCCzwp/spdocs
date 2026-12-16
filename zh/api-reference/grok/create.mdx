@@ -47,10 +47,11 @@ openapi: 'POST /v1/videos'
 ### 文生视频
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "grok",
     "prompt": "一支具有电影质感的未来科技产品广告",
     "aspect_ratio": "16:9",
@@ -62,10 +63,11 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
 ### 标准版首尾帧
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "grok",
     "prompt": "让两个画面之间自然、连贯地过渡",
     "aspect_ratio": "21:9",
@@ -80,10 +82,11 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
 ### Fast 多图参考
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "grok",
     "prompt": "综合参考图中的产品和场景生成广告",
     "aspect_ratio": "16:9",
@@ -116,8 +119,9 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
 ## 轮询
 
 ```bash
-curl -X GET 'https://sigrunai.com/v1/videos/vid_xxxxxxxx' \
-  -H 'Authorization: Bearer sk_xxx'
+curl --request GET \
+  --url https://sigrunai.com/v1/videos/vid_xxxxxxxx \
+  --header 'Authorization: Bearer sk_xxx'
 ```
 
 状态说明见 [查询视频任务](/zh/api-reference/common/query)。完成后读取 `data.result.video_url`（请及时转存）。

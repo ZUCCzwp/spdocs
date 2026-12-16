@@ -134,8 +134,158 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Invalid params, or the body could not be parsed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "invalid_json": {
+                    "summary": "Invalid JSON",
+                    "value": {
+                      "code": 400,
+                      "msg": "invalid JSON body",
+                      "error": {
+                        "message": "invalid JSON body",
+                        "type": "invalid_request_error",
+                        "code": "invalid_json"
+                      }
+                    }
+                  },
+                  "missing_prompt": {
+                    "summary": "Missing prompt",
+                    "value": {
+                      "code": 400,
+                      "msg": "prompt 不能为空",
+                      "error": {
+                        "message": "prompt 不能为空",
+                        "type": "invalid_request_error",
+                        "code": "invalid_request"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key missing, invalid, disabled, or expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "Incorrect API key provided",
+                  "error": {
+                    "message": "Incorrect API key provided",
+                    "type": "invalid_request_error",
+                    "code": "invalid_api_key"
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Account credits insufficient, or API key quota exhausted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "insufficient_balance": {
+                    "summary": "Insufficient balance",
+                    "value": {
+                      "code": 402,
+                      "msg": "余额不足",
+                      "error": {
+                        "message": "余额不足",
+                        "type": "insufficient_quota",
+                        "code": "insufficient_quota"
+                      }
+                    }
+                  },
+                  "key_quota": {
+                    "summary": "Key quota exhausted",
+                    "value": {
+                      "code": 402,
+                      "msg": "API key quota exceeded",
+                      "error": {
+                        "message": "API key quota exceeded",
+                        "type": "insufficient_quota",
+                        "code": "insufficient_quota"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown model",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 404,
+                  "msg": "模型不存在",
+                  "error": {
+                    "message": "模型不存在",
+                    "type": "invalid_request_error",
+                    "code": "model_not_found"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "Rate limit exceeded"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server error, or the service is temporarily unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 500,
+                  "msg": "服务暂不可用",
+                  "error": {
+                    "message": "服务暂不可用",
+                    "type": "api_error",
+                    "code": "internal_error"
+                  }
+                }
+              }
+            }
           }
-        }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "curl",
+            "source": "curl --request POST \\\n  --url https://sigrunai.com/v1/images \\\n  --header 'Authorization: Bearer sk_xxx' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"model\": \"gpt-image-2\",\n    \"prompt\": \"Minimal product still life, white background, soft light\",\n    \"quality\": \"medium\",\n    \"n\": 1,\n    \"ratio\": \"1:1\"\n  }'"
+          }
+        ]
       }
     },
     "/v1/images/{taskId}": {
@@ -165,8 +315,86 @@
                 }
               }
             }
+          },
+          "401": {
+            "description": "API key missing, invalid, disabled, or expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "Incorrect API key provided",
+                  "error": {
+                    "message": "Incorrect API key provided",
+                    "type": "invalid_request_error",
+                    "code": "invalid_api_key"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Task not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 404,
+                  "msg": "任务不存在",
+                  "error": {
+                    "message": "任务不存在",
+                    "type": "invalid_request_error",
+                    "code": "image_not_found"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "Rate limit exceeded"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Query failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 500,
+                  "msg": "查询失败",
+                  "error": {
+                    "message": "查询失败",
+                    "type": "api_error",
+                    "code": "internal_error"
+                  }
+                }
+              }
+            }
           }
-        }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "curl",
+            "source": "curl --request GET \\\n  --url https://sigrunai.com/v1/images/{taskId} \\\n  --header 'Authorization: Bearer sk_xxx'"
+          }
+        ]
       }
     },
     "/v1/models": {
@@ -174,7 +402,9 @@
         "summary": "OpenAI model list",
         "description": "Lists enabled models in the OpenAI GET /v1/models shape. data[].id is the catalog model_name to send as model. Older model names still work on create. Requires an API key. New API's Fetch models button calls this URL.",
         "operationId": "listModels",
-        "tags": ["Models"],
+        "tags": [
+          "Models"
+        ],
         "responses": {
           "200": {
             "description": "Model list",
@@ -182,19 +412,37 @@
               "application/json": {
                 "schema": {
                   "type": "object",
-                  "required": ["object", "data"],
+                  "required": [
+                    "object",
+                    "data"
+                  ],
                   "properties": {
-                    "object": {"type": "string", "example": "list"},
+                    "object": {
+                      "type": "string",
+                      "example": "list"
+                    },
                     "data": {
                       "type": "array",
                       "items": {
                         "type": "object",
-                        "required": ["id"],
+                        "required": [
+                          "id"
+                        ],
                         "properties": {
-                          "id": {"type": "string"},
-                          "object": {"type": "string", "example": "model"},
-                          "created": {"type": "integer"},
-                          "owned_by": {"type": "string", "example": "sigrunai"}
+                          "id": {
+                            "type": "string"
+                          },
+                          "object": {
+                            "type": "string",
+                            "example": "model"
+                          },
+                          "created": {
+                            "type": "integer"
+                          },
+                          "owned_by": {
+                            "type": "string",
+                            "example": "sigrunai"
+                          }
                         }
                       }
                     }
@@ -203,13 +451,58 @@
                 "example": {
                   "object": "list",
                   "data": [
-                    {"id": "wan3-ac", "object": "model", "created": 0, "owned_by": "sigrunai"}
+                    {
+                      "id": "wan3-ac",
+                      "object": "model",
+                      "created": 0,
+                      "owned_by": "sigrunai"
+                    }
                   ]
                 }
               }
             }
+          },
+          "401": {
+            "description": "API key missing, invalid, disabled, or expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "Incorrect API key provided",
+                  "error": {
+                    "message": "Incorrect API key provided",
+                    "type": "invalid_request_error",
+                    "code": "invalid_api_key"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "Rate limit exceeded"
+                }
+              }
+            }
           }
-        }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "curl",
+            "source": "curl --request GET \\\n  --url https://sigrunai.com/v1/models \\\n  --header 'Authorization: Bearer sk_xxx'"
+          }
+        ]
       }
     },
     "/v1/videos": {
@@ -324,7 +617,9 @@
                     "prompt": "A cat running on grass, tracking shot",
                     "duration": 8,
                     "aspect_ratio": "9:16",
-                    "images": ["https://example.com/cat.png"]
+                    "images": [
+                      "https://example.com/cat.png"
+                    ]
                   }
                 },
                 "kling40": {
@@ -353,7 +648,9 @@
                     "prompt": "The person in the reference image walks down a rainy street",
                     "duration": 15,
                     "aspect_ratio": "9:16",
-                    "images": ["https://example.com/person.jpg"]
+                    "images": [
+                      "https://example.com/person.jpg"
+                    ]
                   }
                 },
                 "wan3480p": {
@@ -381,7 +678,9 @@
                     "prompt": "The person in the reference image walks down a street after rain",
                     "duration": 5,
                     "aspect_ratio": "9:16",
-                    "images": ["https://example.com/person.jpg"]
+                    "images": [
+                      "https://example.com/person.jpg"
+                    ]
                   }
                 },
                 "magi2": {
@@ -456,8 +755,158 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Invalid params, or the body could not be parsed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "invalid_json": {
+                    "summary": "Invalid JSON",
+                    "value": {
+                      "code": 400,
+                      "msg": "invalid JSON body",
+                      "error": {
+                        "message": "invalid JSON body",
+                        "type": "invalid_request_error",
+                        "code": "invalid_json"
+                      }
+                    }
+                  },
+                  "missing_prompt": {
+                    "summary": "Missing prompt",
+                    "value": {
+                      "code": 400,
+                      "msg": "prompt 不能为空",
+                      "error": {
+                        "message": "prompt 不能为空",
+                        "type": "invalid_request_error",
+                        "code": "invalid_request"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key missing, invalid, disabled, or expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "Incorrect API key provided",
+                  "error": {
+                    "message": "Incorrect API key provided",
+                    "type": "invalid_request_error",
+                    "code": "invalid_api_key"
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Account credits insufficient, or API key quota exhausted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "insufficient_balance": {
+                    "summary": "Insufficient balance",
+                    "value": {
+                      "code": 402,
+                      "msg": "余额不足",
+                      "error": {
+                        "message": "余额不足",
+                        "type": "insufficient_quota",
+                        "code": "insufficient_quota"
+                      }
+                    }
+                  },
+                  "key_quota": {
+                    "summary": "Key quota exhausted",
+                    "value": {
+                      "code": 402,
+                      "msg": "API key quota exceeded",
+                      "error": {
+                        "message": "API key quota exceeded",
+                        "type": "insufficient_quota",
+                        "code": "insufficient_quota"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown model",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 404,
+                  "msg": "模型不存在",
+                  "error": {
+                    "message": "模型不存在",
+                    "type": "invalid_request_error",
+                    "code": "model_not_found"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "Rate limit exceeded"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server error, or the service is temporarily unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 500,
+                  "msg": "服务暂不可用",
+                  "error": {
+                    "message": "服务暂不可用",
+                    "type": "api_error",
+                    "code": "internal_error"
+                  }
+                }
+              }
+            }
           }
-        }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "curl",
+            "source": "curl --request POST \\\n  --url https://sigrunai.com/v1/videos \\\n  --header 'Authorization: Bearer sk_xxx' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"model\": \"seedance2.5\",\n    \"prompt\": \"A cat walking in sunlight\",\n    \"duration\": 5,\n    \"aspect_ratio\": \"16:9\",\n    \"resolution\": \"720p\"\n  }'"
+          }
+        ]
       }
     },
     "/v1/videos/{taskId}": {
@@ -487,8 +936,86 @@
                 }
               }
             }
+          },
+          "401": {
+            "description": "API key missing, invalid, disabled, or expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "Incorrect API key provided",
+                  "error": {
+                    "message": "Incorrect API key provided",
+                    "type": "invalid_request_error",
+                    "code": "invalid_api_key"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Task not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 404,
+                  "msg": "任务不存在",
+                  "error": {
+                    "message": "任务不存在",
+                    "type": "invalid_request_error",
+                    "code": "video_not_found"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "Rate limit exceeded"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Query failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 500,
+                  "msg": "查询失败",
+                  "error": {
+                    "message": "查询失败",
+                    "type": "api_error",
+                    "code": "internal_error"
+                  }
+                }
+              }
+            }
           }
-        }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "curl",
+            "source": "curl --request GET \\\n  --url https://sigrunai.com/v1/videos/{taskId} \\\n  --header 'Authorization: Bearer sk_xxx'"
+          }
+        ]
       }
     },
     "/v1/veo/frames": {
@@ -554,8 +1081,158 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Invalid params, or the body could not be parsed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "invalid_json": {
+                    "summary": "Invalid JSON",
+                    "value": {
+                      "code": 400,
+                      "msg": "invalid JSON body",
+                      "error": {
+                        "message": "invalid JSON body",
+                        "type": "invalid_request_error",
+                        "code": "invalid_json"
+                      }
+                    }
+                  },
+                  "missing_prompt": {
+                    "summary": "Missing prompt",
+                    "value": {
+                      "code": 400,
+                      "msg": "prompt 不能为空",
+                      "error": {
+                        "message": "prompt 不能为空",
+                        "type": "invalid_request_error",
+                        "code": "invalid_request"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key missing, invalid, disabled, or expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "Incorrect API key provided",
+                  "error": {
+                    "message": "Incorrect API key provided",
+                    "type": "invalid_request_error",
+                    "code": "invalid_api_key"
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Account credits insufficient, or API key quota exhausted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "insufficient_balance": {
+                    "summary": "Insufficient balance",
+                    "value": {
+                      "code": 402,
+                      "msg": "余额不足",
+                      "error": {
+                        "message": "余额不足",
+                        "type": "insufficient_quota",
+                        "code": "insufficient_quota"
+                      }
+                    }
+                  },
+                  "key_quota": {
+                    "summary": "Key quota exhausted",
+                    "value": {
+                      "code": 402,
+                      "msg": "API key quota exceeded",
+                      "error": {
+                        "message": "API key quota exceeded",
+                        "type": "insufficient_quota",
+                        "code": "insufficient_quota"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown model",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 404,
+                  "msg": "模型不存在",
+                  "error": {
+                    "message": "模型不存在",
+                    "type": "invalid_request_error",
+                    "code": "model_not_found"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "Rate limit exceeded"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server error, or the service is temporarily unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 500,
+                  "msg": "服务暂不可用",
+                  "error": {
+                    "message": "服务暂不可用",
+                    "type": "api_error",
+                    "code": "internal_error"
+                  }
+                }
+              }
+            }
           }
-        }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "curl",
+            "source": "curl --request POST \\\n  --url https://sigrunai.com/v1/veo/frames \\\n  --header 'Authorization: Bearer sk_xxx' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"model\": \"veo\",\n    \"prompt\": \"A golden retriever running across a sunny meadow, cinematic tracking shot\",\n    \"resolution\": \"720p\",\n    \"orientation\": \"landscape\"\n  }'"
+          }
+        ]
       }
     },
     "/v1/files": {
@@ -595,8 +1272,110 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Missing file field, or the file does not meet limits",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "missing_multipart": {
+                    "summary": "Not multipart",
+                    "value": {
+                      "code": 400,
+                      "msg": "multipart form required (field: file)"
+                    }
+                  },
+                  "missing_file": {
+                    "summary": "Missing file",
+                    "value": {
+                      "code": 400,
+                      "msg": "missing form field: file"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key missing, invalid, disabled, or expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "Incorrect API key provided",
+                  "error": {
+                    "message": "Incorrect API key provided",
+                    "type": "invalid_request_error",
+                    "code": "invalid_api_key"
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Account credits insufficient, or API key quota exhausted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "insufficient_balance": {
+                    "summary": "Insufficient balance",
+                    "value": {
+                      "code": 402,
+                      "msg": "余额不足",
+                      "error": {
+                        "message": "余额不足",
+                        "type": "insufficient_quota",
+                        "code": "insufficient_quota"
+                      }
+                    }
+                  },
+                  "key_quota": {
+                    "summary": "Key quota exhausted",
+                    "value": {
+                      "code": 402,
+                      "msg": "API key quota exceeded",
+                      "error": {
+                        "message": "API key quota exceeded",
+                        "type": "insufficient_quota",
+                        "code": "insufficient_quota"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "Rate limit exceeded"
+                }
+              }
+            }
           }
-        }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "curl",
+            "source": "curl --request POST \\\n  --url https://sigrunai.com/v1/files \\\n  --header 'Authorization: Bearer sk_xxx' \\\n  --form 'file=@./ref.png'"
+          }
+        ]
       }
     },
     "/v1/model/catalog": {
@@ -628,8 +1407,29 @@
                 }
               }
             }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "请求过于频繁"
+                }
+              }
+            }
           }
-        }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "curl",
+            "source": "curl --request GET \\\n  --url https://sigrunai.com/v1/model/catalog"
+          }
+        ]
       }
     },
     "/v1/user/balance": {
@@ -650,8 +1450,48 @@
                 }
               }
             }
+          },
+          "401": {
+            "description": "API key missing, invalid, disabled, or expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "Incorrect API key provided",
+                  "error": {
+                    "message": "Incorrect API key provided",
+                    "type": "invalid_request_error",
+                    "code": "invalid_api_key"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "Rate limit exceeded"
+                }
+              }
+            }
           }
-        }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "curl",
+            "source": "curl --request GET \\\n  --url https://sigrunai.com/v1/user/balance \\\n  --header 'Authorization: Bearer sk_xxx'"
+          }
+        ]
       }
     },
     "/v1/key/balance": {
@@ -672,8 +1512,48 @@
                 }
               }
             }
+          },
+          "401": {
+            "description": "API key missing, invalid, disabled, or expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "Incorrect API key provided",
+                  "error": {
+                    "message": "Incorrect API key provided",
+                    "type": "invalid_request_error",
+                    "code": "invalid_api_key"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "Rate limit exceeded"
+                }
+              }
+            }
           }
-        }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "curl",
+            "source": "curl --request GET \\\n  --url https://sigrunai.com/v1/key/balance \\\n  --header 'Authorization: Bearer sk_xxx'"
+          }
+        ]
       }
     }
   },
@@ -1280,6 +2160,32 @@
               },
               "unlimited": {
                 "type": "boolean"
+              }
+            }
+          }
+        }
+      },
+      "PlatformError": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "description": "On HTTP 200, success is 20000. On failure, JSON code matches the HTTP status"
+          },
+          "msg": {
+            "type": "string"
+          },
+          "error": {
+            "type": "object",
+            "properties": {
+              "message": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "code": {
+                "type": "string"
               }
             }
           }

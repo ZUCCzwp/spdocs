@@ -7,6 +7,8 @@ Auth: Authorization: Bearer <API Key>
 ## Docs
 
 - [Quickstart](/zh/index.mdx)
+- [Development](/zh/development.mdx)
+- [Error codes](/zh/api-reference/common/errors.mdx): HTTP status, JSON `code`, and curl examples
 - [Introduction](/zh/api-reference/introduction.mdx)
 - [Model catalog](/zh/api-reference/common/model-catalog.mdx): GET /v1/model/catalog
 - [Upload file](/zh/api-reference/common/files-upload.mdx): POST /v1/files
@@ -36,6 +38,8 @@ Auth: Authorization: Bearer <API Key>
 ## English
 
 - [Quickstart](/en/index.mdx)
+- [Development](/en/development.mdx)
+- [Error codes](/en/api-reference/common/errors.mdx): HTTP status, JSON `code`, and curl examples
 - [Introduction](/en/api-reference/introduction.mdx)
 - [Model catalog](/en/api-reference/common/model-catalog.mdx)
 - [Upload file](/en/api-reference/common/files-upload.mdx)

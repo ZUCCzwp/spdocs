@@ -1,0 +1,235 @@
+---
+title: 'Error codes'
+description: 'HTTP status codes, JSON code, and curl examples for the OpenAPI.'
+---
+
+Read both the **HTTP status** and JSON `code`. A successful call returns HTTP `200` and `code` `20000`. On failure, JSON `code` matches the HTTP status.
+
+Failure bodies usually include both `msg` and `error.message`. A few parameter errors return only `{ "code", "msg" }`.
+
+A create call can succeed and the task can still become `failed` later. In that case `code` stays `20000`; read `data.error_message`.
+
+## HTTP status codes
+
+| HTTP | JSON `code` | Meaning | Body |
+| :--- | :--- | :--- | :--- |
+| `200` | `20000` | Success; or the task was accepted and later marked `failed` | `{ "code": 20000, "msg", "data" }` |
+| `400` | `400` | JSON could not be parsed, a required field is missing, or model parameters are invalid | `{ "code": 400, "msg", "error" }` |
+| `401` | `401` | API key missing, invalid, disabled, or expired | `{ "code": 401, "msg", "error" }` |
+| `402` | `402` | Account credits are insufficient, or the API key quota is exhausted | `{ "code": 402, "msg", "error" }` |
+| `404` | `404` | Unknown path; unknown model; or `task_id` missing / not owned by this account | Unknown path: plain text `404 page not found`. Business failures: `{ "code": 404, "msg", "error" }` |
+| `429` | `429` | Rate limited | Create / query: `{ "code": 429, "msg": "Rate limit exceeded" }`. Public catalog: `{ "code": 429, "msg": "请求过于频繁" }` |
+| `500` | `500` | Server error, or the service is temporarily unavailable | `{ "code": 500, "msg", "error" }` |
+
+## Business codes
+
+| code | HTTP | Meaning | What to do |
+| :--- | :--- | :--- | :--- |
+| `20000` | `200` | Success | For async tasks, poll with `task_id` |
+| `400` | `400` | Invalid params, or the body could not be parsed | Fix the fields named in `msg` |
+| `401` | `401` | API key is invalid | Check `Authorization: Bearer <API Key>` |
+| `402` | `402` | Insufficient balance or exhausted key quota | Recharge, or raise / replace the key quota |
+| `404` | `404` | Unknown model or task | Check `model` or `task_id` |
+| `429` | `429` | Too many requests | Back off, then retry |
+| `500` | `500` | Server error, or the service is temporarily unavailable | Retry later |
+
+Common failure messages:
+
+| `msg` | HTTP / `code` | Meaning |
+| :--- | :--- | :--- |
+| `invalid JSON body` | `400` / `400` | The body is not valid JSON |
+| `model 不能为空` / `prompt 不能为空` | `400` / `400` | A required field is missing |
+| `Incorrect API key provided` | `401` / `401` | The key is missing or invalid |
+| `API key expired` | `401` / `401` | The key has expired |
+| `余额不足` | `402` / `402` | Account credits cannot cover this charge |
+| `API key quota exceeded` | `402` / `402` | This key has used up its quota |
+| `模型不存在` | `404` / `404` | `model` is not a public model you can call |
+| `任务不存在` | `404` / `404` | `task_id` is invalid or does not belong to this account |
+| `Rate limit exceeded` | `429` / `429` | Too many requests |
+| `模型 … 暂不可用` | `400` / `400` | The model cannot be called right now |
+| `服务暂不可用` | `500` / `500` | The service is temporarily unavailable |
+
+`msg` is currently returned in English or Chinese. Handle the text you receive.
+
+## curl examples
+
+These examples use the standard long options: `--request`, `--url`, `--header`, and `--data`. Add `-i` to print both the HTTP status line and the body.
+
+### Missing API key
+
+HTTP `401`, `code` `401`.
+
+```bash
+curl -i --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "seedance2.5",
+    "prompt": "A cat walking in sunlight",
+    "duration": 5,
+    "aspect_ratio": "16:9"
+  }'
+```
+
+```http
+HTTP/2 401
+content-type: application/json; charset=utf-8
+
+{"code":401,"msg":"Incorrect API key provided","error":{"message":"Incorrect API key provided","type":"invalid_request_error","code":"invalid_api_key"}}
+```
+
+### Invalid API key
+
+HTTP `401`, `code` `401`. A missing key and an invalid key return the same message.
+
+```bash
+curl -i --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_invalid' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "seedance2.5",
+    "prompt": "A cat walking in sunlight"
+  }'
+```
+
+```http
+HTTP/2 401
+content-type: application/json; charset=utf-8
+
+{"code":401,"msg":"Incorrect API key provided","error":{"message":"Incorrect API key provided","type":"invalid_request_error","code":"invalid_api_key"}}
+```
+
+### Body is not valid JSON
+
+HTTP `400`, `code` `400`. JSON parsing happens before authentication.
+
+```bash
+curl -i --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer YOUR_API_KEY' \
+  --header 'Content-Type: application/json' \
+  --data '{'
+```
+
+```http
+HTTP/2 400
+content-type: application/json; charset=utf-8
+
+{"code":400,"msg":"invalid JSON body","error":{"message":"invalid JSON body","type":"invalid_request_error","code":"invalid_json"}}
+```
+
+### Missing required field
+
+HTTP `400`, `code` `400`. This needs a valid API key.
+
+```bash
+curl -i --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer YOUR_API_KEY' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "seedance2.5"
+  }'
+```
+
+```http
+HTTP/2 400
+content-type: application/json; charset=utf-8
+
+{"code":400,"msg":"prompt 不能为空","error":{"message":"prompt 不能为空","type":"invalid_request_error","code":"invalid_request"}}
+```
+
+`POST /v1/images` also returns HTTP `400` when `prompt` is missing.
+
+### Unknown model
+
+HTTP `404`, `code` `404`.
+
+```bash
+curl -i --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer YOUR_API_KEY' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "not-a-real-model",
+    "prompt": "A cat walking in sunlight"
+  }'
+```
+
+```http
+HTTP/2 404
+content-type: application/json; charset=utf-8
+
+{"code":404,"msg":"模型不存在","error":{"message":"模型不存在","type":"invalid_request_error","code":"model_not_found"}}
+```
+
+### Task not found
+
+HTTP `404`, `code` `404`.
+
+```bash
+curl -i --request GET \
+  --url https://sigrunai.com/v1/videos/task_does_not_exist \
+  --header 'Authorization: Bearer YOUR_API_KEY'
+```
+
+```http
+HTTP/2 404
+content-type: application/json; charset=utf-8
+
+{"code":404,"msg":"任务不存在","error":{"message":"任务不存在","type":"invalid_request_error","code":"video_not_found"}}
+```
+
+For image tasks, use `/v1/images/{task_id}`. The `error.code` is `image_not_found`.
+
+### Insufficient balance, exhausted key quota, or rate limit
+
+```http
+HTTP/2 402
+content-type: application/json; charset=utf-8
+
+{"code":402,"msg":"余额不足","error":{"message":"余额不足","type":"insufficient_quota","code":"insufficient_quota"}}
+```
+
+```http
+HTTP/2 402
+content-type: application/json; charset=utf-8
+
+{"code":402,"msg":"API key quota exceeded","error":{"message":"API key quota exceeded","type":"insufficient_quota","code":"insufficient_quota"}}
+```
+
+After the key quota is exhausted, you can still query tasks already submitted with that key.
+
+```http
+HTTP/2 429
+content-type: application/json; charset=utf-8
+retry-after: 1
+
+{"code":429,"msg":"Rate limit exceeded"}
+```
+
+### Files: missing `file` field
+
+Form parsing happens before authentication.
+
+```bash
+curl -i --request POST \
+  --url https://sigrunai.com/v1/files
+```
+
+```http
+HTTP/2 400
+content-type: application/json; charset=utf-8
+
+{"code":400,"msg":"multipart form required (field: file)"}
+```
+
+If the request is multipart but `file` is missing:
+
+```http
+HTTP/2 400
+content-type: application/json; charset=utf-8
+
+{"code":400,"msg":"missing form field: file"}
+```

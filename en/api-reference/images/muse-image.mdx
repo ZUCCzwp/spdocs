@@ -38,10 +38,11 @@ If both `ratio` and `size` are set, they must describe the same ratio.
 ### Text to image
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "muse-image",
     "prompt": "A misty forest at dawn, photorealistic",
     "ratio": "16:9",
@@ -53,10 +54,11 @@ curl -X POST 'https://sigrunai.com/v1/images' \
 ### Reference image
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "muse-image",
     "prompt": "Replace the background with a seaside sunset and keep the person",
     "images": ["https://example.com/photo.png"]

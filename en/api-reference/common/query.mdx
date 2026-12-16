@@ -5,6 +5,8 @@ openapi: 'GET /v1/videos/{taskId}'
 
 > Video URLs (`result.video_url`) are kept for about **3 days**. Download promptly.
 
+On failure, read both the HTTP status and JSON `code`. See [Error codes](/en/api-reference/common/errors).
+
 Create and query share the same `data` shape. `data.cost` is the charged amount (credits).
 
 For **Kling 4.0** (and similar per-second models with reference videos), query also returns `data.billing_duration` (seconds; upstream values preferred when present):
@@ -33,8 +35,9 @@ graph TD
 ```
 
 ```bash
-curl -X GET 'https://sigrunai.com/v1/videos/vid_xxxxxxxx' \
-  -H 'Authorization: Bearer sk_xxx'
+curl --request GET \
+  --url https://sigrunai.com/v1/videos/vid_xxxxxxxx \
+  --header 'Authorization: Bearer sk_xxx'
 ```
 
 ### Response example (Kling 4.0 completed)

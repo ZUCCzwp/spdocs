@@ -35,10 +35,11 @@ GPT Image 2.5 见 [创建 GPT Image 2.5 任务](/zh/api-reference/images/gpt-ima
 ## 示例
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "gpt-image-2",
     "prompt": "极简产品静物，白色背景，柔光",
     "quality": "medium",

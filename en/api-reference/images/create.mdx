@@ -35,10 +35,11 @@ If `model` is `gpt-image-2` and `quality` is `low` / `medium` / `high`, billing 
 ## Example
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "gpt-image-2",
     "prompt": "Minimal product still life, white background, soft light",
     "quality": "medium",

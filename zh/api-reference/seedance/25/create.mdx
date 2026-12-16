@@ -51,10 +51,11 @@ openapi: 'POST /v1/videos'
 ### 文生视频
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "seedance2.5",
     "prompt": "花园里一只猫穿过花丛，电影质感",
     "aspect_ratio": "16:9",
@@ -65,10 +66,11 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
 ### 参考图与参考音频
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "seedance2.5",
     "prompt": "参考图片中的人物，配上参考音频的节奏，生成花园中的新镜头",
     "aspect_ratio": "9:16",

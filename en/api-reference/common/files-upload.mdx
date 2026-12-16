@@ -34,9 +34,10 @@ Authorization: Bearer <your API Key>
 ### Example
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/files' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -F 'file=@./ref.png'
+curl --request POST \
+  --url https://sigrunai.com/v1/files \
+  --header 'Authorization: Bearer sk_xxx' \
+  --form 'file=@./ref.png'
 ```
 
 Success response:

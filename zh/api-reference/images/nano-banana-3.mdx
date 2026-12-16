@@ -129,10 +129,11 @@ openapi: 'POST /v1/images'
 ### 文生图（4K）
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "nano-banana-3",
     "prompt": "极简建筑摄影，清晨斜射阳光与玻璃幕墙倒影，超清细节",
     "ratio": "16:9",
@@ -143,10 +144,11 @@ curl -X POST 'https://sigrunai.com/v1/images' \
 ### 多参考图编辑（8K）
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "nano-banana-3",
     "prompt": "保持产品主体外观与材质，融合背景风格，商业广告级布光",
     "ratio": "1:1",
@@ -161,10 +163,11 @@ curl -X POST 'https://sigrunai.com/v1/images' \
 ### SVG 输出
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "nano-banana-3",
     "prompt": "做一张咖啡店海报，画一个咖啡杯，写上今日拿铁和 18 元。把杯子、标题和价格分组，标题和价格保留成能直接改的文字。",
     "ratio": "1:1",
@@ -176,10 +179,11 @@ curl -X POST 'https://sigrunai.com/v1/images' \
 ### 视频参考生图
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "nano-banana-3",
     "prompt": "参考视频里小狗跳起来接飞盘的动作和毛色，画一张它刚咬住飞盘的照片。让小狗和飞盘都完整入镜，背景换成傍晚的海滩，只出一张图。",
     "ratio": "16:9",
@@ -191,10 +195,11 @@ curl -X POST 'https://sigrunai.com/v1/images' \
 ### 蒙版局部编辑
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "nano-banana-3",
     "prompt": "第一张是原图，第二张是蒙版。只把白色区域里的杯子改成浅蓝色，保留原来的花纹、桌面和背景。只给我改好的照片。",
     "ratio": "1:1",
@@ -209,10 +214,11 @@ curl -X POST 'https://sigrunai.com/v1/images' \
 ### 单张透明图
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "nano-banana-3",
     "prompt": "提取参考图中的产品主体，保留完整轮廓与自然边缘，输出透明背景素材。",
     "images": ["https://example.com/product.png"],
@@ -226,10 +232,11 @@ curl -X POST 'https://sigrunai.com/v1/images' \
 ### 对象抠图（多张分别输出）
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "nano-banana-3",
     "prompt": "第一张只留火车，第二张只留帆船。去掉背景和阴影，保留玩具原来的颜色、大小和位置。按顺序给我两张独立的透明 PNG 图片。",
     "ratio": "1:1",
@@ -246,10 +253,11 @@ curl -X POST 'https://sigrunai.com/v1/images' \
 ### 透明贴纸（两图合成一张）
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "nano-banana-3",
     "prompt": "把火车放在左边，帆船放在右边，两件玩具都要看得全。各加一圈细白边，白边外面透明。最后只给我一张合好的 PNG 贴纸。",
     "ratio": "1:1",
@@ -266,10 +274,11 @@ curl -X POST 'https://sigrunai.com/v1/images' \
 ### 图层拆分
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "nano-banana-3",
     "prompt": "把海报拆成三张图层。第1层是完整背景；第2层只保留产品；第3层只保留标题和装饰。三层画布尺寸和元素位置保持一致。",
     "ratio": "4:5",
@@ -285,10 +294,11 @@ curl -X POST 'https://sigrunai.com/v1/images' \
 ### 深度图、法线图、分割图
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "nano-banana-3",
     "prompt": "用这张球的照片分别做 3 张图。第一张是近亮远暗的深度图，第二张是用颜色表示表面朝向的法线图，第三张是球为红色、背景为黑色的分割图。球的位置和大小都别动，分开给我。",
     "ratio": "1:1",

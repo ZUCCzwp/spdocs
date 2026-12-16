@@ -31,8 +31,9 @@ Charges still debit the user points balance. `total_quota` / `used_quota` only c
 ### Example
 
 ```bash
-curl -X GET 'https://sigrunai.com/v1/key/balance' \
-  -H 'Authorization: Bearer YOUR_API_KEY'
+curl --request GET \
+  --url https://sigrunai.com/v1/key/balance \
+  --header 'Authorization: Bearer YOUR_API_KEY'
 ```
 
 ```json

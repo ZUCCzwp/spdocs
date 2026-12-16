@@ -5,6 +5,8 @@ openapi: 'GET /v1/images/{taskId}'
 
 > Image URLs (`result.image_url`) are kept for about **3 days**. Download promptly.
 
+On failure, read both the HTTP status and JSON `code`. See [Error codes](/en/api-reference/common/errors).
+
 Create and query share the same `data` shape. `data.cost` is the charged amount (credits).
 
 ### Status values
@@ -27,6 +29,7 @@ Create and query share the same `data` shape. `data.cost` is the charged amount 
 | `result.mj_task_id` | Midjourney task id for follow-up actions |
 
 ```bash
-curl -X GET 'https://sigrunai.com/v1/images/img_xxxxxxxx' \
-  -H 'Authorization: Bearer sk_xxx'
+curl --request GET \
+  --url https://sigrunai.com/v1/images/img_xxxxxxxx \
+  --header 'Authorization: Bearer sk_xxx'
 ```

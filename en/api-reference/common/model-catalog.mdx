@@ -37,9 +37,11 @@ OpenAI-compatible gateways such as New API fetch models with `GET /v1/models`, w
 ### Examples
 
 ```bash
-curl -X GET 'https://sigrunai.com/v1/model/catalog'
+curl --request GET \
+  --url https://sigrunai.com/v1/model/catalog
 ```
 
 ```bash
-curl -X GET 'https://sigrunai.com/v1/model/catalog?search=seedance'
+curl --request GET \
+  --url https://sigrunai.com/v1/model/catalog?search=seedance
 ```

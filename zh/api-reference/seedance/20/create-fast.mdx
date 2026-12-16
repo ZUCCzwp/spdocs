@@ -48,10 +48,11 @@ openapi: 'POST /v1/videos'
 ### 文生视频
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "seedance2.0-fast",
     "prompt": "海边日落，镜头缓慢推进，金色阳光洒在海面上",
     "duration": 5,
@@ -63,10 +64,11 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
 ### 参考视频
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "seedance2.0-fast",
     "prompt": "参考视频 1 的镜头节奏与构图，生成海边日落的短片",
     "duration": 5,

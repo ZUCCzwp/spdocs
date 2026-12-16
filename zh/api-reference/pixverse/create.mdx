@@ -54,10 +54,11 @@ openapi: 'POST /v1/videos'
 ### 文生视频（5 秒，720p）
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "pixverse-v7",
     "prompt": "猫沿窗台轻步走过，午后阳光洒在木质地板上，镜头缓慢跟随",
     "duration": 5,
@@ -69,10 +70,11 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
 ### 首尾帧
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "pixverse-v7",
     "prompt": "从首帧平滑过渡到尾帧，保持主体一致，镜头缓慢推进",
     "duration": 8,
@@ -86,10 +88,11 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
 ### 参考图 + 参考视频
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "pixverse-v7",
     "prompt": "参考图片 1 的构图与色调，延续视频 1 的镜头节奏",
     "duration": 10,

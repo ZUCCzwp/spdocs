@@ -34,10 +34,11 @@ openapi: 'POST /v1/videos'
 ## 示例
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "sd2-720p-ac",
     "prompt": "一只猫在草地上奔跑，跟拍镜头",
     "duration": 8,

@@ -100,10 +100,11 @@ Download or archive generated images promptly.
 ### Text-to-image (2K, with style controls)
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "midjourney-v9",
     "operation": "imagine",
     "prompt": "A celadon lamp on a linen tablecloth, soft morning side light, shallow depth of field, still-life photography",
@@ -138,10 +139,11 @@ Create success response:
 `4K` auto-upscales and usually returns one image. Do not combine with `hd`.
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "midjourney-v9",
     "prompt": "Minimal building facade, morning side light and glass reflections, ultra-sharp detail",
     "ratio": "16:9",
@@ -153,10 +155,11 @@ curl -X POST 'https://sigrunai.com/v1/images' \
 ### Reference edit
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "midjourney-v9",
     "prompt": "Keep the product outline and logo placement, switch the material to frosted glass, soft studio light",
     "resolution": "2K",
@@ -173,10 +176,11 @@ curl -X POST 'https://sigrunai.com/v1/images' \
 ### Blend
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "midjourney-v9",
     "operation": "blend",
     "prompt": "Blend composition and color from the reference images",
@@ -192,10 +196,11 @@ curl -X POST 'https://sigrunai.com/v1/images' \
 ### Describe
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "midjourney-v9",
     "operation": "describe",
     "prompt": "Reverse the prompt",
@@ -209,8 +214,9 @@ curl -X POST 'https://sigrunai.com/v1/images' \
 After generation finishes, poll and read candidates plus follow-up buttons:
 
 ```bash
-curl -X GET 'https://sigrunai.com/v1/images/img_xxxxxxxx' \
-  -H 'Authorization: Bearer sk_xxx'
+curl --request GET \
+  --url https://sigrunai.com/v1/images/img_xxxxxxxx \
+  --header 'Authorization: Bearer sk_xxx'
 ```
 
 ```json
@@ -250,10 +256,11 @@ For `describe`, read `result.descriptions` (string array). `image_urls` may be e
 You can pass this platform's parent `task_id` directly:
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "midjourney-v9",
     "operation": "upscale",
     "prompt": "Upscale the second image",
@@ -266,10 +273,11 @@ curl -X POST 'https://sigrunai.com/v1/images' \
 ### Variation and reroll
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "midjourney-v9",
     "operation": "variation",
     "prompt": "Create a variation of the third image",
@@ -279,10 +287,11 @@ curl -X POST 'https://sigrunai.com/v1/images' \
 ```
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "midjourney-v9",
     "operation": "reroll",
     "prompt": "Regenerate candidates",
@@ -295,10 +304,11 @@ curl -X POST 'https://sigrunai.com/v1/images' \
 Take `custom_id` from query `buttons`:
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "midjourney-v9",
     "operation": "high_variation",
     "prompt": "Strong variation",
@@ -308,10 +318,11 @@ curl -X POST 'https://sigrunai.com/v1/images' \
 ```
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "midjourney-v9",
     "operation": "remix",
     "prompt": "Switch to a rainy neon street while keeping the pose",
@@ -324,10 +335,11 @@ curl -X POST 'https://sigrunai.com/v1/images' \
 ### change / simple_change
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "midjourney-v9",
     "operation": "change",
     "prompt": "Upscale the first image",
@@ -340,10 +352,11 @@ curl -X POST 'https://sigrunai.com/v1/images' \
 `content` can also be `{mj_task_id} U1` / `V2` / `R`:
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "midjourney-v9",
     "operation": "simple_change",
     "prompt": "Upscale the first image",

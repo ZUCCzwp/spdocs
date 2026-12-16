@@ -55,10 +55,11 @@ openapi: 'POST /v1/videos'
 ### 文生视频（20 秒，480p）
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "happywan",
     "prompt": "湖面薄雾缓缓散开，远山轮廓逐渐清晰，镜头缓慢推进",
     "duration": 20,
@@ -70,10 +71,11 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
 ### 720p 首尾帧
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "happywan",
     "prompt": "从首帧平滑过渡到尾帧，保持主体一致，镜头缓慢推进",
     "duration": 25,
@@ -87,10 +89,11 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
 ### 参考图 + 参考音频（1080p）
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "happywan",
     "prompt": "参考图片 1 的构图与色调，配合音频 1 的节奏生成短片",
     "duration": 30,

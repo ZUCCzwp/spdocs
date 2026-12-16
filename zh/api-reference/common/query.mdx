@@ -5,6 +5,8 @@ openapi: 'GET /v1/videos/{taskId}'
 
 > 视频地址（`result.video_url`）保存有效期约 **3 天**，请及时转存。
 
+失败时请同时看 HTTP 状态码和 JSON `code`。完整对照见 [错误码](/zh/api-reference/common/errors)。
+
 创建与查询返回同一套 `data` 结构；`data.cost` 为本次扣费（积分）。
 
 对 **Kling 4.0** 等按秒计费且含参考视频的任务，查询还会返回 `data.billing_duration`（单位：秒；优先采用上游返回值）：
@@ -33,8 +35,9 @@ graph TD
 ```
 
 ```bash
-curl -X GET 'https://sigrunai.com/v1/videos/vid_xxxxxxxx' \
-  -H 'Authorization: Bearer sk_xxx'
+curl --request GET \
+  --url https://sigrunai.com/v1/videos/vid_xxxxxxxx \
+  --header 'Authorization: Bearer sk_xxx'
 ```
 
 ### 响应示例（Kling 4.0 已完成）

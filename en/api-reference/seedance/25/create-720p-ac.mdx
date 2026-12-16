@@ -33,10 +33,11 @@ Media URLs must be public `https://` links.
 ## Example
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "seedance2.5-ac",
     "prompt": "A cat running on grass, tracking shot",
     "duration": 8,

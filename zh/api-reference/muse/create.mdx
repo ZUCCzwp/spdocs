@@ -59,10 +59,11 @@ openapi: 'POST /v1/videos'
 ### 文生视频（8 秒，计费 `muse-video`）
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "muse-video",
     "prompt": "热气球从山谷的晨雾中缓缓升起",
     "duration": 8,
@@ -74,10 +75,11 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
 ### 25 秒（计费 `muse-video`）
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "muse-video",
     "prompt": "一个人沿海岸走完整个黄昏，海风吹动衣角",
     "duration": 25,
@@ -89,10 +91,11 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
 ### 首尾帧与参考图
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "muse-video",
     "prompt": "让画面中的人物转身微笑",
     "first_image": "https://example.com/first.png",
@@ -126,8 +129,9 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
 ## 轮询
 
 ```bash
-curl -X GET 'https://sigrunai.com/v1/videos/vid_xxxxxxxx' \
-  -H 'Authorization: Bearer sk_xxx'
+curl --request GET \
+  --url https://sigrunai.com/v1/videos/vid_xxxxxxxx \
+  --header 'Authorization: Bearer sk_xxx'
 ```
 
 状态说明见 [查询视频任务](/zh/api-reference/common/query)。完成后读取 `data.result.video_url`（请及时转存）。

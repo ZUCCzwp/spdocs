@@ -38,10 +38,11 @@ GPT Image 2 见 [创建 GPT Image 2 任务](/zh/api-reference/images/create)。S
 ### 文生图
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "muse-image",
     "prompt": "清晨的森林，阳光穿过薄雾，写实摄影",
     "ratio": "16:9",
@@ -53,10 +54,11 @@ curl -X POST 'https://sigrunai.com/v1/images' \
 ### 参考图
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "muse-image",
     "prompt": "把背景换成海边日落，人物保持不变",
     "images": ["https://example.com/photo.png"]

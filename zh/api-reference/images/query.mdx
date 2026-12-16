@@ -5,6 +5,8 @@ openapi: 'GET /v1/images/{taskId}'
 
 > 图片地址（`result.image_url`）保存有效期约 **3 天**，请及时转存。
 
+失败时请同时看 HTTP 状态码和 JSON `code`。完整对照见 [错误码](/zh/api-reference/common/errors)。
+
 创建与查询返回同一套 `data` 结构；`data.cost` 为本次扣费（积分）。
 
 ### 任务状态
@@ -27,6 +29,7 @@ openapi: 'GET /v1/images/{taskId}'
 | `result.mj_task_id` | Midjourney 后续动作可用的任务号 |
 
 ```bash
-curl -X GET 'https://sigrunai.com/v1/images/img_xxxxxxxx' \
-  -H 'Authorization: Bearer sk_xxx'
+curl --request GET \
+  --url https://sigrunai.com/v1/images/img_xxxxxxxx \
+  --header 'Authorization: Bearer sk_xxx'
 ```

@@ -24,7 +24,8 @@
                 "group": "Getting started",
                 "pages": [
                   "en/index",
-                  "en/development"
+                  "en/development",
+                  "en/api-reference/common/errors"
                 ]
               }
             ]
@@ -224,7 +225,8 @@
                 "group": "开始使用",
                 "pages": [
                   "zh/index",
-                  "zh/development"
+                  "zh/development",
+                  "zh/api-reference/common/errors"
                 ]
               }
             ]

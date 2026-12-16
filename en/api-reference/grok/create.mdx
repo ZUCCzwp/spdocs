@@ -47,10 +47,11 @@ Media URLs must be public `https://` direct links.
 ### Text-to-video
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "grok",
     "prompt": "A cinematic ad for a futuristic tech product",
     "aspect_ratio": "16:9",
@@ -62,10 +63,11 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
 ### Standard first-last frames
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "grok",
     "prompt": "Smooth, continuous transition between the two shots",
     "aspect_ratio": "21:9",
@@ -80,10 +82,11 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
 ### Fast multi-reference
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "grok",
     "prompt": "Combine product and scene references into an ad",
     "aspect_ratio": "16:9",
@@ -116,8 +119,9 @@ Success response example:
 ## Polling
 
 ```bash
-curl -X GET 'https://sigrunai.com/v1/videos/vid_xxxxxxxx' \
-  -H 'Authorization: Bearer sk_xxx'
+curl --request GET \
+  --url https://sigrunai.com/v1/videos/vid_xxxxxxxx \
+  --header 'Authorization: Bearer sk_xxx'
 ```
 
 See [Query video task](/en/api-reference/common/query) for status fields. When completed, read `data.result.video_url` and download promptly.

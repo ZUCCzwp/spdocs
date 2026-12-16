@@ -32,10 +32,11 @@ https://sigrunai.com
 ### 图片示例（GPT Image 2）
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "gpt-image-2",
     "prompt": "一只在阳光下奔跑的金毛犬，写实风格",
     "quality": "medium",
@@ -46,10 +47,11 @@ curl -X POST 'https://sigrunai.com/v1/images' \
 ### 视频示例（Seedance 2.5）
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "seedance2.5",
     "prompt": "一只猫在草地上奔跑，跟拍镜头",
     "resolution": "720p",
@@ -58,13 +60,14 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
   }'
 ```
 
-成功时响应为 `{ "code": 20000, "msg": "...", "data": { "task_id": "...", "status": "queued", ... } }`。
+成功时响应为 `{ "code": 20000, "msg": "...", "data": { "task_id": "...", "status": "queued", ... } }`。失败时请同时看 HTTP 状态码和 JSON `code`，见 [错误码](/zh/api-reference/common/errors)。
 
 ## 第四步：轮询任务
 
 ```bash
-curl -X GET 'https://sigrunai.com/v1/images/{task_id}' \
-  -H 'Authorization: Bearer sk_xxx'
+curl --request GET \
+  --url https://sigrunai.com/v1/images/{task_id} \
+  --header 'Authorization: Bearer sk_xxx'
 ```
 
 视频任务将路径改为 `/v1/videos/{task_id}`。当 `status` 为 `completed` 时，从 `data.result.image_url` 或 `data.result.video_url` 取结果。

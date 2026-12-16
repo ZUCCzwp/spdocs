@@ -57,10 +57,11 @@ openapi: 'POST /v1/videos'
 ### 文生视频
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "magi-2",
     "prompt": "电影级航拍海滨日落，镜头缓慢推进，细腻光影",
     "aspect_ratio": "16:9",
@@ -71,10 +72,11 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
 ### 480p
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "magi-2",
     "prompt": "一只猫在草地上奔跑，跟拍镜头",
     "aspect_ratio": "16:9",
@@ -85,10 +87,11 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
 ### 21:9 与参考图
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "magi-2",
     "prompt": "参考图片中的人物走过雨后的街道",
     "resolution": "720p",

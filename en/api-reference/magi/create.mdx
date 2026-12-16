@@ -57,10 +57,11 @@ Reference files must be public URLs.
 ### Text to video
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "magi-2",
     "prompt": "A cinematic aerial of a coastal sunset, slow push-in, fine light",
     "aspect_ratio": "16:9",
@@ -71,10 +72,11 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
 ### 480p
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "magi-2",
     "prompt": "A cat running across grass, tracking shot",
     "aspect_ratio": "16:9",
@@ -85,10 +87,11 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
 ### 21:9 with a reference image
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "magi-2",
     "prompt": "The person in the reference image walks down a rainy street",
     "resolution": "720p",

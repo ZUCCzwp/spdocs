@@ -55,10 +55,11 @@ Reference media must be public `https://` URLs.
 ### Text-to-video (20s, 480p)
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "happywan",
     "prompt": "Morning mist lifting over a lake, distant mountains emerging, slow camera push-in",
     "duration": 20,
@@ -70,10 +71,11 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
 ### 720p first and last frame
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "happywan",
     "prompt": "Smooth transition from the first frame to the last, keep the subject consistent, slow push-in",
     "duration": 25,
@@ -87,10 +89,11 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
 ### Reference image + audio (1080p)
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "happywan",
     "prompt": "Follow the composition and palette of image 1, timed to the rhythm of audio 1",
     "duration": 30,

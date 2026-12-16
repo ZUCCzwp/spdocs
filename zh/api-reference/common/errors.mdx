@@ -1,0 +1,235 @@
+---
+title: '错误码'
+description: 'OpenAPI 的 HTTP 状态码、JSON code，以及对应的 curl 示例。'
+---
+
+请同时看 **HTTP 状态码** 和 JSON `code`。成功时 HTTP 为 `200`，`code` 为 `20000`。失败时 JSON `code` 与 HTTP 状态码相同。
+
+失败响应通常同时包含 `msg` 和 `error.message`。少数参数错误只返回 `{ "code", "msg" }`。
+
+创建成功后，任务仍可能在查询结果里变成 `failed`。这时接口 `code` 仍是 `20000`，失败原因在 `data.error_message`。
+
+## HTTP 状态码
+
+| HTTP | JSON `code` | 含义 | 响应体 |
+| :--- | :--- | :--- | :--- |
+| `200` | `20000` | 成功；或任务已受理但提交失败（`data.status` 为 `failed`） | `{ "code": 20000, "msg", "data" }` |
+| `400` | `400` | JSON 无法解析、缺少必填字段，或模型参数不符合约束 | `{ "code": 400, "msg", "error" }` |
+| `401` | `401` | API Key 缺失、无效、已禁用或已过期 | `{ "code": 401, "msg", "error" }` |
+| `402` | `402` | 账户积分不足，或 API Key 额度已用尽 | `{ "code": 402, "msg", "error" }` |
+| `404` | `404` | 路径不存在；模型不存在；或 `task_id` 不存在 / 不属于当前账号 | 路径错误为纯文本 `404 page not found`；业务失败为 `{ "code": 404, "msg", "error" }` |
+| `429` | `429` | 触发限流 | 创建 / 查询等接口：`{ "code": 429, "msg": "Rate limit exceeded" }`。公开目录：`{ "code": 429, "msg": "请求过于频繁" }` |
+| `500` | `500` | 服务器错误，或服务暂不可用 | `{ "code": 500, "msg", "error" }` |
+
+## 业务码
+
+| code | HTTP | 说明 | 你需要做什么 |
+| :--- | :--- | :--- | :--- |
+| `20000` | `200` | 成功 | 异步任务继续用 `task_id` 轮询 |
+| `400` | `400` | 参数错误或请求无法解析 | 按 `msg` 修正字段 |
+| `401` | `401` | API Key 无效 | 检查 `Authorization: Bearer <API Key>` |
+| `402` | `402` | 余额不足或 Key 额度用尽 | 充值，或提高 / 更换 Key 额度 |
+| `404` | `404` | 模型或任务不存在 | 核对 `model` 或 `task_id` |
+| `429` | `429` | 请求过于频繁 | 退避后再试 |
+| `500` | `500` | 服务器错误，或服务暂不可用 | 稍后重试 |
+
+常见失败 `msg`：
+
+| `msg` | HTTP / `code` | 含义 |
+| :--- | :--- | :--- |
+| `invalid JSON body` | `400` / `400` | 请求体不是合法 JSON |
+| `model 不能为空` / `prompt 不能为空` | `400` / `400` | 缺少必填字段 |
+| `Incorrect API key provided` | `401` / `401` | 未带 Key，或 Key 无效 |
+| `API key expired` | `401` / `401` | Key 已过期 |
+| `余额不足` | `402` / `402` | 账户积分不够本次扣费 |
+| `API key quota exceeded` | `402` / `402` | 当前 Key 额度已用尽 |
+| `模型不存在` | `404` / `404` | `model` 不是当前可用的公开模型 |
+| `任务不存在` | `404` / `404` | `task_id` 无效或不属于当前账号 |
+| `Rate limit exceeded` | `429` / `429` | 请求过于频繁 |
+| `模型 … 暂不可用` | `400` / `400` | 该模型暂时不能调用 |
+| `服务暂不可用` | `500` / `500` | 服务短暂不可用 |
+
+`msg` 目前多为英文或中文，按实际返回处理即可。
+
+## curl 示例
+
+示例使用标准长参数：`--request`、`--url`、`--header`、`--data`。加 `-i` 可同时看到 HTTP 状态行和响应体。
+
+### 缺少 API Key
+
+HTTP `401`，`code` `401`。
+
+```bash
+curl -i --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "seedance2.5",
+    "prompt": "一只猫在阳光下走动",
+    "duration": 5,
+    "aspect_ratio": "16:9"
+  }'
+```
+
+```http
+HTTP/2 401
+content-type: application/json; charset=utf-8
+
+{"code":401,"msg":"Incorrect API key provided","error":{"message":"Incorrect API key provided","type":"invalid_request_error","code":"invalid_api_key"}}
+```
+
+### API Key 无效
+
+HTTP `401`，`code` `401`。缺少 Key 与无效 Key 返回同一条文案。
+
+```bash
+curl -i --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_invalid' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "seedance2.5",
+    "prompt": "一只猫在阳光下走动"
+  }'
+```
+
+```http
+HTTP/2 401
+content-type: application/json; charset=utf-8
+
+{"code":401,"msg":"Incorrect API key provided","error":{"message":"Incorrect API key provided","type":"invalid_request_error","code":"invalid_api_key"}}
+```
+
+### 请求体不是合法 JSON
+
+HTTP `400`，`code` `400`。JSON 解析发生在鉴权之前。
+
+```bash
+curl -i --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer YOUR_API_KEY' \
+  --header 'Content-Type: application/json' \
+  --data '{'
+```
+
+```http
+HTTP/2 400
+content-type: application/json; charset=utf-8
+
+{"code":400,"msg":"invalid JSON body","error":{"message":"invalid JSON body","type":"invalid_request_error","code":"invalid_json"}}
+```
+
+### 缺少必填字段
+
+HTTP `400`，`code` `400`。需要有效 API Key。
+
+```bash
+curl -i --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer YOUR_API_KEY' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "seedance2.5"
+  }'
+```
+
+```http
+HTTP/2 400
+content-type: application/json; charset=utf-8
+
+{"code":400,"msg":"prompt 不能为空","error":{"message":"prompt 不能为空","type":"invalid_request_error","code":"invalid_request"}}
+```
+
+`POST /v1/images` 缺少 `prompt` 时同样返回 HTTP `400`。
+
+### 模型不存在
+
+HTTP `404`，`code` `404`。
+
+```bash
+curl -i --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer YOUR_API_KEY' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "not-a-real-model",
+    "prompt": "一只猫在阳光下走动"
+  }'
+```
+
+```http
+HTTP/2 404
+content-type: application/json; charset=utf-8
+
+{"code":404,"msg":"模型不存在","error":{"message":"模型不存在","type":"invalid_request_error","code":"model_not_found"}}
+```
+
+### 任务不存在
+
+HTTP `404`，`code` `404`。
+
+```bash
+curl -i --request GET \
+  --url https://sigrunai.com/v1/videos/task_does_not_exist \
+  --header 'Authorization: Bearer YOUR_API_KEY'
+```
+
+```http
+HTTP/2 404
+content-type: application/json; charset=utf-8
+
+{"code":404,"msg":"任务不存在","error":{"message":"任务不存在","type":"invalid_request_error","code":"video_not_found"}}
+```
+
+图片任务查询把路径换成 `/v1/images/{task_id}`，`error.code` 为 `image_not_found`。
+
+### 余额不足、Key 额度用尽或限流
+
+```http
+HTTP/2 402
+content-type: application/json; charset=utf-8
+
+{"code":402,"msg":"余额不足","error":{"message":"余额不足","type":"insufficient_quota","code":"insufficient_quota"}}
+```
+
+```http
+HTTP/2 402
+content-type: application/json; charset=utf-8
+
+{"code":402,"msg":"API key quota exceeded","error":{"message":"API key quota exceeded","type":"insufficient_quota","code":"insufficient_quota"}}
+```
+
+额度用尽后，仍可用同一 Key 查询已提交任务。
+
+```http
+HTTP/2 429
+content-type: application/json; charset=utf-8
+retry-after: 1
+
+{"code":429,"msg":"Rate limit exceeded"}
+```
+
+### Files：缺少 `file` 字段
+
+表单解析发生在鉴权之前。
+
+```bash
+curl -i --request POST \
+  --url https://sigrunai.com/v1/files
+```
+
+```http
+HTTP/2 400
+content-type: application/json; charset=utf-8
+
+{"code":400,"msg":"multipart form required (field: file)"}
+```
+
+带了 multipart 但没有 `file` 字段时：
+
+```http
+HTTP/2 400
+content-type: application/json; charset=utf-8
+
+{"code":400,"msg":"missing form field: file"}
+```

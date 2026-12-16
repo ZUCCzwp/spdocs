@@ -39,10 +39,11 @@ openapi: 'POST /v1/images'
 ### 文生图
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "gpt-image-2.6-sunburst",
     "prompt": "极简产品静物，白色背景，柔光",
     "quality": "max",
@@ -56,10 +57,11 @@ curl -X POST 'https://sigrunai.com/v1/images' \
 ### 参考图编辑
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "gpt-image-2.6-sunburst",
     "prompt": "保持产品外观，换成摄影棚柔光背景",
     "quality": "high",

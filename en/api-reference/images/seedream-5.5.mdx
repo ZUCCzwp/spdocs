@@ -59,10 +59,11 @@ After a layer task completes, `data.result.image_url` is the first layer, and `d
 ### Text-to-image (1K)
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "seedream-5.5",
     "prompt": "A blue cup on a wooden table, soft natural light",
     "ratio": "1:1",
@@ -73,10 +74,11 @@ curl -X POST 'https://sigrunai.com/v1/images' \
 ### Reference image (2K)
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "seedream-5.5",
     "prompt": "Keep the product look, soft studio lighting background",
     "ratio": "16:9",
@@ -88,10 +90,11 @@ curl -X POST 'https://sigrunai.com/v1/images' \
 ### Layer decomposition (2K)
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "seedream-5.5",
     "prompt": "Split the reference poster into a foreground product layer and a background layer with the same canvas size",
     "resolution": "2K",

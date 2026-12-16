@@ -55,10 +55,11 @@ Reference files must be public URLs.
 ### Text to video
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "wan3",
     "prompt": "A rainy neon street, camera pushing slowly forward",
     "aspect_ratio": "16:9",
@@ -69,10 +70,11 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
 ### 480p
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "wan3",
     "prompt": "A cat running across grass, tracking shot",
     "aspect_ratio": "16:9",
@@ -83,10 +85,11 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
 ### 1080p with a reference image
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "wan3",
     "prompt": "The person in the reference image walks down a rainy street",
     "aspect_ratio": "9:16",

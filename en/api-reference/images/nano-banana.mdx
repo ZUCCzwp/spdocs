@@ -35,10 +35,11 @@ Billing is by resolution (`per_task`, 1 image per request). Check [Model catalog
 ### Text-to-image (Nano Banana 2)
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "nano-banana-2",
     "prompt": "Cinematic sunset over a lake, golden light on distant mountains",
     "ratio": "16:9",
@@ -49,10 +50,11 @@ curl -X POST 'https://sigrunai.com/v1/images' \
 ### Image-to-image (Nano Banana Pro)
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "nano-banana-pro",
     "prompt": "Keep the product look, switch to soft studio lighting",
     "ratio": "1:1",
@@ -64,10 +66,11 @@ curl -X POST 'https://sigrunai.com/v1/images' \
 ### Nano Banana 2.1
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "nano-banana-2.1",
     "prompt": "Product poster with clear Chinese title, clean background",
     "ratio": "1:1",

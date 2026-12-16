@@ -35,10 +35,11 @@ Reference images are not supported.
 ### Text to image (1K)
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "gpt-image-2.5",
     "prompt": "a blue cup on a wooden table, soft daylight",
     "ratio": "1:1",
@@ -50,10 +51,11 @@ curl -X POST 'https://sigrunai.com/v1/images' \
 ### Text to image (4K)
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/images' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "gpt-image-2.5",
     "prompt": "minimal product still life, white background, soft light",
     "ratio": "16:9",

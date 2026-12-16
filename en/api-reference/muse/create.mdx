@@ -59,10 +59,11 @@ Media URLs must be public `https://` links, or data URLs.
 ### Text-to-video (8 seconds, billed as `muse-video`)
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "muse-video",
     "prompt": "A hot-air balloon rising out of morning fog in a valley",
     "duration": 8,
@@ -74,10 +75,11 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
 ### 25 seconds (billed as `muse-video`)
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "muse-video",
     "prompt": "A person walking the whole coastline at dusk, coat moving in the wind",
     "duration": 25,
@@ -89,10 +91,11 @@ curl -X POST 'https://sigrunai.com/v1/videos' \
 ### Frames and a reference image
 
 ```bash
-curl -X POST 'https://sigrunai.com/v1/videos' \
-  -H 'Authorization: Bearer sk_xxx' \
-  -H 'Content-Type: application/json' \
-  -d '{
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
     "model": "muse-video",
     "prompt": "The person in frame turns and smiles",
     "first_image": "https://example.com/first.png",
@@ -126,8 +129,9 @@ Example success body:
 ## Polling
 
 ```bash
-curl -X GET 'https://sigrunai.com/v1/videos/vid_xxxxxxxx' \
-  -H 'Authorization: Bearer sk_xxx'
+curl --request GET \
+  --url https://sigrunai.com/v1/videos/vid_xxxxxxxx \
+  --header 'Authorization: Bearer sk_xxx'
 ```
 
 Status values are documented in [Query video task](/en/api-reference/common/query). When completed, read `data.result.video_url` and store the file promptly.
