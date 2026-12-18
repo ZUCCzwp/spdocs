@@ -1667,15 +1667,19 @@
           },
           "camera_movement": {
             "type": "string",
-            "description": "Muse Video camera move, free text, up to 1000 characters"
+            "description": "muse-video only: camera move, free text, up to 1000 characters"
           },
           "style": {
             "type": "string",
-            "description": "Muse Video style, free text, up to 1000 characters"
+            "description": "muse-video only: style, free text, up to 1000 characters"
           },
           "negative_prompt": {
             "type": "string",
-            "description": "Muse Video negative prompt, separate from prompt, up to 1000 characters"
+            "description": "muse-video only: negative prompt, separate from prompt, up to 1000 characters"
+          },
+          "first_last_frame": {
+            "type": "boolean",
+            "description": "When true, the first 1–2 images are used as first and last frames"
           },
           "smart_queue": {
             "type": "boolean",

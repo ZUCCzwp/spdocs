@@ -1523,11 +1523,12 @@
         "properties": {
           "model": {
             "type": "string",
-            "description": "Catalog model_name: omni, omni-1.2, veo, grok, minimax-h3, minimax-h3-max, kling, kling-4.5, seedance2.5, sd2-480p-ac, sd2-720p-ac, sd2-720p-dl, sd2-720p-db, seedance2.0-mini-ac, seedance2.0-fast, seedance2.5-ac, seedance2.5-flash-ac, wan3, wan3-ac, magi-2, happywan, pixverse-v7, wan3.0-prime, muse-video, or muse-video-v2. Use resolution or quality to pick a tier. Older model names still work.",
-            "example": "muse-video-v2"
+            "example": "muse-video-v2",
+            "description": "muse-video-v2 (or aliases muse-video-2 / muse-videos-2 / muse-videos-v2, or explicit tier names muse-video-v2-720p / muse-video-v2-1080p)"
           },
           "prompt": {
-            "type": "string"
+            "type": "string",
+            "description": "Generation prompt (non-empty)"
           },
           "duration": {
             "oneOf": [
@@ -1538,7 +1539,7 @@
                 "type": "string"
               }
             ],
-            "description": "omni-10s: fixed 10; omni-1.2: 10/15; sd2-*-ac: 4–15; sd2-720p-dl: fixed 15; sd2-720p-db: 5/10/15; seedance2.0-mini-ac: 4–15; seedance2.0-fast: 4–15 (480p/720p); sd2.5-480p / sd2.5-720p / sd2.5-1080p: 5–30; sd2.5-720p-ac, sd2.5-flash-ac; wan3-480p / wan3-720p / wan3-1080p: 10–30; wan3-480p-ac / wan3-720p-ac: 2–30; wan3-1080p-ac: 2–24; magi-2-480p-ac / magi-2-720p-ac / magi-2-1080p-ac: 4–30; kling-4.5: 4–45 (pick 480p/1080p with resolution); happywan: 20–45 (pick 480p/720p/1080p with resolution); pixverse-v7: 3–60 (fixed 720p, default 5); wan3.0-prime-720p: 10–30; wan3.0-prime-1080p: 8–30; Muse Video: 1–60, billed as muse-video (1–10, default 5s when omitted; muse-video-10s is the same) or muse-video-20s through muse-video-60s; muse-video-v2: 5/6/7/8/9/10/15/20/30/40/50/60 (default 10, pick 720p/1080p with resolution)"
+            "description": "One of 5, 6, 7, 8, 9, 10, 15, 20, 30, 40, 50, 60 seconds; default 10; string values such as \"15\" are accepted"
           },
           "seconds": {
             "oneOf": [
@@ -1552,7 +1553,8 @@
             "description": "Alias of duration"
           },
           "aspect_ratio": {
-            "type": "string"
+            "type": "string",
+            "description": "16:9 / 9:16 / 1:1 / 4:3 / 3:4 / 21:9"
           },
           "ratio": {
             "type": "string",
@@ -1560,94 +1562,55 @@
           },
           "orientation": {
             "type": "string",
-            "description": "portrait/landscape may imply aspect ratio"
+            "description": "portrait / vertical -> 9:16; landscape / horizontal -> 16:9"
           },
           "size": {
-            "type": "string"
+            "type": "string",
+            "description": "Aspect ratio, or 1280x720 / 1920x1080 / 720x1280 / 1080x1920"
           },
           "resolution": {
             "type": "string",
-            "description": "omni / omni-1.2 are fixed at 720p. Muse Video supports 720p only. muse-video-v2 supports 720p (default) / 1080p"
+            "description": "720p (default, or 720) or 1080p (or 1080); defaults to 1080p when omitted and model ends with -1080p"
           },
           "first_image": {
             "type": "string",
             "format": "uri",
-            "description": "First-frame URL. Used by omni and Muse Video; not supported by omni-1.2"
+            "description": "First-frame public https:// URL; mutually exclusive with reference media"
+          },
+          "first_image_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Alias of first_image"
           },
           "last_image": {
             "type": "string",
             "format": "uri",
-            "description": "Last-frame URL; use with first_image. Muse Video also requires a first frame"
+            "description": "Last-frame public https:// URL; requires first_image"
+          },
+          "last_image_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Alias of last_image; requires first_image"
+          },
+          "first_last_frame": {
+            "type": "boolean",
+            "description": "When true, the first 1–2 images are used as first and last frames (mutually exclusive with references)"
           },
           "images": {
             "type": "array",
             "items": {
               "type": "string",
               "format": "uri"
-            }
+            },
+            "description": "Reference image URLs, max 20; mutually exclusive with first/last frames"
           },
           "reference_images": {
             "type": "array",
             "items": {
               "type": "string",
               "format": "uri"
-            }
-          },
-          "videos": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "format": "uri"
-            }
-          },
-          "reference_videos": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "format": "uri"
-            }
-          },
-          "reference_video_durations": {
-            "type": "array",
-            "items": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 30
             },
-            "description": "Required with reference videos for kling-4.0; same length as videos; seconds 1–30. Billable seconds = output duration + sum of these values."
-          },
-          "reference_audio_durations": {
-            "type": "array",
-            "items": {
-              "type": "integer",
-              "minimum": 5,
-              "maximum": 30
-            },
-            "description": "Required with reference audios for kling-4.0; same length as audios; seconds 5–30 (validation only, not billed)."
-          },
-          "audios": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "format": "uri"
-            }
-          },
-          "reference_audios": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "format": "uri"
-            }
-          },
-          "first_image_url": {
-            "type": "string",
-            "format": "uri",
-            "description": "Alias of first_image. Accepted by Muse Video"
-          },
-          "last_image_url": {
-            "type": "string",
-            "format": "uri",
-            "description": "Alias of last_image. Muse Video requires a first frame as well"
+            "description": "Alias of images, max 20"
           },
           "image_urls": {
             "type": "array",
@@ -1655,7 +1618,7 @@
               "type": "string",
               "format": "uri"
             },
-            "description": "Reference image URLs. Muse Video: frames plus references, up to 10 on the 10s tier and 9 on the 20–60s tiers"
+            "description": "Alias of images, max 20"
           },
           "reference_image_urls": {
             "type": "array",
@@ -1663,19 +1626,47 @@
               "type": "string",
               "format": "uri"
             },
-            "description": "Alias of images"
+            "description": "Alias of images, max 20"
           },
-          "camera_movement": {
-            "type": "string",
-            "description": "Muse Video camera move, free text, up to 1000 characters"
+          "videos": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "description": "Reference video URLs, max 5; mutually exclusive with first/last frames"
           },
-          "style": {
-            "type": "string",
-            "description": "Muse Video style, free text, up to 1000 characters"
+          "reference_videos": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "description": "Alias of videos, max 5"
           },
-          "negative_prompt": {
-            "type": "string",
-            "description": "Muse Video negative prompt, separate from prompt, up to 1000 characters"
+          "video_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "description": "Alias of videos, max 5"
+          },
+          "audios": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "description": "Reference audio URLs, max 5; mutually exclusive with first/last frames"
+          },
+          "reference_audios": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "description": "Alias of audios, max 5"
           },
           "smart_queue": {
             "type": "boolean",

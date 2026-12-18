@@ -1776,15 +1776,19 @@
           },
           "camera_movement": {
             "type": "string",
-            "description": "Muse Video 运镜，自由文本，最长 1000 字"
+            "description": "仅 muse-video 支持：运镜，自由文本，最长 1000 字"
           },
           "style": {
             "type": "string",
-            "description": "Muse Video 风格，自由文本，最长 1000 字"
+            "description": "仅 muse-video 支持：风格，自由文本，最长 1000 字"
           },
           "negative_prompt": {
             "type": "string",
-            "description": "Muse Video 负向提示，与 prompt 分开，最长 1000 字"
+            "description": "仅 muse-video 支持：负向提示，与 prompt 分开，最长 1000 字"
+          },
+          "first_last_frame": {
+            "type": "boolean",
+            "description": "为 true 时将 images 前 1～2 张作为首帧、尾帧"
           },
           "smart_queue": {
             "type": "boolean",
