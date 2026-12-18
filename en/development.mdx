@@ -22,6 +22,50 @@ Poll every 2–5 seconds and set a sensible timeout.
 
 Curl examples in these docs use the standard long options: `--request`, `--url`, `--header`, and `--data`.
 
+## Request ID
+
+Every API response includes the `X-Request-Id` header. Treat it as the trace ID for that HTTP call.
+
+You may also send your own `X-Request-Id` header (up to 64 characters: letters, digits, `-`, `_`, `.`). When omitted or invalid, the server generates a UUID and echoes it back in `X-Request-Id`.
+
+Include `X-Request-Id` when you report an issue, and also include `task_id` for async image or video tasks.
+
+Use `curl -i` to inspect response headers:
+
+```bash
+curl -i --request GET \
+  --url https://sigrunai.com/v1/videos/{task_id} \
+  --header 'Authorization: Bearer sk_xxx'
+```
+
+## Idempotent retries
+
+When creating async tasks, you can pass the `Idempotency-Key` request header. Retrying with the same API key, `Idempotency-Key`, method, path, and request body within 24 hours returns the original successful response without creating a duplicate task or charging again.
+
+This applies to async create endpoints that return a `task_id` (`POST /v1/videos`, `POST /v1/images`, `POST /v1/veo/frames`). Queries, balance and catalog endpoints, and `POST /v1/files` do not use this header.
+
+```bash
+curl -i --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --header 'Idempotency-Key: 7c9e6679-7425-40de-944b-e07fc1f90ae7' \
+  --data '{
+    "model": "seedance2.5",
+    "prompt": "A cat walking in sunlight",
+    "resolution": "720p",
+    "duration": 5,
+    "aspect_ratio": "16:9"
+  }'
+```
+
+- When `Idempotency-Key` is omitted, behavior is unchanged and each successful create produces a new task.
+- Same key and same body: returns the original successful response with `Idempotent-Replayed: true`.
+- Same key with a different body or path: returns HTTP `409` and `code: 409`.
+- Concurrent retry while the first request is still running: waits briefly, and returns HTTP `409` if still in progress so you can retry later with the same key and body.
+- Failure before task creation succeeds (non-200 or non-`20000`): the key is released so you can retry with the same key.
+- Maximum key length is 255 characters; keep method, path, and body identical when retrying.
+
 ## Response shape
 
 Successful calls return HTTP `200` and `code: 20000`, with payload in `data`. Create and query share the same `data` schema. On failure, JSON `code` matches the HTTP status. See [Error codes](/en/api-reference/common/errors) for the full tables and curl examples.
@@ -35,6 +79,7 @@ Successful calls return HTTP `200` and `code: 20000`, with payload in `data`. Cr
 | 401 | API key missing, invalid, disabled, or expired |
 | 402 | Account credits are insufficient, or the API key quota is exhausted |
 | 404 | Unknown path, unknown model, or missing task |
+| 409 | The same `Idempotency-Key` was reused with a different request, or the first request is still running |
 | 429 | Too many requests |
 | 500 | Server error, or the service is temporarily unavailable |
 
@@ -47,6 +92,7 @@ Successful calls return HTTP `200` and `code: 20000`, with payload in `data`. Cr
 | 401 | Auth failed | Check or recreate the API key |
 | 402 | Insufficient balance or exhausted key quota | Recharge, or raise / replace the key quota |
 | 404 | Unknown model or task | Check `model` or `task_id` |
+| 409 | Idempotency key conflict, or the same key is still in progress | Use a new `Idempotency-Key`, or retry later with the original body |
 | 429 | Too many requests | Back off, then retry |
 | 500 | Server error, or the service is temporarily unavailable | Retry later |
 
@@ -55,5 +101,5 @@ Successful calls return HTTP `200` and `code: 20000`, with payload in `data`. Cr
 1. **Persist media promptly**: result URLs are kept about **3 days**.
 2. **Check the catalog**: confirm live `model` IDs via the [model catalog](/en/api-reference/common/model-catalog).
 3. **Reconcile with `cost`**: `data.cost` is the charged amount (credits).
-4. **Retry carefully**: back off on `429` and `500`. Fix the request before retrying `400`, `401`, `402`, or `404`.
+4. **Retry carefully**: pass `Idempotency-Key` on async creates to avoid duplicate charges after network timeouts; handle `409` by changing the key on conflict or retrying later when in progress; back off on `429` and `500`. Fix the request before retrying `400`, `401`, `402`, or `404`.
 5. **Protect keys**: never commit API keys to public repos.

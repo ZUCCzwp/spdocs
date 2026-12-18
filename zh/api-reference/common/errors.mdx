@@ -9,6 +9,8 @@ description: 'OpenAPI 的 HTTP 状态码、JSON code，以及对应的 curl 示�
 
 创建成功后，任务仍可能在查询结果里变成 `failed`。这时接口 `code` 仍是 `20000`，失败原因在 `data.error_message`。
 
+每个响应的响应头都带 `X-Request-Id`。反馈问题时请一并提供；异步任务再附上 `task_id`。
+
 ## HTTP 状态码
 
 | HTTP | JSON `code` | 含义 | 响应体 |
@@ -18,6 +20,7 @@ description: 'OpenAPI 的 HTTP 状态码、JSON code，以及对应的 curl 示�
 | `401` | `401` | API Key 缺失、无效、已禁用或已过期 | `{ "code": 401, "msg", "error" }` |
 | `402` | `402` | 账户积分不足，或 API Key 额度已用尽 | `{ "code": 402, "msg", "error" }` |
 | `404` | `404` | 路径不存在；模型不存在；或 `task_id` 不存在 / 不属于当前账号 | 路径错误为纯文本 `404 page not found`；业务失败为 `{ "code": 404, "msg", "error" }` |
+| `409` | `409` | 相同 `Idempotency-Key` 对应不同请求，或第一次请求仍在处理中 | `{ "code": 409, "msg", "error" }` |
 | `429` | `429` | 触发限流 | 创建 / 查询等接口：`{ "code": 429, "msg": "Rate limit exceeded" }`。公开目录：`{ "code": 429, "msg": "请求过于频繁" }` |
 | `500` | `500` | 服务器错误，或服务暂不可用 | `{ "code": 500, "msg", "error" }` |
 
@@ -30,6 +33,7 @@ description: 'OpenAPI 的 HTTP 状态码、JSON code，以及对应的 curl 示�
 | `401` | `401` | API Key 无效 | 检查 `Authorization: Bearer <API Key>` |
 | `402` | `402` | 余额不足或 Key 额度用尽 | 充值，或提高 / 更换 Key 额度 |
 | `404` | `404` | 模型或任务不存在 | 核对 `model` 或 `task_id` |
+| `409` | `409` | 幂等键冲突，或相同幂等键的请求仍在处理中 | 换新的 `Idempotency-Key`，或用原请求体稍后重试 |
 | `429` | `429` | 请求过于频繁 | 退避后再试 |
 | `500` | `500` | 服务器错误，或服务暂不可用 | 稍后重试 |
 
@@ -46,6 +50,8 @@ description: 'OpenAPI 的 HTTP 状态码、JSON code，以及对应的 curl 示�
 | `模型不存在` | `404` / `404` | `model` 不是当前可用的公开模型 |
 | `任务不存在` | `404` / `404` | `task_id` 无效或不属于当前账号 |
 | `Rate limit exceeded` | `429` / `429` | 请求过于频繁 |
+| `Idempotency-Key 已用于不同请求` | `409` / `409` | 同一个 `Idempotency-Key` 更换了请求体或接口路径 |
+| `相同 Idempotency-Key 的请求仍在处理中，请稍后重试` | `409` / `409` | 前序相同幂等键请求尚未完成 |
 | `模型 … 暂不可用` | `400` / `400` | 该模型暂时不能调用 |
 | `服务暂不可用` | `500` / `500` | 服务短暂不可用 |
 
@@ -182,6 +188,30 @@ content-type: application/json; charset=utf-8
 ```
 
 图片任务查询把路径换成 `/v1/images/{task_id}`，`error.code` 为 `image_not_found`。
+
+### 幂等键冲突
+
+HTTP `409`，`code` `409`。当同一个 `Idempotency-Key` 用于不同的请求体或路径时返回冲突错误。
+
+```bash
+curl -i --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer YOUR_API_KEY' \
+  --header 'Content-Type: application/json' \
+  --header 'Idempotency-Key: 7c9e6679-7425-40de-944b-e07fc1f90ae7' \
+  --data '{
+    "model": "seedance2.5",
+    "prompt": "换了一段不同的提示词"
+  }'
+```
+
+```http
+HTTP/2 409
+content-type: application/json; charset=utf-8
+x-request-id: 9b2f1c3a-4d5e-6f7a-8b9c-0d1e2f3a4b5c
+
+{"code":409,"msg":"Idempotency-Key 已用于不同请求","error":{"message":"Idempotency-Key 已用于不同请求","type":"invalid_request_error","code":"idempotency_conflict"}}
+```
 
 ### 余额不足、Key 额度用尽或限流
 

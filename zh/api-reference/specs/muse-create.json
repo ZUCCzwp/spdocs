@@ -25,6 +25,18 @@
         "tags": [
           "Images"
         ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "可选。同一 API Key 在 24 小时内使用相同的 Key 与相同的请求体重试，会返回第一次成功创建的任务响应（响应头带 Idempotent-Replayed: true），不会重复扣费。"
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -278,6 +290,42 @@
                     "message": "模型不存在",
                     "type": "invalid_request_error",
                     "code": "model_not_found"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "幂等键冲突，或相同幂等键的请求仍在处理中",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "idempotency_conflict": {
+                    "summary": "幂等键冲突",
+                    "value": {
+                      "code": 409,
+                      "msg": "Idempotency-Key 已用于不同请求",
+                      "error": {
+                        "message": "Idempotency-Key 已用于不同请求",
+                        "type": "invalid_request_error",
+                        "code": "idempotency_conflict"
+                      }
+                    }
+                  },
+                  "idempotency_in_progress": {
+                    "summary": "请求仍在处理中",
+                    "value": {
+                      "code": 409,
+                      "msg": "相同 Idempotency-Key 的请求仍在处理中，请稍后重试",
+                      "error": {
+                        "message": "相同 Idempotency-Key 的请求仍在处理中，请稍后重试",
+                        "type": "invalid_request_error",
+                        "code": "idempotency_in_progress"
+                      }
+                    }
                   }
                 }
               }
@@ -550,6 +598,18 @@
         "tags": [
           "Videos"
         ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "可选。同一 API Key 在 24 小时内使用相同的 Key 与相同的请求体重试，会返回第一次成功创建的任务响应（响应头带 Idempotent-Replayed: true），不会重复扣费。"
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -688,6 +748,42 @@
                     "message": "模型不存在",
                     "type": "invalid_request_error",
                     "code": "model_not_found"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "幂等键冲突，或相同幂等键的请求仍在处理中",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "idempotency_conflict": {
+                    "summary": "幂等键冲突",
+                    "value": {
+                      "code": 409,
+                      "msg": "Idempotency-Key 已用于不同请求",
+                      "error": {
+                        "message": "Idempotency-Key 已用于不同请求",
+                        "type": "invalid_request_error",
+                        "code": "idempotency_conflict"
+                      }
+                    }
+                  },
+                  "idempotency_in_progress": {
+                    "summary": "请求仍在处理中",
+                    "value": {
+                      "code": 409,
+                      "msg": "相同 Idempotency-Key 的请求仍在处理中，请稍后重试",
+                      "error": {
+                        "message": "相同 Idempotency-Key 的请求仍在处理中，请稍后重试",
+                        "type": "invalid_request_error",
+                        "code": "idempotency_in_progress"
+                      }
+                    }
                   }
                 }
               }
@@ -854,6 +950,18 @@
         "tags": [
           "Videos"
         ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "可选。同一 API Key 在 24 小时内使用相同的 Key 与相同的请求体重试，会返回第一次成功创建的任务响应（响应头带 Idempotent-Replayed: true），不会重复扣费。"
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -1015,6 +1123,42 @@
                     "message": "模型不存在",
                     "type": "invalid_request_error",
                     "code": "model_not_found"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "幂等键冲突，或相同幂等键的请求仍在处理中",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "idempotency_conflict": {
+                    "summary": "幂等键冲突",
+                    "value": {
+                      "code": 409,
+                      "msg": "Idempotency-Key 已用于不同请求",
+                      "error": {
+                        "message": "Idempotency-Key 已用于不同请求",
+                        "type": "invalid_request_error",
+                        "code": "idempotency_conflict"
+                      }
+                    }
+                  },
+                  "idempotency_in_progress": {
+                    "summary": "请求仍在处理中",
+                    "value": {
+                      "code": 409,
+                      "msg": "相同 Idempotency-Key 的请求仍在处理中，请稍后重试",
+                      "error": {
+                        "message": "相同 Idempotency-Key 的请求仍在处理中，请稍后重试",
+                        "type": "invalid_request_error",
+                        "code": "idempotency_in_progress"
+                      }
+                    }
                   }
                 }
               }

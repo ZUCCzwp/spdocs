@@ -60,7 +60,7 @@ curl --request POST \
   }'
 ```
 
-成功时响应为 `{ "code": 20000, "msg": "...", "data": { "task_id": "...", "status": "queued", ... } }`。失败时请同时看 HTTP 状态码和 JSON `code`，见 [错误码](/zh/api-reference/common/errors)。
+成功时响应为 `{ "code": 20000, "msg": "...", "data": { "task_id": "...", "status": "queued", ... } }`。失败时请同时看 HTTP 状态码和 JSON `code`，见 [错误码](/zh/api-reference/common/errors)。每个响应头都带 `X-Request-Id`，反馈问题时请附上该编号与 `task_id`。创建任务时支持可选请求头 `Idempotency-Key` 防止超时重试重复扣费，用法见 [开发指南](/zh/development)。
 
 ## 第四步：轮询任务
 

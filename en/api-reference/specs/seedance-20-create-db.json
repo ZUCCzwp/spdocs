@@ -25,6 +25,18 @@
         "tags": [
           "Images"
         ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "Optional. Retrying with the same key and request body under the same API key within 24 hours returns the original successful response (with Idempotent-Replayed: true) without charging again."
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -278,6 +290,42 @@
                     "message": "模型不存在",
                     "type": "invalid_request_error",
                     "code": "model_not_found"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency key conflict, or an earlier request with the same key is still in progress",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "idempotency_conflict": {
+                    "summary": "Idempotency key conflict",
+                    "value": {
+                      "code": 409,
+                      "msg": "Idempotency-Key 已用于不同请求",
+                      "error": {
+                        "message": "Idempotency-Key 已用于不同请求",
+                        "type": "invalid_request_error",
+                        "code": "idempotency_conflict"
+                      }
+                    }
+                  },
+                  "idempotency_in_progress": {
+                    "summary": "Request still in progress",
+                    "value": {
+                      "code": 409,
+                      "msg": "相同 Idempotency-Key 的请求仍在处理中，请稍后重试",
+                      "error": {
+                        "message": "相同 Idempotency-Key 的请求仍在处理中，请稍后重试",
+                        "type": "invalid_request_error",
+                        "code": "idempotency_in_progress"
+                      }
+                    }
                   }
                 }
               }
@@ -550,6 +598,18 @@
         "tags": [
           "Videos"
         ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "Optional. Retrying with the same key and request body under the same API key within 24 hours returns the original successful response (with Idempotent-Replayed: true) without charging again."
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -690,6 +750,42 @@
                     "message": "模型不存在",
                     "type": "invalid_request_error",
                     "code": "model_not_found"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency key conflict, or an earlier request with the same key is still in progress",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "idempotency_conflict": {
+                    "summary": "Idempotency key conflict",
+                    "value": {
+                      "code": 409,
+                      "msg": "Idempotency-Key 已用于不同请求",
+                      "error": {
+                        "message": "Idempotency-Key 已用于不同请求",
+                        "type": "invalid_request_error",
+                        "code": "idempotency_conflict"
+                      }
+                    }
+                  },
+                  "idempotency_in_progress": {
+                    "summary": "Request still in progress",
+                    "value": {
+                      "code": 409,
+                      "msg": "相同 Idempotency-Key 的请求仍在处理中，请稍后重试",
+                      "error": {
+                        "message": "相同 Idempotency-Key 的请求仍在处理中，请稍后重试",
+                        "type": "invalid_request_error",
+                        "code": "idempotency_in_progress"
+                      }
+                    }
                   }
                 }
               }
@@ -856,6 +952,18 @@
         "tags": [
           "Videos"
         ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "Optional. Retrying with the same key and request body under the same API key within 24 hours returns the original successful response (with Idempotent-Replayed: true) without charging again."
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -1017,6 +1125,42 @@
                     "message": "模型不存在",
                     "type": "invalid_request_error",
                     "code": "model_not_found"
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency key conflict, or an earlier request with the same key is still in progress",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "idempotency_conflict": {
+                    "summary": "Idempotency key conflict",
+                    "value": {
+                      "code": 409,
+                      "msg": "Idempotency-Key 已用于不同请求",
+                      "error": {
+                        "message": "Idempotency-Key 已用于不同请求",
+                        "type": "invalid_request_error",
+                        "code": "idempotency_conflict"
+                      }
+                    }
+                  },
+                  "idempotency_in_progress": {
+                    "summary": "Request still in progress",
+                    "value": {
+                      "code": 409,
+                      "msg": "相同 Idempotency-Key 的请求仍在处理中，请稍后重试",
+                      "error": {
+                        "message": "相同 Idempotency-Key 的请求仍在处理中，请稍后重试",
+                        "type": "invalid_request_error",
+                        "code": "idempotency_in_progress"
+                      }
+                    }
                   }
                 }
               }

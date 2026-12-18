@@ -60,7 +60,7 @@ curl --request POST \
   }'
 ```
 
-Success responses look like `{ "code": 20000, "msg": "...", "data": { "task_id": "...", "status": "queued", ... } }`. On failure, read both the HTTP status and JSON `code`. See [Error codes](/en/api-reference/common/errors).
+Success responses look like `{ "code": 20000, "msg": "...", "data": { "task_id": "...", "status": "queued", ... } }`. On failure, read both the HTTP status and JSON `code`. See [Error codes](/en/api-reference/common/errors). Every response includes `X-Request-Id`; include it along with `task_id` when reporting an issue. Async create requests also accept an optional `Idempotency-Key` header for safe retries—see the [Development guide](/en/development).
 
 ## Step 4: Poll the task
 

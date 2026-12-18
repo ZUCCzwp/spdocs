@@ -152,4 +152,4 @@ Authorization: Bearer <你的 API Key>
 
 在控制台 [API 密钥](https://sigrunai.com/console?tab=apikeys) 创建密钥。
 
-失败时请同时看 HTTP 状态码和 JSON `code`。完整对照见 [错误码](/zh/api-reference/common/errors)。
+失败时请同时看 HTTP 状态码和 JSON `code`。完整对照见 [错误码](/zh/api-reference/common/errors)。每个响应头都带 `X-Request-Id`，反馈问题时请附上该编号与 `task_id`。异步创建接口支持可选请求头 `Idempotency-Key`，详见 [开发指南](/zh/development)。

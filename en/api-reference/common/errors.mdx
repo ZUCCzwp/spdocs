@@ -9,6 +9,8 @@ Failure bodies usually include both `msg` and `error.message`. A few parameter e
 
 A create call can succeed and the task can still become `failed` later. In that case `code` stays `20000`; read `data.error_message`.
 
+Every response includes the `X-Request-Id` header. Include it when reporting an issue, and add `task_id` for async tasks.
+
 ## HTTP status codes
 
 | HTTP | JSON `code` | Meaning | Body |
@@ -18,6 +20,7 @@ A create call can succeed and the task can still become `failed` later. In that 
 | `401` | `401` | API key missing, invalid, disabled, or expired | `{ "code": 401, "msg", "error" }` |
 | `402` | `402` | Account credits are insufficient, or the API key quota is exhausted | `{ "code": 402, "msg", "error" }` |
 | `404` | `404` | Unknown path; unknown model; or `task_id` missing / not owned by this account | Unknown path: plain text `404 page not found`. Business failures: `{ "code": 404, "msg", "error" }` |
+| `409` | `409` | The same `Idempotency-Key` was reused with a different request, or the first request is still running | `{ "code": 409, "msg", "error" }` |
 | `429` | `429` | Rate limited | Create / query: `{ "code": 429, "msg": "Rate limit exceeded" }`. Public catalog: `{ "code": 429, "msg": "请求过于频繁" }` |
 | `500` | `500` | Server error, or the service is temporarily unavailable | `{ "code": 500, "msg", "error" }` |
 
@@ -30,6 +33,7 @@ A create call can succeed and the task can still become `failed` later. In that 
 | `401` | `401` | API key is invalid | Check `Authorization: Bearer <API Key>` |
 | `402` | `402` | Insufficient balance or exhausted key quota | Recharge, or raise / replace the key quota |
 | `404` | `404` | Unknown model or task | Check `model` or `task_id` |
+| `409` | `409` | Idempotency key conflict, or the same key is still in progress | Use a new `Idempotency-Key`, or retry later with the original body |
 | `429` | `429` | Too many requests | Back off, then retry |
 | `500` | `500` | Server error, or the service is temporarily unavailable | Retry later |
 
@@ -46,6 +50,8 @@ Common failure messages:
 | `模型不存在` | `404` / `404` | `model` is not a public model you can call |
 | `任务不存在` | `404` / `404` | `task_id` is invalid or does not belong to this account |
 | `Rate limit exceeded` | `429` / `429` | Too many requests |
+| `Idempotency-Key 已用于不同请求` | `409` / `409` | The same `Idempotency-Key` was sent with a different body or path |
+| `相同 Idempotency-Key 的请求仍在处理中，请稍后重试` | `409` / `409` | The prior request for that `Idempotency-Key` is still running |
 | `模型 … 暂不可用` | `400` / `400` | The model cannot be called right now |
 | `服务暂不可用` | `500` / `500` | The service is temporarily unavailable |
 
@@ -182,6 +188,30 @@ content-type: application/json; charset=utf-8
 ```
 
 For image tasks, use `/v1/images/{task_id}`. The `error.code` is `image_not_found`.
+
+### Idempotency key conflict
+
+HTTP `409`, `code` `409`. Returned when the same `Idempotency-Key` is reused with a different request body or path.
+
+```bash
+curl -i --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer YOUR_API_KEY' \
+  --header 'Content-Type: application/json' \
+  --header 'Idempotency-Key: 7c9e6679-7425-40de-944b-e07fc1f90ae7' \
+  --data '{
+    "model": "seedance2.5",
+    "prompt": "A different prompt with the same key"
+  }'
+```
+
+```http
+HTTP/2 409
+content-type: application/json; charset=utf-8
+x-request-id: 9b2f1c3a-4d5e-6f7a-8b9c-0d1e2f3a4b5c
+
+{"code":409,"msg":"Idempotency-Key 已用于不同请求","error":{"message":"Idempotency-Key 已用于不同请求","type":"invalid_request_error","code":"idempotency_conflict"}}
+```
 
 ### Insufficient balance, exhausted key quota, or rate limit
 

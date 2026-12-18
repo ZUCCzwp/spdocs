@@ -22,6 +22,50 @@ icon: 'terminal'
 
 文档中的 curl 使用标准长参数：`--request`、`--url`、`--header`、`--data`。
 
+## 请求 ID
+
+每个 API 响应的响应头都带 `X-Request-Id`。排查问题时请将它作为本次 HTTP 请求的追踪编号。
+
+你也可以在请求头主动传入 `X-Request-Id`（最长 64 个字符，支持字母、数字、`-`、`_`、`.`）；未传或格式不合要求时，服务端会自动生成 UUID 并在响应头返回。
+
+反馈问题时请一并提供 `X-Request-Id`；若涉及异步图片或视频任务，请同时附上 `task_id`。
+
+可用 `curl -i` 查看响应头：
+
+```bash
+curl -i --request GET \
+  --url https://sigrunai.com/v1/videos/{task_id} \
+  --header 'Authorization: Bearer sk_xxx'
+```
+
+## 幂等重试
+
+创建异步任务时，可以携带请求头 `Idempotency-Key`。同一把 API Key 在 24 小时内使用相同的 Key 与相同的请求体（以及相同方法与路径）重试时，会直接返回第一次成功创建的任务响应，不会重复创建任务或再次扣费。
+
+适用于会返回 `task_id` 的异步创建接口（如 `POST /v1/videos`、`POST /v1/images`、`POST /v1/veo/frames`）。查询接口、余额与目录接口、以及 `POST /v1/files` 不使用该请求头。
+
+```bash
+curl -i --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --header 'Idempotency-Key: 7c9e6679-7425-40de-944b-e07fc1f90ae7' \
+  --data '{
+    "model": "seedance2.5",
+    "prompt": "一只猫在阳光下走动",
+    "resolution": "720p",
+    "duration": 5,
+    "aspect_ratio": "16:9"
+  }'
+```
+
+- 不传 `Idempotency-Key` 时，行为保持不变，每次成功创建都会生成新任务。
+- 同一个 Key、同一个请求体：返回原来的成功响应，并在响应头返回 `Idempotent-Replayed: true`。
+- 同一个 Key、不同请求体或不同路径：返回 HTTP `409`，`code` 为 `409`。
+- 第一次请求仍在处理中时并发重试：会短暂等待；若仍未完成则返回 HTTP `409`，请用原来的 Key 与请求体稍后重试。
+- 第一次请求在创建任务成功前失败（返回非 200 或非 `20000`）：该 Key 会自动释放，可用同一个 Key 重试。
+- `Idempotency-Key` 最长 255 个字符；重试时请保持请求方法、路径和请求体完全一致。
+
 ## 响应约定
 
 成功时 HTTP 为 `200`，`code` 为 `20000`，业务数据在 `data` 中。创建与查询接口返回同一套 `data` 结构。失败时 JSON `code` 与 HTTP 状态码相同。完整对照和 curl 示例见 [错误码](/zh/api-reference/common/errors)。
@@ -35,6 +79,7 @@ icon: 'terminal'
 | 401 | API Key 缺失、无效、已禁用或已过期 |
 | 402 | 账户积分不足，或 API Key 额度已用尽 |
 | 404 | 路径不存在、模型不存在，或任务不存在 |
+| 409 | 相同 `Idempotency-Key` 对应不同请求，或第一次请求仍在处理中 |
 | 429 | 请求过于频繁 |
 | 500 | 服务器错误，或服务暂不可用 |
 
@@ -47,6 +92,7 @@ icon: 'terminal'
 | 401 | 鉴权失败 | 检查或重新创建 API Key |
 | 402 | 余额不足或 Key 额度用尽 | 充值，或提高 / 更换 Key 额度 |
 | 404 | 模型或任务不存在 | 核对 `model` 或 `task_id` |
+| 409 | 幂等键冲突，或相同幂等键的请求仍在处理中 | 换新的 `Idempotency-Key`，或用原请求体稍后重试 |
 | 429 | 请求过于频繁 | 退避后再试 |
 | 500 | 服务器错误，或服务暂不可用 | 稍后重试 |
 
@@ -55,5 +101,5 @@ icon: 'terminal'
 1. **及时转存**：结果 URL 保存约 **3 天**，请尽快下载到自有存储。
 2. **先查目录**：调用前用 [模型目录](/zh/api-reference/common/model-catalog) 确认可用 `model` 与单价。
 3. **按 `cost` 对账**：创建/查询响应中的 `data.cost` 为实际扣费（积分）。
-4. **错误重试**：对 `429` 和 `500` 使用退避重试；`400` / `401` / `402` / `404` 先修正请求。
+4. **错误重试**：创建任务时建议携带 `Idempotency-Key` 以防网络超时重复扣费；遇到 `409` 时按冲突或处理中分别更换 Key 或稍后重试；对 `429` 和 `500` 使用退避重试；`400` / `401` / `402` / `404` 先修正请求。
 5. **妥善保管密钥**：勿写入前端公开仓库。
