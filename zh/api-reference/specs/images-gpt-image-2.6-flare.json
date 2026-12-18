@@ -607,6 +607,26 @@
                     ]
                   }
                 },
+                "seedance26Ac": {
+                  "summary": "seedance2.6-ac",
+                  "value": {
+                    "model": "seedance2.6-ac",
+                    "prompt": "海边日落，镜头缓慢推进，金色阳光洒在海面上",
+                    "duration": 5,
+                    "aspect_ratio": "16:9",
+                    "resolution": "720p"
+                  }
+                },
+                "seedance26FlashAc": {
+                  "summary": "seedance2.6-flash-ac",
+                  "value": {
+                    "model": "seedance2.6-flash-ac",
+                    "prompt": "海边日落，镜头缓慢推进，金色阳光洒在海面上",
+                    "duration": 5,
+                    "aspect_ratio": "16:9",
+                    "resolution": "720p"
+                  }
+                },
                 "kling40": {
                   "summary": "kling-4.0",
                   "value": {
@@ -1775,7 +1795,7 @@
         "properties": {
           "model": {
             "type": "string",
-            "description": "目录 model_name：omni、omni-1.2、veo、grok、minimax-h3、minimax-h3-max、kling、kling-4.5、seedance2.5、sd2-480p-ac、sd2-720p-ac、sd2-720p-dl、sd2-720p-db、seedance2.0-mini-ac、seedance2.0-fast、seedance2.5-ac、seedance2.5-flash-ac、wan3、wan3-ac、magi-2、happywan、pixverse-v7、wan3.0-prime、muse-video，或 muse-video-v2。用 resolution 或 quality 选择档位。以前的模型名仍可提交。"
+            "description": "目录 model_name：omni、omni-1.2、veo、grok、minimax-h3、minimax-h3-max、kling、kling-4.5、seedance2.5、sd2-480p-ac、sd2-720p-ac、sd2-720p-dl、sd2-720p-db、seedance2.0-mini-ac、seedance2.0-fast、seedance2.5-ac、seedance2.5-flash-ac、seedance2.6-ac、seedance2.6-flash-ac、wan3、wan3-ac、magi-2、happywan、pixverse-v7、wan3.0-prime、muse-video，或 muse-video-v2。用 resolution 或 quality 选择档位。以前的模型名仍可提交。"
           },
           "prompt": {
             "type": "string"

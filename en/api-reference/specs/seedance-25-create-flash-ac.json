@@ -1669,7 +1669,7 @@
         "properties": {
           "model": {
             "type": "string",
-            "description": "Catalog model_name: omni, omni-1.2, veo, grok, minimax-h3, minimax-h3-max, kling, kling-4.5, seedance2.5, sd2-480p-ac, sd2-720p-ac, sd2-720p-dl, sd2-720p-db, seedance2.0-mini-ac, seedance2.0-fast, seedance2.5-ac, seedance2.5-flash-ac, wan3, wan3-ac, magi-2, happywan, pixverse-v7, wan3.0-prime, muse-video, or muse-video-v2. Use resolution or quality to pick a tier. Older model names still work.",
+            "description": "Catalog model_name: omni, omni-1.2, veo, grok, minimax-h3, minimax-h3-max, kling, kling-4.5, seedance2.5, sd2-480p-ac, sd2-720p-ac, sd2-720p-dl, sd2-720p-db, seedance2.0-mini-ac, seedance2.0-fast, seedance2.5-ac, seedance2.5-flash-ac, seedance2.6-ac, seedance2.6-flash-ac, wan3, wan3-ac, magi-2, happywan, pixverse-v7, wan3.0-prime, muse-video, or muse-video-v2. Use resolution or quality to pick a tier. Older model names still work.",
             "example": "seedance2.5-flash-ac"
           },
           "prompt": {

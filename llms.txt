@@ -31,6 +31,8 @@ Auth: Authorization: Bearer <API Key>
 - [Seedance 2.0 Fast](/zh/api-reference/seedance/20/create-fast.mdx): POST /v1/videos · model seedance2.0-fast（按秒）
 - [Seedance 2.5](/zh/api-reference/seedance/25/create.mdx): POST /v1/videos · model sd2.5-480p / sd2.5-720p / sd2.5-1080p（按秒）
 - [Seedance 2.5 720p AC](/zh/api-reference/seedance/25/create-720p-ac.mdx): POST /v1/videos · model sd2.5-720p-ac
+- [Seedance 2.6 AC](/zh/api-reference/seedance/26/create-ac.mdx): POST /v1/videos · model seedance2.6-ac（按秒；720p / 1080p / 4k；首尾帧与图/视频/音频参考）
+- [Seedance 2.6 Flash AC](/zh/api-reference/seedance/26/create-flash-ac.mdx): POST /v1/videos · model seedance2.6-flash-ac（按秒；720p / 1080p；首尾帧与图/视频/音频参考）
 - [Muse Video](/zh/api-reference/muse/create.mdx): POST /v1/videos · model muse-video / muse-video-20s / muse-video-30s / muse-video-40s / muse-video-50s / muse-video-60s
 - [Muse Video 2](/zh/api-reference/muse/create-v2.mdx): POST /v1/videos · model muse-video-v2（按秒；用 resolution 选 720p / 1080p；首尾帧与图/视频/音频参考）
 - [Kling 4.5](/zh/api-reference/kling45/create.mdx): POST /v1/videos · model kling-4.5（按秒；用 resolution 选 480p / 1080p；首尾帧）
@@ -63,6 +65,8 @@ Auth: Authorization: Bearer <API Key>
 - [Seedance 2.0 Fast](/en/api-reference/seedance/20/create-fast.mdx): POST /v1/videos · model seedance2.0-fast (per second)
 - [Seedance 2.5](/en/api-reference/seedance/25/create.mdx): POST /v1/videos · model sd2.5-480p / sd2.5-720p / sd2.5-1080p
 - [Seedance 2.5 720p AC](/en/api-reference/seedance/25/create-720p-ac.mdx)
+- [Seedance 2.6 AC](/en/api-reference/seedance/26/create-ac.mdx): POST /v1/videos · model seedance2.6-ac (per second; 720p / 1080p / 4k; first/last frames and image / video / audio refs)
+- [Seedance 2.6 Flash AC](/en/api-reference/seedance/26/create-flash-ac.mdx): POST /v1/videos · model seedance2.6-flash-ac (per second; 720p / 1080p; first/last frames and image / video / audio refs)
 - [Muse Video](/en/api-reference/muse/create.mdx): POST /v1/videos · model muse-video / muse-video-20s / muse-video-30s / muse-video-40s / muse-video-50s / muse-video-60s
 - [Muse Video 2](/en/api-reference/muse/create-v2.mdx): POST /v1/videos · model muse-video-v2 (per second; pick 720p / 1080p with resolution; first/last frames and image / video / audio refs)
 - [Kling 4.5](/en/api-reference/kling45/create.mdx): POST /v1/videos · model kling-4.5 (per second; pick 480p / 1080p with resolution; first/last frames)
