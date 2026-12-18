@@ -1549,13 +1549,13 @@
         "properties": {
           "model": {
             "type": "string",
-            "description": "Catalog model_name: gpt-image-2, gpt-image-2.5, gpt-image-2.6 (billed by resolution), gpt-image-2.6-flare / gpt-image-2.6-sunburst, nano-banana-2 / nano-banana-2.1 / nano-banana-pro / nano-banana-3, seedream-5.5, midjourney-v9, or muse-image. Older model names still work."
+            "description": "Model ID; see the model catalog or current model page for supported values. Some models use resolution or quality to pick a tier."
           },
           "prompt": {
             "type": "string",
             "minLength": 1,
             "maxLength": 32000,
-            "description": "GPT Image 2 / Seedream 5.5 / Muse Image max 4000; GPT Image 2.5 and GPT Image 2.6 max 32000; Nano Banana max 10000; Midjourney v9 max 5000. Nano Banana / Seedream prompt is optional when images are provided. Nano Banana 3 prompt is also optional when videos is provided. Muse Image and GPT Image 2.5 prompts are required"
+            "description": "Generation prompt; max length and whether it may be omitted (e.g. with reference media) depend on the model."
           },
           "operation": {
             "type": "string",
@@ -1573,25 +1573,25 @@
               "max"
             ],
             "default": "auto",
-            "description": "GPT Image 2: auto / low / medium / high, billed by tier. GPT Image 2.5 accepts auto / low / medium / high without changing the price. GPT Image 2.6 also accepts xhigh / max without changing the price"
+            "description": "Quality tier; supported values and whether it affects pricing depend on the model."
           },
           "n": {
             "type": "integer",
             "minimum": 1,
             "maximum": 4,
             "default": 1,
-            "description": "GPT Image 2 accepts 1–4. GPT Image 2.5, GPT Image 2.6, Nano Banana, Seedream 5.5, and Muse Image accept 1 only"
+            "description": "Number of images to generate; supported range depends on the model (typically 1 or 1–4)."
           },
           "ratio": {
             "type": "string"
           },
           "size": {
             "type": "string",
-            "description": "Alias of ratio. GPT Image 2.5 accepts an aspect ratio or a pixel size such as 1024x1024. GPT Image 2.6 accepts auto or an aspect ratio, not a pixel size. Muse Image reduces a pixel size to its ratio"
+            "description": "Alias of ratio; accepts an aspect ratio or pixel size depending on the model."
           },
           "resolution": {
             "type": "string",
-            "description": "GPT Image 2.5: 1k / 4k, default 1k. GPT Image 2.6 accepts 1k only. Nano Banana 2 / 2.1 / Pro: 0.5k/1k/2k/4k depending on the model. Nano Banana 3: 1k / 2k / 4k / 8k"
+            "description": "Output resolution (e.g. 1k / 2k / 4k / 8k); supported values and default depend on the model."
           },
           "images": {
             "type": "array",
@@ -1600,7 +1600,7 @@
               "format": "uri"
             },
             "maxItems": 16,
-            "description": "Reference image URLs. GPT Image 2.5 does not accept reference images. GPT Image 2 max 15; GPT Image 2.6 max 16; Nano Banana 2 / 2.1 / Pro max 5; Nano Banana 3 max 14; Seedream 5.5 max 8; Muse Image max 10. GPT Image 2.6 svg and gif cannot include reference images. Mutually exclusive with videos on Nano Banana 3"
+            "description": "Reference image URLs (public https://); availability and max count depend on the model."
           },
           "videos": {
             "type": "array",
@@ -1641,7 +1641,7 @@
               "svg",
               "gif"
             ],
-            "description": "GPT Image 2.6: png / jpeg / webp / svg / gif; jpg is treated as jpeg; for gif omit size or send auto. Nano Banana 3: png / jpeg / webp / svg; defaults to png when background is transparent"
+            "description": "Output image format (e.g. png / jpeg / webp / svg / gif); supported values depend on the model."
           },
           "style": {
             "type": "string",
@@ -1669,7 +1669,7 @@
         "properties": {
           "model": {
             "type": "string",
-            "description": "Catalog model_name: omni, omni-1.2, veo, grok, minimax-h3, minimax-h3-max, kling, kling-4.5, seedance2.5, sd2-480p-ac, sd2-720p-ac, sd2-720p-dl, sd2-720p-db, seedance2.0-mini-ac, seedance2.0-fast, seedance2.5-ac, seedance2.5-flash-ac, seedance2.6-ac, seedance2.6-flash-ac, wan3, wan3-ac, magi-2, happywan, pixverse-v7, wan3.0-prime, muse-video, or muse-video-v2. Use resolution or quality to pick a tier. Older model names still work.",
+            "description": "Model ID; see the model catalog or current model page for supported values. Some models use resolution or quality to pick a tier.",
             "example": "seedance2.5-ac"
           },
           "prompt": {
@@ -1684,7 +1684,7 @@
                 "type": "string"
               }
             ],
-            "description": "omni-10s: fixed 10; omni-1.2: 10/15; sd2-*-ac: 4–15; sd2-720p-dl: fixed 15; sd2-720p-db: 5/10/15; seedance2.0-mini-ac: 4–15; seedance2.0-fast: 4–15 (480p/720p); sd2.5-480p / sd2.5-720p / sd2.5-1080p: 5–30; sd2.5-720p-ac, sd2.5-flash-ac; wan3-480p / wan3-720p / wan3-1080p: 10–30; wan3-480p-ac / wan3-720p-ac: 2–30; wan3-1080p-ac: 2–24; magi-2-480p-ac / magi-2-720p-ac / magi-2-1080p-ac: 4–30; kling-4.5: 4–45 (pick 480p/1080p with resolution); happywan: 20–45 (pick 480p/720p/1080p with resolution); pixverse-v7: 3–60 (fixed 720p, default 5); wan3.0-prime-720p: 10–30; wan3.0-prime-1080p: 8–30; Muse Video: 1–60, billed as muse-video (1–10, default 5s when omitted; muse-video-10s is the same) or muse-video-20s through muse-video-60s; muse-video-v2: 5/6/7/8/9/10/15/20/30/40/50/60 (default 10, pick 720p/1080p with resolution)"
+            "description": "Output duration in seconds; supported range and default depend on the model (see current model page). Accepts integer or numeric string."
           },
           "seconds": {
             "oneOf": [
@@ -1713,17 +1713,17 @@
           },
           "resolution": {
             "type": "string",
-            "description": "omni / omni-1.2 are fixed at 720p. Muse Video supports 720p only. muse-video-v2 supports 720p (default) / 1080p"
+            "description": "Output resolution (e.g. 480p / 720p / 1080p / 4k); supported values and default depend on the model."
           },
           "first_image": {
             "type": "string",
             "format": "uri",
-            "description": "First-frame URL. Used by omni and Muse Video; not supported by omni-1.2"
+            "description": "First-frame image URL (public https://); availability and exclusivity with reference media depend on the model."
           },
           "last_image": {
             "type": "string",
             "format": "uri",
-            "description": "Last-frame URL; use with first_image. Muse Video also requires a first frame"
+            "description": "Last-frame image URL (public https://); usually requires first_image."
           },
           "images": {
             "type": "array",
@@ -1788,12 +1788,12 @@
           "first_image_url": {
             "type": "string",
             "format": "uri",
-            "description": "Alias of first_image. Accepted by Muse Video"
+            "description": "Alias of first_image."
           },
           "last_image_url": {
             "type": "string",
             "format": "uri",
-            "description": "Alias of last_image. Muse Video requires a first frame as well"
+            "description": "Alias of last_image; usually requires first_image."
           },
           "image_urls": {
             "type": "array",
@@ -1801,7 +1801,7 @@
               "type": "string",
               "format": "uri"
             },
-            "description": "Reference image URLs. Muse Video: frames plus references, up to 10 on the 10s tier and 9 on the 20–60s tiers"
+            "description": "Alias of images; reference image URLs (public https://). Max count depends on the model."
           },
           "reference_image_urls": {
             "type": "array",

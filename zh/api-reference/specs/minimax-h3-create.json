@@ -1547,13 +1547,13 @@
         "properties": {
           "model": {
             "type": "string",
-            "description": "目录 model_name：gpt-image-2、gpt-image-2.5、gpt-image-2.6（按 resolution 计费）、gpt-image-2.6-flare / gpt-image-2.6-sunburst、nano-banana-2 / nano-banana-2.1 / nano-banana-pro / nano-banana-3、seedream-5.5、midjourney-v9，或 muse-image。以前的模型名仍可提交。"
+            "description": "模型 ID，以模型目录或当前模型页说明为准；部分模型支持用 resolution 或 quality 选择档位。"
           },
           "prompt": {
             "type": "string",
             "minLength": 1,
             "maxLength": 32000,
-            "description": "GPT Image 2 / Seedream 5.5 / Muse Image 最长 4000；GPT Image 2.5 与 GPT Image 2.6 最长 32000；Nano Banana 最长 10000；Midjourney v9 最长 5000。Nano Banana / Seedream 有参考图时可为空。Nano Banana 3 有 videos 时也可为空。Muse Image 与 GPT Image 2.5 的 prompt 必填"
+            "description": "生成描述；最大长度及是否可省略（如仅传参考图/视频时）因模型而异，详见当前模型页说明。"
           },
           "operation": {
             "type": "string",
@@ -1571,25 +1571,25 @@
               "max"
             ],
             "default": "auto",
-            "description": "GPT Image 2：auto / low / medium / high，并按档计费。GPT Image 2.5 支持 auto / low / medium / high，不改变单价。GPT Image 2.6 另支持 xhigh / max，不改变单价"
+            "description": "画质档位，可选值及是否影响单价因模型而异。"
           },
           "n": {
             "type": "integer",
             "minimum": 1,
             "maximum": 4,
             "default": 1,
-            "description": "GPT Image 2 为 1–4。GPT Image 2.5、GPT Image 2.6、Nano Banana、Seedream 5.5 与 Muse Image 只支持 1"
+            "description": "生成张数，取值范围因模型而异（通常为 1 或 1–4）。"
           },
           "ratio": {
             "type": "string"
           },
           "size": {
             "type": "string",
-            "description": "ratio 别名。GPT Image 2.5 接受画面比例，或 1024x1024 这类像素尺寸。GPT Image 2.6 只接受 auto 或画面比例，不接受像素尺寸。Muse Image 会把像素尺寸折成比例"
+            "description": "ratio 别名；支持画面比例或像素尺寸（是否接受像素尺寸因模型而异）。"
           },
           "resolution": {
             "type": "string",
-            "description": "GPT Image 2.5：1k / 4k，默认 1k。GPT Image 2.6 只支持 1k。Nano Banana 2 / 2.1 / Pro：0.5k/1k/2k/4k（视模型而定）。Nano Banana 3：1k / 2k / 4k / 8k"
+            "description": "输出分辨率（如 1k / 2k / 4k / 8k），可选值与默认值因模型而异。"
           },
           "images": {
             "type": "array",
@@ -1598,7 +1598,7 @@
               "format": "uri"
             },
             "maxItems": 16,
-            "description": "参考图 URL。GPT Image 2.5 不支持参考图。GPT Image 2 最多 15；GPT Image 2.6 最多 16；Nano Banana 2 / 2.1 / Pro 最多 5；Nano Banana 3 最多 14；Seedream 5.5 最多 8；Muse Image 最多 10。GPT Image 2.6 的 svg / gif 不能带参考图。Nano Banana 3 与 videos 互斥"
+            "description": "参考图 URL（公网 https://），是否支持及数量上限因模型而异。"
           },
           "videos": {
             "type": "array",
@@ -1639,7 +1639,7 @@
               "svg",
               "gif"
             ],
-            "description": "GPT Image 2.6：png / jpeg / webp / svg / gif；jpg 按 jpeg 处理；gif 的 size 只能省略或传 auto。Nano Banana 3：png / jpeg / webp / svg；background 为 transparent 时默认 png"
+            "description": "输出图片格式（如 png / jpeg / webp / svg / gif），可选值因模型而异。"
           },
           "style": {
             "type": "string",
@@ -1667,7 +1667,7 @@
         "properties": {
           "model": {
             "type": "string",
-            "description": "目录 model_name：omni、omni-1.2、veo、grok、minimax-h3、minimax-h3-max、kling、kling-4.5、seedance2.5、sd2-480p-ac、sd2-720p-ac、sd2-720p-dl、sd2-720p-db、seedance2.0-mini-ac、seedance2.0-fast、seedance2.5-ac、seedance2.5-flash-ac、seedance2.6-ac、seedance2.6-flash-ac、wan3、wan3-ac、magi-2、happywan、pixverse-v7、wan3.0-prime、muse-video，或 muse-video-v2。用 resolution 或 quality 选择档位。以前的模型名仍可提交。",
+            "description": "模型 ID，以模型目录或当前模型页说明为准；部分模型支持用 resolution 或 quality 选择档位。",
             "example": "minimax-h3"
           },
           "prompt": {
@@ -1682,7 +1682,7 @@
                 "type": "string"
               }
             ],
-            "description": "omni-10s：固定 10；omni-1.2：10/15；sd2-*-ac：4–15；sd2-720p-dl：固定 15；sd2-720p-db：5/10/15；seedance2.0-mini-ac：4–15；seedance2.0-fast：4–15（480p/720p）；sd2.5-480p / sd2.5-720p / sd2.5-1080p：5–30；sd2.5-720p-ac、sd2.5-flash-ac：4–30；wan3-480p / wan3-720p / wan3-1080p：10–30；wan3-480p-ac / wan3-720p-ac：2–30；wan3-1080p-ac：2–24；magi-2-480p-ac / magi-2-720p-ac / magi-2-1080p-ac：4–30；kling-4.5：4–45（用 resolution 选 480p/1080p）；happywan：20–45（用 resolution 选 480p/720p/1080p）；pixverse-v7：3–60（固定 720p，默认 5）；wan3.0-prime-720p：10–30；wan3.0-prime-1080p：8–30；Muse Video：1–60，按时长落到 muse-video（1–10，省略时 5 秒；muse-video-10s 同义）或 muse-video-20s … muse-video-60s；muse-video-v2：5/6/7/8/9/10/15/20/30/40/50/60（默认 10，用 resolution 选 720p/1080p）"
+            "description": "生成时长（秒），可选范围与默认值因模型而异，详见当前模型页说明；支持整数或数字字符串。"
           },
           "seconds": {
             "oneOf": [
@@ -1711,17 +1711,17 @@
           },
           "resolution": {
             "type": "string",
-            "description": "omni / omni-1.2 固定 720p。Muse Video 仅支持 720p。muse-video-v2 支持 720p（默认）/ 1080p"
+            "description": "输出分辨率（如 480p / 720p / 1080p / 4k），可选值与默认值因模型而异。"
           },
           "first_image": {
             "type": "string",
             "format": "uri",
-            "description": "首帧 URL。omni 与 Muse Video 可用；omni-1.2 不支持"
+            "description": "首帧图片 URL（公网 https://），是否支持及是否与参考素材互斥因模型而异。"
           },
           "last_image": {
             "type": "string",
             "format": "uri",
-            "description": "尾帧 URL；需与 first_image 一起使用。Muse Video 同样要求同时有首帧"
+            "description": "尾帧图片 URL（公网 https://），通常须与 first_image 同时传入。"
           },
           "images": {
             "type": "array",
@@ -1786,12 +1786,12 @@
           "first_image_url": {
             "type": "string",
             "format": "uri",
-            "description": "first_image 别名。Muse Video 可用"
+            "description": "first_image 别名。"
           },
           "last_image_url": {
             "type": "string",
             "format": "uri",
-            "description": "last_image 别名。Muse Video 可用，且必须同时有首帧"
+            "description": "last_image 别名，通常须同时有首帧。"
           },
           "image_urls": {
             "type": "array",
@@ -1799,7 +1799,7 @@
               "type": "string",
               "format": "uri"
             },
-            "description": "参考图 URL。Muse Video：与首尾帧合计，10 秒档最多 10 张，20–60 秒档最多 9 张"
+            "description": "images 别名，参考图 URL（公网 https://），数量上限因模型而异。"
           },
           "reference_image_urls": {
             "type": "array",

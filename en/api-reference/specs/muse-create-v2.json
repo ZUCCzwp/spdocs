@@ -1547,13 +1547,13 @@
         "properties": {
           "model": {
             "type": "string",
-            "description": "Catalog model_name: gpt-image-2, gpt-image-2.5, gpt-image-2.6 (billed by resolution), gpt-image-2.6-flare / gpt-image-2.6-sunburst, nano-banana-2 / nano-banana-2.1 / nano-banana-pro / nano-banana-3, seedream-5.5, midjourney-v9, or muse-image. Older model names still work."
+            "description": "Model ID; see the model catalog or current model page for supported values. Some models use resolution or quality to pick a tier."
           },
           "prompt": {
             "type": "string",
             "minLength": 1,
             "maxLength": 32000,
-            "description": "GPT Image 2 / Seedream 5.5 / Muse Image max 4000; GPT Image 2.5 and GPT Image 2.6 max 32000; Nano Banana max 10000; Midjourney v9 max 5000. Nano Banana / Seedream prompt is optional when images are provided. Nano Banana 3 prompt is also optional when videos is provided. Muse Image and GPT Image 2.5 prompts are required"
+            "description": "Generation prompt; max length and whether it may be omitted (e.g. with reference media) depend on the model."
           },
           "operation": {
             "type": "string",
@@ -1571,25 +1571,25 @@
               "max"
             ],
             "default": "auto",
-            "description": "GPT Image 2: auto / low / medium / high, billed by tier. GPT Image 2.5 accepts auto / low / medium / high without changing the price. GPT Image 2.6 also accepts xhigh / max without changing the price"
+            "description": "Quality tier; supported values and whether it affects pricing depend on the model."
           },
           "n": {
             "type": "integer",
             "minimum": 1,
             "maximum": 4,
             "default": 1,
-            "description": "GPT Image 2 accepts 1–4. GPT Image 2.5, GPT Image 2.6, Nano Banana, Seedream 5.5, and Muse Image accept 1 only"
+            "description": "Number of images to generate; supported range depends on the model (typically 1 or 1–4)."
           },
           "ratio": {
             "type": "string"
           },
           "size": {
             "type": "string",
-            "description": "Alias of ratio. GPT Image 2.5 accepts an aspect ratio or a pixel size such as 1024x1024. GPT Image 2.6 accepts auto or an aspect ratio, not a pixel size. Muse Image reduces a pixel size to its ratio"
+            "description": "Alias of ratio; accepts an aspect ratio or pixel size depending on the model."
           },
           "resolution": {
             "type": "string",
-            "description": "GPT Image 2.5: 1k / 4k, default 1k. GPT Image 2.6 accepts 1k only. Nano Banana 2 / 2.1 / Pro: 0.5k/1k/2k/4k depending on the model. Nano Banana 3: 1k / 2k / 4k / 8k"
+            "description": "Output resolution (e.g. 1k / 2k / 4k / 8k); supported values and default depend on the model."
           },
           "images": {
             "type": "array",
@@ -1598,7 +1598,7 @@
               "format": "uri"
             },
             "maxItems": 16,
-            "description": "Reference image URLs. GPT Image 2.5 does not accept reference images. GPT Image 2 max 15; GPT Image 2.6 max 16; Nano Banana 2 / 2.1 / Pro max 5; Nano Banana 3 max 14; Seedream 5.5 max 8; Muse Image max 10. GPT Image 2.6 svg and gif cannot include reference images. Mutually exclusive with videos on Nano Banana 3"
+            "description": "Reference image URLs (public https://); availability and max count depend on the model."
           },
           "videos": {
             "type": "array",
@@ -1639,7 +1639,7 @@
               "svg",
               "gif"
             ],
-            "description": "GPT Image 2.6: png / jpeg / webp / svg / gif; jpg is treated as jpeg; for gif omit size or send auto. Nano Banana 3: png / jpeg / webp / svg; defaults to png when background is transparent"
+            "description": "Output image format (e.g. png / jpeg / webp / svg / gif); supported values depend on the model."
           },
           "style": {
             "type": "string",
