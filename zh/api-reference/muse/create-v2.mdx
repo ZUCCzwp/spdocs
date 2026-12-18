@@ -1,0 +1,152 @@
+---
+title: '创建 Muse Video 2'
+openapi: 'zh/api-reference/specs/muse-create-v2.json POST /v1/videos'
+description: '创建 Muse Video 2 视频任务。'
+---
+
+<RequestExample>
+
+```bash curl
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "muse-video-v2",
+    "prompt": "清晨的海岸线薄雾缓缓散开，海浪轻拍礁石，镜头缓缓推近",
+    "duration": 10,
+    "aspect_ratio": "16:9",
+    "resolution": "720p"
+  }'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "code": 20000,
+  "msg": "提交成功",
+  "data": {
+    "task_id": "video_xxxxxxxx",
+    "status": "queued",
+    "progress": 0,
+    "model": "muse-video-v2",
+    "cost": 0.2,
+    "result": {}
+  }
+}
+```
+
+</ResponseExample>
+
+创建 **Muse Video 2** 视频任务。路径为统一的 `POST /v1/videos`，`model` 设为 `muse-video-v2`。完成后从 [查询视频任务](/zh/api-reference/common/query) 的 `result.video_url` 取片。
+
+计费方式为 `per_second`（按秒）。用 `resolution` 选择分辨率档位（`muse-video-v2-720p` 或 `muse-video-v2-1080p`）；费用 = 该分辨率单价 × 请求时长。实际单价以 [模型目录](/zh/api-reference/common/model-catalog) 与创建响应中的 `cost` 为准。
+
+## 模型
+
+| `model` | 计费 | 时长 | 分辨率 |
+| --- | --- | --- | --- |
+| `muse-video-v2` | `per_second`（按秒） | **5 / 6 / 7 / 8 / 9 / 10 / 15 / 20 / 30 / 40 / 50 / 60** 秒（默认 **10**） | `720p`（默认）/ `1080p` |
+
+别名 `muse-video-2`、`muse-videos-2`、`muse-videos-v2`（及下划线写法）或显式带分辨率后缀的模型名 `muse-video-v2-720p`、`muse-video-v2-1080p` 也可直接传入。
+
+## 模式判定
+
+| 模式 | 传参 |
+| --- | --- |
+| 文生视频 | 不传首尾帧与参考图 / 参考视频 / 参考音频 |
+| 首帧 / 首尾帧 | 传 `first_image`（及可选 `last_image`）；或设 `first_last_frame: true` / `generation_type: "frame"` 并在 `images` 中传入 1～2 张图 |
+| 参考内容生成 | 传入参考图、参考视频和/或参考音频 |
+
+尾帧必须同时有首帧。首尾帧**不可**与参考图 / 参考视频 / 参考音频混用。
+
+## 参考素材限制
+
+| 类型 | 上限 |
+| --- | --- |
+| 图片 | **20** |
+| 视频 | **5** |
+| 音频 | **5** |
+
+参考素材与首尾帧须为公网 `https://` URL，也可先通过 [上传文件](/zh/api-reference/common/files-upload) 获取可用链接。
+
+## 请求参数
+
+| 字段 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `model` | string | 是 | `muse-video-v2`（或显式分辨率名 `muse-video-v2-720p` / `muse-video-v2-1080p`） |
+| `prompt` | string | 是 | 生成描述，不能为空 |
+| `duration` / `seconds` | int \| string | 否 | 仅支持 `5`、`6`、`7`、`8`、`9`、`10`、`15`、`20`、`30`、`40`、`50`、`60`；默认 **10**；字符串亦可（如 `"15"`） |
+| `aspect_ratio` / `ratio` | string | 否 | `16:9` / `9:16` / `1:1` / `4:3` / `3:4` / `21:9` |
+| `orientation` | string | 否 | `portrait` / `vertical` 为 `9:16`，`landscape` / `horizontal` 为 `16:9` |
+| `size` | string | 否 | 比例，或 `1280x720` / `1920x1080` / `720x1280` / `1080x1920` |
+| `resolution` / `quality` | string | 否 | `720p`（默认，可写 `720`）或 `1080p`（可写 `1080`）；当 `model` 以 `-1080p` 结尾且省略本字段时自动取 `1080p` |
+| `first_image` / `first_image_url` | string | 否 | 首帧 URL；与参考素材互斥 |
+| `last_image` / `last_image_url` | string | 否 | 尾帧 URL；必须同时有首帧 |
+| `first_last_frame` | boolean | 否 | `true` 时将 `images` 前 1～2 张作为首帧、尾帧（`generation_type: "frame"` 同理） |
+| `images` / `reference_images` / `image_urls` / `reference_image_urls` | string[] | 否 | 参考图 URL，最多 **20** 张 |
+| `videos` / `reference_videos` / `video_urls` | string[] | 否 | 参考视频 URL，最多 **5** 段 |
+| `audios` / `reference_audios` | string[] | 否 | 参考音频 URL，最多 **5** 段 |
+| `smart_queue` | bool | 否 | 默认 `false`。为 `true` 时，近期成功率过低会先保持 `queued`，恢复后再提交（最长约 2 小时）。详见 [智能排队](/zh/api-reference/common/smart-queue) |
+
+## 示例
+
+### 文生视频（10 秒，720p）
+
+```bash
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "muse-video-v2",
+    "prompt": "清晨的海岸线薄雾缓缓散开，海浪轻拍礁石，镜头缓缓推近",
+    "duration": 10,
+    "aspect_ratio": "16:9",
+    "resolution": "720p"
+  }'
+```
+
+### 首尾帧（15 秒，1080p）
+
+```bash
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "muse-video-v2",
+    "prompt": "从首帧平滑过渡到尾帧，保持主体动作自然连贯，镜头缓慢推进",
+    "duration": 15,
+    "aspect_ratio": "16:9",
+    "resolution": "1080p",
+    "first_image": "https://example.com/first.jpg",
+    "last_image": "https://example.com/last.jpg"
+  }'
+```
+
+### 多模态参考（参考图 + 参考视频 + 参考音频）
+
+```bash
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "muse-video-v2",
+    "prompt": "保持参考图角色造型与色调，延续参考视频运镜节奏并配合参考音频氛围",
+    "duration": 20,
+    "aspect_ratio": "9:16",
+    "resolution": "720p",
+    "images": ["https://example.com/ref.jpg"],
+    "videos": ["https://example.com/ref.mp4"],
+    "audios": ["https://example.com/ref.mp3"]
+  }'
+```
+
+## 响应
+
+创建成功后返回统一任务结构（含 `task_id`、`status`、`cost` 等）。任务完成后通过查询接口读取 `result.video_url`。

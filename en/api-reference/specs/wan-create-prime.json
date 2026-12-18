@@ -1522,7 +1522,7 @@
         "properties": {
           "model": {
             "type": "string",
-            "description": "Catalog model_name: omni, omni-1.2, veo, grok, minimax-h3, minimax-h3-max, kling, kling-4.5, seedance2.5, sd2-480p-ac, sd2-720p-ac, sd2-720p-dl, sd2-720p-db, seedance2.0-mini-ac, seedance2.0-fast, seedance2.5-ac, seedance2.5-flash-ac, wan3, wan3-ac, magi-2, happywan, pixverse-v7, wan3.0-prime, or muse-video. Use resolution or quality to pick a tier. Older model names still work.",
+            "description": "Catalog model_name: omni, omni-1.2, veo, grok, minimax-h3, minimax-h3-max, kling, kling-4.5, seedance2.5, sd2-480p-ac, sd2-720p-ac, sd2-720p-dl, sd2-720p-db, seedance2.0-mini-ac, seedance2.0-fast, seedance2.5-ac, seedance2.5-flash-ac, wan3, wan3-ac, magi-2, happywan, pixverse-v7, wan3.0-prime, muse-video, or muse-video-v2. Use resolution or quality to pick a tier. Older model names still work.",
             "example": "wan3.0-prime"
           },
           "prompt": {
@@ -1537,7 +1537,7 @@
                 "type": "string"
               }
             ],
-            "description": "omni-10s: fixed 10; omni-1.2: 10/15; sd2-*-ac: 4–15; sd2-720p-dl: fixed 15; sd2-720p-db: 5/10/15; seedance2.0-mini-ac: 4–15; seedance2.0-fast: 4–15 (480p/720p); sd2.5-480p / sd2.5-720p / sd2.5-1080p: 5–30; sd2.5-720p-ac, sd2.5-flash-ac; wan3-480p / wan3-720p / wan3-1080p: 10–30; wan3-480p-ac / wan3-720p-ac: 2–30; wan3-1080p-ac: 2–24; magi-2-480p-ac / magi-2-720p-ac / magi-2-1080p-ac: 4–30; kling-4.5: 4–45 (pick 480p/1080p with resolution); happywan: 20–45 (pick 480p/720p/1080p with resolution); pixverse-v7: 3–60 (fixed 720p, default 5); wan3.0-prime-720p: 10–30; wan3.0-prime-1080p: 8–30; Muse Video: 1–60, billed as muse-video (1–10, default 5s when omitted; muse-video-10s is the same) or muse-video-20s through muse-video-60s"
+            "description": "omni-10s: fixed 10; omni-1.2: 10/15; sd2-*-ac: 4–15; sd2-720p-dl: fixed 15; sd2-720p-db: 5/10/15; seedance2.0-mini-ac: 4–15; seedance2.0-fast: 4–15 (480p/720p); sd2.5-480p / sd2.5-720p / sd2.5-1080p: 5–30; sd2.5-720p-ac, sd2.5-flash-ac; wan3-480p / wan3-720p / wan3-1080p: 10–30; wan3-480p-ac / wan3-720p-ac: 2–30; wan3-1080p-ac: 2–24; magi-2-480p-ac / magi-2-720p-ac / magi-2-1080p-ac: 4–30; kling-4.5: 4–45 (pick 480p/1080p with resolution); happywan: 20–45 (pick 480p/720p/1080p with resolution); pixverse-v7: 3–60 (fixed 720p, default 5); wan3.0-prime-720p: 10–30; wan3.0-prime-1080p: 8–30; Muse Video: 1–60, billed as muse-video (1–10, default 5s when omitted; muse-video-10s is the same) or muse-video-20s through muse-video-60s; muse-video-v2: 5/6/7/8/9/10/15/20/30/40/50/60 (default 10, pick 720p/1080p with resolution)"
           },
           "seconds": {
             "oneOf": [
@@ -1566,7 +1566,7 @@
           },
           "resolution": {
             "type": "string",
-            "description": "omni / omni-1.2 are fixed at 720p. Muse Video supports 720p only"
+            "description": "omni / omni-1.2 are fixed at 720p. Muse Video supports 720p only. muse-video-v2 supports 720p (default) / 1080p"
           },
           "first_image": {
             "type": "string",

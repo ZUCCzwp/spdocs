@@ -145,7 +145,8 @@
               {
                 "group": "Muse Video",
                 "pages": [
-                  "en/api-reference/muse/create"
+                  "en/api-reference/muse/create",
+                  "en/api-reference/muse/create-v2"
                 ]
               },
               {
@@ -346,7 +347,8 @@
               {
                 "group": "Muse Video",
                 "pages": [
-                  "zh/api-reference/muse/create"
+                  "zh/api-reference/muse/create",
+                  "zh/api-reference/muse/create-v2"
                 ]
               },
               {
