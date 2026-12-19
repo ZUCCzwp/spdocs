@@ -95,7 +95,7 @@ def format_price(item: dict) -> str:
         return "—"
     lo, hi = min(prices), max(prices)
     fmt = lambda v: f"{v:g}"
-    unit = "/s" if item.get("price_mode") == "per_second" else "/次"
+    unit = "积分/s" if item.get("price_mode") == "per_second" else "积分/次"
     if abs(lo - hi) < 1e-9:
         return f"{fmt(lo)} {unit}"
     return f"{fmt(lo)}–{fmt(hi)} {unit}"
@@ -236,7 +236,7 @@ export function ModelCapabilitiesTable({{ locale = 'zh' }}) {{
               {{tab === 'video' && (
                 <th className="py-2.5 px-3 font-medium whitespace-nowrap">{{zh ? '首尾帧' : 'Frames'}}</th>
               )}}
-              <th className="py-2.5 px-3 font-medium whitespace-nowrap">{{zh ? '参考单价' : 'Unit Price'}}</th>
+              <th className="py-2.5 px-3 font-medium whitespace-nowrap">{{zh ? '参考单价（积分）' : 'Unit Price (Credits)'}}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
@@ -256,7 +256,9 @@ export function ModelCapabilitiesTable({{ locale = 'zh' }}) {{
                 if (tab === 'video' && m.refVideos > 0) refs.push(zh ? `视 ≤ ${{m.refVideos}}` : `Vid ≤ ${{m.refVideos}}`);
                 if (tab === 'video' && m.refAudios > 0) refs.push(zh ? `音 ≤ ${{m.refAudios}}` : `Aud ≤ ${{m.refAudios}}`);
                 const refText = refs.length ? refs.join(' / ') : (zh ? '不支持' : 'None');
-                const priceText = zh ? m.price : m.price.replace('/次', '/task');
+                const priceText = zh
+                  ? m.price
+                  : m.price.replace('积分/次', 'credits/task').replace('积分/s', 'credits/s');
 
                 return (
                   <tr key={{m.id}} className="hover:bg-zinc-50/70 dark:hover:bg-zinc-900/40">
@@ -303,8 +305,8 @@ export function ModelCapabilitiesTable({{ locale = 'zh' }}) {{
 
       <div className="text-xs text-zinc-500 dark:text-zinc-400">
         {{zh
-          ? `数据来源：/v1/model/catalog（同步时间：${{CATALOG_UPDATED_AT}}）。点击模型 ID 可跳转至对应接口文档。`
-          : `Source: /v1/model/catalog (synced at ${{CATALOG_UPDATED_AT}}). Click any Model ID to open its API reference.`}}
+          ? `数据来源：/v1/model/catalog（同步时间：${{CATALOG_UPDATED_AT}}）。参考单价单位为平台「积分」（非人民币）；若账户配置了专属价格，实际扣费以接口返回的 cost 为准。点击模型 ID 可跳转至对应接口文档。`
+          : `Source: /v1/model/catalog (synced at ${{CATALOG_UPDATED_AT}}). Unit prices are in platform Credits (not CNY); actual billing follows the cost field returned by the API. Click any Model ID to open its API reference.`}}
       </div>
     </div>
   );
