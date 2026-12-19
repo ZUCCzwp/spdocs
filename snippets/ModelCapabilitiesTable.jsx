@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 
-export const CATALOG_UPDATED_AT = "2026-12-19 08:05 UTC";
+export const CATALOG_UPDATED_AT = "2026-12-19 13:50 UTC";
 export const CATALOG_MODELS = [
   {
     "id": "muse-video",
@@ -76,6 +76,83 @@ export const CATALOG_MODELS = [
     "refAudios": 5,
     "supportsFrames": true,
     "remark": "按秒；720p / 1080p；时长支持 5/6/7/8/9/10/15/20/30/40/50/60 秒（默认 10s）；文生 / 图≤20 视频≤5 音频≤5 / 首尾帧（互斥）"
+  },
+  {
+    "id": "seedance2.6-flash-ac",
+    "name": "Seedance 2.6 Flash按次",
+    "kind": "video",
+    "docPath": "api-reference/seedance/26/create-flash-ac",
+    "priceMode": "per_task",
+    "price": "22 积分/次",
+    "resolutions": [
+      "720p"
+    ],
+    "ratios": [
+      "16:9",
+      "9:16",
+      "4:3",
+      "3:4",
+      "1:1"
+    ],
+    "durationText": "4–30s",
+    "refImages": 10,
+    "refVideos": 0,
+    "refAudios": 5,
+    "supportsFrames": false,
+    "remark": "按次；固定720p, 10图5视5音频，支持4-30秒，原生过人脸，按次计费。"
+  },
+  {
+    "id": "seedance2.6",
+    "name": "Seedance 2.6",
+    "kind": "video",
+    "docPath": "api-reference/seedance/26/create",
+    "priceMode": "per_second",
+    "price": "3.76–43.33 积分/s",
+    "resolutions": [
+      "720p",
+      "1080p",
+      "4k"
+    ],
+    "ratios": [
+      "21:9",
+      "16:9",
+      "4:3",
+      "1:1",
+      "3:4",
+      "9:16"
+    ],
+    "durationText": "4–30s",
+    "refImages": 30,
+    "refVideos": 10,
+    "refAudios": 10,
+    "supportsFrames": true,
+    "remark": "按输出秒计费；720p/1080p/4k；时长 4–30s（带参考视频/edit 可传 -1）；图≤30 视频≤10 音频≤10（总数≤50）；支持首尾帧、reference、edit、extend"
+  },
+  {
+    "id": "seedance2.6-flash",
+    "name": "Seedance 2.6 Flash",
+    "kind": "video",
+    "docPath": "api-reference/seedance/26/create-flash",
+    "priceMode": "per_second",
+    "price": "0.87–7.66 积分/s",
+    "resolutions": [
+      "720p",
+      "1080p"
+    ],
+    "ratios": [
+      "21:9",
+      "16:9",
+      "4:3",
+      "1:1",
+      "3:4",
+      "9:16"
+    ],
+    "durationText": "4–30s",
+    "refImages": 10,
+    "refVideos": 5,
+    "refAudios": 5,
+    "supportsFrames": true,
+    "remark": "按输出秒计费；720p/1080p；时长 4–30s（带参考视频/edit 可传 -1）；图≤10 视频≤5 音频≤5（总数≤20）；支持首尾帧、reference、edit、extend"
   },
   {
     "id": "gpt-image-2-sync",
@@ -718,33 +795,6 @@ export const CATALOG_MODELS = [
     "remark": "按秒；480p/720p/1080p；时长 10–45 秒；文生 / 参考图≤50 / 参考视频≤1 / 参考音频≤10；支持首尾帧"
   },
   {
-    "id": "seedance2.6",
-    "name": "Seedance 2.6",
-    "kind": "video",
-    "docPath": "api-reference/seedance/26/create",
-    "priceMode": "per_second",
-    "price": "3.76–43.33 积分/s",
-    "resolutions": [
-      "720p",
-      "1080p",
-      "4k"
-    ],
-    "ratios": [
-      "21:9",
-      "16:9",
-      "4:3",
-      "1:1",
-      "3:4",
-      "9:16"
-    ],
-    "durationText": "4–30s",
-    "refImages": 30,
-    "refVideos": 10,
-    "refAudios": 10,
-    "supportsFrames": true,
-    "remark": "按输出秒计费；720p/1080p/4k；时长 4–30s（带参考视频/edit 可传 -1）；图≤30 视频≤10 音频≤10（总数≤50）；支持首尾帧、reference、edit、extend"
-  },
-  {
     "id": "pixverse-v7",
     "name": "PixVerse V7",
     "kind": "video",
@@ -770,32 +820,6 @@ export const CATALOG_MODELS = [
     "refAudios": 5,
     "supportsFrames": true,
     "remark": "按次；720p；时长 3–60 秒（默认 5）；文生 / 参考图≤30 / 参考视频≤0 / 参考音频≤5；支持首尾帧（与参考素材互斥）；默认开音效"
-  },
-  {
-    "id": "seedance2.6-flash",
-    "name": "Seedance 2.6 Flash",
-    "kind": "video",
-    "docPath": "api-reference/seedance/26/create-flash",
-    "priceMode": "per_second",
-    "price": "0.87–7.66 积分/s",
-    "resolutions": [
-      "720p",
-      "1080p"
-    ],
-    "ratios": [
-      "21:9",
-      "16:9",
-      "4:3",
-      "1:1",
-      "3:4",
-      "9:16"
-    ],
-    "durationText": "4–30s",
-    "refImages": 10,
-    "refVideos": 5,
-    "refAudios": 5,
-    "supportsFrames": true,
-    "remark": "按输出秒计费；720p/1080p；时长 4–30s（带参考视频/edit 可传 -1）；图≤10 视频≤5 音频≤5（总数≤20）；支持首尾帧、reference、edit、extend"
   },
   {
     "id": "midjourney-v9",
