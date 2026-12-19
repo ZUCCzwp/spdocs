@@ -3,7 +3,7 @@ title: 'Create Seedream 5.5 task'
 openapi: 'en/api-reference/specs/images-seedream-5.5.json POST /v1/images'
 description: 'Create an async Seedream 5.5 image task, for regular generation or layer decomposition.'
 ---
-
+import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
 ```bash curl
@@ -39,6 +39,9 @@ curl --request POST \
 ```
 
 </ResponseExample>
+
+<ModelLimitsCard model="seedream-5.5" locale="en" />
+
 
 Create an async Seedream 5.5 image task, for regular generation or **layer decomposition**. Poll with [Query image task](/en/api-reference/images/query). Regular tasks return the image in `data.result.image_url`. Layer tasks also return every layer in `data.result.image_urls`.
 

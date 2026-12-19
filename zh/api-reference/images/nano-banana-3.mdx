@@ -3,7 +3,7 @@ title: '创建 Nano Banana 3 任务'
 openapi: 'zh/api-reference/specs/images-nano-banana-3.json POST /v1/images'
 description: '创建 Nano Banana 3 异步生图任务，最高支持 8K 分辨率、最多 14 张参考图，以及透明图、图层拆分、SVG、视频参考生图等能力。'
 ---
-
+import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
 ```bash curl
@@ -39,6 +39,9 @@ curl --request POST \
 ```
 
 </ResponseExample>
+
+<ModelLimitsCard model="nano-banana-3" locale="zh" />
+
 
 创建 Nano Banana 3 异步生图任务，最高支持 **8K** 分辨率、最多 **14** 张参考图，以及**透明图**、**图层拆分**、**SVG**、**视频参考生图**等能力。成功后返回 `task_id`，请用 [查询图片任务](/zh/api-reference/images/query) 轮询。普通生图读取 `data.result.image_url`；多图交付同时读取 `data.result.image_urls`。
 

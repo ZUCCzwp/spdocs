@@ -3,7 +3,7 @@ title: 'Create Muse Video'
 openapi: 'en/api-reference/specs/muse-create.json POST /v1/videos'
 description: 'Create async Muse Video jobs via the shared POST /v1/videos endpoint.'
 ---
-
+import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
 ```bash curl
@@ -40,6 +40,9 @@ curl --request POST \
 ```
 
 </ResponseExample>
+
+<ModelLimitsCard model="muse-video" locale="en" />
+
 
 Create async **Muse Video** jobs via the shared `POST /v1/videos` endpoint. On success you get a `task_id`; poll with [Query video task](/en/api-reference/common/query) and read `result.video_url` when completed.
 

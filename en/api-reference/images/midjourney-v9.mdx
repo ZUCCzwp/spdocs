@@ -3,7 +3,7 @@ title: 'Create Midjourney v9 task'
 openapi: 'en/api-reference/specs/images-midjourney-v9.json POST /v1/images'
 description: 'Create an async Midjourney v9 image task.'
 ---
-
+import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
 ```bash curl
@@ -44,6 +44,9 @@ curl --request POST \
 ```
 
 </ResponseExample>
+
+<ModelLimitsCard model="midjourney-v9" locale="en" />
+
 
 Create an async Midjourney v9 image task. Poll with [Query image task](/en/api-reference/images/query).
 

@@ -3,7 +3,7 @@ title: 'Create a Seedance 2.5 video'
 openapi: 'en/api-reference/specs/seedance-25-create.json POST /v1/videos'
 description: 'Create a Seedance 2.5 video asynchronously.'
 ---
-
+import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
 ```bash curl
@@ -39,6 +39,9 @@ curl --request POST \
 ```
 
 </ResponseExample>
+
+<ModelLimitsCard model="seedance2.5" locale="en" />
+
 
 Create a **Seedance 2.5** video asynchronously. Use `POST /v1/videos` with a billing key: `seedance2.5`, `seedance2.5`, or `seedance2.5`. On success you get a `task_id`. Poll [Query video task](/en/api-reference/common/query) and read `result.video_url` when the task completes.
 

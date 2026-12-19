@@ -3,7 +3,7 @@ title: '创建 Seedance 2.6 Flash 视频'
 openapi: 'zh/api-reference/specs/seedance-26-create-flash.json POST /v1/videos'
 description: '创建 Seedance 2.6 Flash 视频任务，支持 720p / 1080p、4~30 秒直出、文生/首尾帧/视频参考/视频编辑/视频延长。'
 ---
-
+import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
 ```bash curl
@@ -40,6 +40,9 @@ curl --request POST \
 ```
 
 </ResponseExample>
+
+<ModelLimitsCard model="seedance2.6-flash" locale="zh" />
+
 
 创建 Seedance **2.6 Flash** 视频任务。路径为统一的 `POST /v1/videos`，`model` 设为 `seedance2.6-flash`（别名 `seedance-2.6-flash` / `sd2.6-flash` / `sdj-2.6-flash`）。完成后从 [查询视频任务](/zh/api-reference/common/query) 的 `result.video_url` 取片。
 

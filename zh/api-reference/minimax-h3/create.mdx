@@ -3,7 +3,7 @@ title: '创建 MiniMax H3 视频'
 openapi: 'zh/api-reference/specs/minimax-h3-create.json POST /v1/videos'
 description: '异步生成 MiniMax H3 系列视频。'
 ---
-
+import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
 ```bash curl
@@ -40,6 +40,9 @@ curl --request POST \
 ```
 
 </ResponseExample>
+
+<ModelLimitsCard models={["minimax-h3", "minimax-h3-max"]} locale="zh" />
+
 
 异步生成 **MiniMax H3** 系列视频。使用统一入口 `POST /v1/videos`，设置 `model` 为下列之一。成功返回 `task_id`，用 [查询视频任务](/zh/api-reference/common/query) 轮询，完成后从 `result.video_url` 取片。
 

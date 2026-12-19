@@ -3,7 +3,7 @@ title: 'Create Omni 1.2 video'
 openapi: 'en/api-reference/specs/gemini-omni-create-1.2.json POST /v1/videos'
 description: 'Create an async Omni 1.2 (omni-1.2) video task via the unified entry POST /v1/videos with model set to omni-1.2.'
 ---
-
+import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
 ```bash curl
@@ -39,6 +39,9 @@ curl --request POST \
 ```
 
 </ResponseExample>
+
+<ModelLimitsCard model="omni-1.2" locale="en" />
+
 
 Create an async **Omni 1.2** (`omni-1.2`) video task via the unified entry `POST /v1/videos` with `model` set to `omni-1.2`. Poll with [Query video task](/en/api-reference/common/query) and read `result.video_url` when completed.
 

@@ -3,7 +3,7 @@ title: 'Create HappyWan video'
 openapi: 'en/api-reference/specs/happywan-create.json POST /v1/videos'
 description: 'Create a HappyWan video via POST /v1/videos with model set to happywan.'
 ---
-
+import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
 ```bash curl
@@ -40,6 +40,9 @@ curl --request POST \
 ```
 
 </ResponseExample>
+
+<ModelLimitsCard model="happywan" locale="en" />
+
 
 Create a **HappyWan** video via `POST /v1/videos` with `model` set to `happywan`. Poll [Query video task](/en/api-reference/common/query) for `result.video_url`.
 

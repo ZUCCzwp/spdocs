@@ -3,7 +3,7 @@ title: '创建 Seedream 5.5 任务'
 openapi: 'zh/api-reference/specs/images-seedream-5.5.json POST /v1/images'
 description: '创建 Seedream 5.5 异步生图任务，支持普通生图和图层拆分。'
 ---
-
+import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
 ```bash curl
@@ -39,6 +39,9 @@ curl --request POST \
 ```
 
 </ResponseExample>
+
+<ModelLimitsCard model="seedream-5.5" locale="zh" />
+
 
 创建 Seedream 5.5 异步生图任务，支持普通生图和**图层拆分**。成功后返回 `task_id`，请用 [查询图片任务](/zh/api-reference/images/query) 轮询。普通生图读取 `data.result.image_url`，图层拆分同时读取 `data.result.image_urls`。
 

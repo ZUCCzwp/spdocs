@@ -3,7 +3,7 @@ title: 'Create GPT Image 2.6 Sunburst task'
 openapi: 'en/api-reference/specs/images-gpt-image-2.6-sunburst.json POST /v1/images'
 description: 'Create an async GPT Image 2.6 Sunburst task.'
 ---
-
+import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
 ```bash curl
@@ -42,6 +42,9 @@ curl --request POST \
 ```
 
 </ResponseExample>
+
+<ModelLimitsCard model="gpt-image-2.6-sunburst" locale="en" />
+
 
 Create an async GPT Image 2.6 Sunburst task. Poll with [Query image task](/en/api-reference/images/query) and read `result.image_url` when completed.
 

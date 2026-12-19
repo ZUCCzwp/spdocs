@@ -3,7 +3,7 @@ title: 'Create PixVerse V7 video'
 openapi: 'en/api-reference/specs/pixverse-create.json POST /v1/videos'
 description: 'Create a PixVerse V7 video via POST /v1/videos with model set to pixverse-v7.'
 ---
-
+import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
 ```bash curl
@@ -40,6 +40,9 @@ curl --request POST \
 ```
 
 </ResponseExample>
+
+<ModelLimitsCard model="pixverse-v7" locale="en" />
+
 
 Create a **PixVerse V7** video via `POST /v1/videos` with `model` set to `pixverse-v7`. Poll [Query video task](/en/api-reference/common/query) for `result.video_url`.
 

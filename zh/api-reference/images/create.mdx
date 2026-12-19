@@ -3,7 +3,7 @@ title: '创建 GPT Image 2 任务'
 openapi: 'zh/api-reference/specs/images-create.json POST /v1/images'
 description: '创建 GPT Image 2 异步生图任务。'
 ---
-
+import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
 ```bash curl
@@ -40,6 +40,9 @@ curl --request POST \
 ```
 
 </ResponseExample>
+
+<ModelLimitsCard models={["gpt-image-2", "gpt-image-2-sync"]} locale="zh" />
+
 
 创建 GPT Image 2 异步生图任务。成功后返回 `task_id`，请用 [查询图片任务](/zh/api-reference/images/query) 轮询，完成后从 `result.image_url` 取图。
 

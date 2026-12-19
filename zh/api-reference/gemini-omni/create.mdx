@@ -3,7 +3,7 @@ title: '创建 Omni 10s 视频'
 openapi: 'zh/api-reference/specs/gemini-omni-create.json POST /v1/videos'
 description: '创建 Omni 10s（omni）异步视频任务。'
 ---
-
+import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
 ```bash curl
@@ -38,6 +38,9 @@ curl --request POST \
 ```
 
 </ResponseExample>
+
+<ModelLimitsCard model="omni" locale="zh" />
+
 
 创建 **Omni 10s**（`omni`）异步视频任务。使用统一入口 `POST /v1/videos`，并设置 `model` 为 `omni`。成功后返回 `task_id`，用 [查询视频任务](/zh/api-reference/common/query) 轮询，完成后从 `result.video_url` 取片。
 

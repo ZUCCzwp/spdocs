@@ -3,7 +3,7 @@ title: 'Seedance 2.6 Flash'
 openapi: 'en/api-reference/specs/seedance-26-create-flash.json POST /v1/videos'
 description: 'Create a Seedance 2.6 Flash video via POST /v1/videos with 720p / 1080p, 4–30s, text/frames/reference/edit/extend modes.'
 ---
-
+import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
 ```bash curl
@@ -40,6 +40,9 @@ curl --request POST \
 ```
 
 </ResponseExample>
+
+<ModelLimitsCard model="seedance2.6-flash" locale="en" />
+
 
 Create a Seedance **2.6 Flash** video via `POST /v1/videos` with `model` set to `seedance2.6-flash` (aliases: `seedance-2.6-flash`, `sd2.6-flash`, `sdj-2.6-flash`). Poll [Query video task](/en/api-reference/common/query) for `result.video_url`.
 

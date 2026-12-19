@@ -3,7 +3,7 @@ title: 'Create Nano Banana 3 task'
 openapi: 'en/api-reference/specs/images-nano-banana-3.json POST /v1/images'
 description: 'Create an async Nano Banana 3 image task with up to 8K resolution, up to 14 reference images, transparent backgrounds, layer decomposition, SVG output, and video-to-image.'
 ---
-
+import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
 ```bash curl
@@ -39,6 +39,9 @@ curl --request POST \
 ```
 
 </ResponseExample>
+
+<ModelLimitsCard model="nano-banana-3" locale="en" />
+
 
 Create an async Nano Banana 3 image task with up to **8K** resolution, up to **14** reference images, **transparent backgrounds**, **layer decomposition**, **SVG** output, and **video-to-image**. Poll with [Query image task](/en/api-reference/images/query). Read `data.result.image_url` for standard generation, and `data.result.image_urls` when multiple images are delivered.
 

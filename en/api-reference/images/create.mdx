@@ -3,7 +3,7 @@ title: 'Create GPT Image 2 task'
 openapi: 'en/api-reference/specs/images-create.json POST /v1/images'
 description: 'Create an async GPT Image 2 task.'
 ---
-
+import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
 ```bash curl
@@ -40,6 +40,9 @@ curl --request POST \
 ```
 
 </ResponseExample>
+
+<ModelLimitsCard models={["gpt-image-2", "gpt-image-2-sync"]} locale="en" />
+
 
 Create an async GPT Image 2 task. Poll with [Query image task](/en/api-reference/images/query) and read `result.image_url` when completed.
 

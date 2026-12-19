@@ -3,7 +3,7 @@ title: '创建 Seedance 2.0 Mini 720p 视频'
 openapi: 'zh/api-reference/specs/seedance-20-create-mini-720p.json POST /v1/videos'
 description: '创建 Seedance 2.0 Mini 720p 视频任务。'
 ---
-
+import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
 ```bash curl
@@ -40,6 +40,9 @@ curl --request POST \
 ```
 
 </ResponseExample>
+
+<ModelLimitsCard model="seedance2.0-mini-ac" locale="zh" />
+
 
 创建 Seedance **2.0 Mini 720p** 视频任务。路径为统一的 `POST /v1/videos`，`model` 设为 `seedance2.0-mini-ac`。完成后从 [查询视频任务](/zh/api-reference/common/query) 的 `result.video_url` 取片。
 

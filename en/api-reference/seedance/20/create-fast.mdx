@@ -3,7 +3,7 @@ title: 'Seedance 2.0 Fast'
 openapi: 'en/api-reference/specs/seedance-20-create-fast.json POST /v1/videos'
 description: 'Create a Seedance 2.0 Fast video via POST /v1/videos with model set to seedance2.0-fast.'
 ---
-
+import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
 ```bash curl
@@ -40,6 +40,9 @@ curl --request POST \
 ```
 
 </ResponseExample>
+
+<ModelLimitsCard model="seedance2.0-fast" locale="en" />
+
 
 Create a Seedance **2.0 Fast** video via `POST /v1/videos` with `model` set to `seedance2.0-fast`. Poll [Query video task](/en/api-reference/common/query) for `result.video_url`.
 

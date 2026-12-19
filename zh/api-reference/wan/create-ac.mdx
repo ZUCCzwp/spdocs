@@ -3,7 +3,7 @@ title: '创建 Wan 3 按次视频'
 openapi: 'zh/api-reference/specs/wan-create-ac.json POST /v1/videos'
 description: '异步生成 Wan 3 按次视频。'
 ---
-
+import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
 ```bash curl
@@ -39,6 +39,9 @@ curl --request POST \
 ```
 
 </ResponseExample>
+
+<ModelLimitsCard model="wan3-ac" locale="zh" />
+
 
 异步生成 **Wan 3** 按次视频。使用统一入口 `POST /v1/videos`，按分辨率选择计费键 `wan3-ac`、`wan3-ac` 或 `wan3-ac`。成功返回 `task_id`，用 [查询视频任务](/zh/api-reference/common/query) 轮询，完成后从 `result.video_url` 取片。
 

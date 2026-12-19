@@ -3,7 +3,7 @@ title: 'Create a Wan 3 per-task video'
 openapi: 'en/api-reference/specs/wan-create-ac.json POST /v1/videos'
 description: 'Create a Wan 3 per-task video asynchronously.'
 ---
-
+import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
 ```bash curl
@@ -39,6 +39,9 @@ curl --request POST \
 ```
 
 </ResponseExample>
+
+<ModelLimitsCard model="wan3-ac" locale="en" />
+
 
 Create a **Wan 3** per-task video asynchronously. Use `POST /v1/videos` with a billing key: `wan3-ac`, `wan3-ac`, or `wan3-ac`. On success you get a `task_id`. Poll [Query video task](/en/api-reference/common/query) and read `result.video_url` when the task completes.
 

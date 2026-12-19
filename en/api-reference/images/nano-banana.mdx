@@ -3,7 +3,7 @@ title: 'Create Nano Banana task'
 openapi: 'en/api-reference/specs/images-nano-banana.json POST /v1/images'
 description: 'Create an async Nano Banana image task.'
 ---
-
+import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
 ```bash curl
@@ -39,6 +39,9 @@ curl --request POST \
 ```
 
 </ResponseExample>
+
+<ModelLimitsCard models={["nano-banana-2", "nano-banana-2.1", "nano-banana-pro"]} locale="en" />
+
 
 Create an async Nano Banana image task. Poll with [Query image task](/en/api-reference/images/query) and read `result.image_url` when completed.
 

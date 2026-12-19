@@ -3,7 +3,7 @@ title: 'Create Veo 3.1 video'
 openapi: 'en/api-reference/openapi.json POST /v1/veo/frames'
 description: 'Asynchronously generate Veo 3.1 videos.'
 ---
-
+import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
 ```bash curl
@@ -39,6 +39,9 @@ curl --request POST \
 ```
 
 </ResponseExample>
+
+<ModelLimitsCard models={["veo3.1-lite", "veo3.1-lite-hd"]} locale="en" />
+
 
 Asynchronously generate **Veo 3.1** videos. Prefer the dedicated endpoint `POST /v1/veo/frames`; you can also use the shared `POST /v1/videos` with the same `model` values. On success you get a `task_id`; poll [Query video task](/en/api-reference/common/query) and read `result.video_url` when completed.
 

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 
-export const CATALOG_UPDATED_AT = "2026-12-19 07:57 UTC";
+export const CATALOG_UPDATED_AT = "2026-12-19 08:05 UTC";
 export const CATALOG_MODELS = [
   {
     "id": "muse-video",
@@ -1015,6 +1015,71 @@ export function ModelCapabilitiesTable({ locale = 'zh' }) {
         {zh
           ? `数据来源：/v1/model/catalog（同步时间：${CATALOG_UPDATED_AT}）。参考单价单位为平台「积分」（非人民币）；若账户配置了专属价格，实际扣费以接口返回的 cost 为准。点击模型 ID 可跳转至对应接口文档。`
           : `Source: /v1/model/catalog (synced at ${CATALOG_UPDATED_AT}). Unit prices are in platform Credits (not CNY); actual billing follows the cost field returned by the API. Click any Model ID to open its API reference.`}
+      </div>
+    </div>
+  );
+}
+
+export function ModelLimitsCard({ model, models, locale = 'zh' }) {
+  const zh = locale !== 'en';
+  const wanted = useMemo(() => {
+    const list = Array.isArray(models) ? models : model ? [model] : [];
+    return list.map((s) => String(s).trim().toLowerCase()).filter(Boolean);
+  }, [model, models]);
+
+  const matched = useMemo(
+    () => CATALOG_MODELS.filter((m) => wanted.includes(m.id.toLowerCase())),
+    [wanted],
+  );
+
+  if (matched.length === 0) return null;
+  const isVideo = matched.some((m) => m.kind === 'video');
+
+  return (
+    <div className="my-4 rounded-xl border border-zinc-200 dark:border-zinc-800 overflow-hidden">
+      <div className="flex items-center justify-between px-3 py-2 bg-zinc-50 dark:bg-zinc-900/70 border-b border-zinc-200 dark:border-zinc-800 text-xs text-zinc-600 dark:text-zinc-400">
+        <span className="font-medium text-zinc-800 dark:text-zinc-200">
+          {zh ? '当前线上参数限制与参考单价（实时同步自 /v1/model/catalog）' : 'Live Parameter Limits & Unit Price (synced from /v1/model/catalog)'}
+        </span>
+        <span>{CATALOG_UPDATED_AT}</span>
+      </div>
+      <div className="overflow-x-auto">
+        <table className="w-full text-left text-xs border-collapse">
+          <thead className="bg-zinc-50/60 dark:bg-zinc-900/40 text-zinc-500 dark:text-zinc-400 border-b border-zinc-200 dark:border-zinc-800">
+            <tr>
+              <th className="py-2 px-3 font-medium whitespace-nowrap">{zh ? '模型 ID' : 'Model ID'}</th>
+              <th className="py-2 px-3 font-medium whitespace-nowrap">{zh ? '分辨率' : 'Resolution'}</th>
+              {isVideo && <th className="py-2 px-3 font-medium whitespace-nowrap">{zh ? '时长' : 'Duration'}</th>}
+              <th className="py-2 px-3 font-medium whitespace-nowrap">{zh ? '比例' : 'Ratios'}</th>
+              <th className="py-2 px-3 font-medium whitespace-nowrap">{zh ? '素材上限' : 'Ref Limits'}</th>
+              {isVideo && <th className="py-2 px-3 font-medium whitespace-nowrap">{zh ? '首尾帧' : 'Frames'}</th>}
+              <th className="py-2 px-3 font-medium whitespace-nowrap">{zh ? '参考单价（积分）' : 'Unit Price (Credits)'}</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
+            {matched.map((m) => {
+              const refs = [];
+              if (m.refImages > 0) refs.push(zh ? `图 ≤ ${m.refImages}` : `Img ≤ ${m.refImages}`);
+              if (m.kind === 'video' && m.refVideos > 0) refs.push(zh ? `视 ≤ ${m.refVideos}` : `Vid ≤ ${m.refVideos}`);
+              if (m.kind === 'video' && m.refAudios > 0) refs.push(zh ? `音 ≤ ${m.refAudios}` : `Aud ≤ ${m.refAudios}`);
+              const refText = refs.length ? refs.join(' / ') : (zh ? '不支持' : 'None');
+              const priceText = zh
+                ? m.price
+                : m.price.replace('积分/次', 'credits/task').replace('积分/s', 'credits/s');
+              return (
+                <tr key={m.id}>
+                  <td className="py-2 px-3 font-mono font-semibold text-zinc-900 dark:text-zinc-100 whitespace-nowrap">{m.id}</td>
+                  <td className="py-2 px-3 text-zinc-700 dark:text-zinc-300">{m.resolutions?.length ? m.resolutions.join(' / ') : '—'}</td>
+                  {isVideo && <td className="py-2 px-3 whitespace-nowrap text-zinc-700 dark:text-zinc-300">{m.durationText || '—'}</td>}
+                  <td className="py-2 px-3 text-zinc-700 dark:text-zinc-300">{m.ratios?.length ? m.ratios.join(' / ') : '—'}</td>
+                  <td className="py-2 px-3 whitespace-nowrap text-zinc-700 dark:text-zinc-300">{refText}</td>
+                  {isVideo && <td className="py-2 px-3 whitespace-nowrap text-zinc-700 dark:text-zinc-300">{m.supportsFrames ? (zh ? '支持' : 'Yes') : (zh ? '不支持' : 'No')}</td>}
+                  <td className="py-2 px-3 whitespace-nowrap font-mono text-zinc-700 dark:text-zinc-300">{priceText}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
       </div>
     </div>
   );

@@ -3,7 +3,7 @@ title: 'Create Muse Video 2'
 openapi: 'en/api-reference/specs/muse-create-v2.json POST /v1/videos'
 description: 'Create a Muse Video 2 video via POST /v1/videos with model set to muse-video-v2.'
 ---
-
+import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
 ```bash curl
@@ -40,6 +40,9 @@ curl --request POST \
 ```
 
 </ResponseExample>
+
+<ModelLimitsCard model="muse-video-v2" locale="en" />
+
 
 Create a **Muse Video 2** video via `POST /v1/videos` with `model` set to `muse-video-v2`. Poll [Query video task](/en/api-reference/common/query) for `result.video_url`.
 

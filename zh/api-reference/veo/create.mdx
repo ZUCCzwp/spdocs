@@ -3,7 +3,7 @@ title: '创建 Veo 3.1 视频'
 openapi: 'zh/api-reference/openapi.json POST /v1/veo/frames'
 description: '异步生成 Veo 3.1 系列视频。'
 ---
-
+import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
 ```bash curl
@@ -39,6 +39,9 @@ curl --request POST \
 ```
 
 </ResponseExample>
+
+<ModelLimitsCard models={["veo3.1-lite", "veo3.1-lite-hd"]} locale="zh" />
+
 
 异步生成 **Veo 3.1** 系列视频。推荐专用入口 `POST /v1/veo/frames`；也可使用统一入口 `POST /v1/videos` 并设置相同的 `model`。成功返回 `task_id`，用 [查询视频任务](/zh/api-reference/common/query) 轮询，完成后从 `result.video_url` 取片。
 
