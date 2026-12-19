@@ -1,14 +1,62 @@
 ---
 title: '模型能力总览'
-description: '按视频与图片分类列出所有上线模型的 ID、分辨率、时长、比例、素材上限及参考单价，支持搜索并跳转至对应接口文档。'
+description: 'AI Platform OpenAPI 默认入口：通用接入说明、快速入门/开发指南/错误码入口，以及全部视频与图片模型能力检索表。'
 mode: 'wide'
+icon: 'sparkles'
 ---
 
 import { ModelCapabilitiesTable } from '/snippets/ModelCapabilitiesTable.jsx';
 
-下表汇总了当前线上所有启用的 **视频模型**（统一 `POST /v1/videos`）与 **图片模型**（统一 `POST /v1/images`），数据自动同步自 `GET /v1/model/catalog`。
+欢迎使用 **AI Platform OpenAPI**。你可以通过统一的异步接口创建图片（`POST /v1/images`）与视频（`POST /v1/videos`）任务，再用 `task_id` 轮询结果。
 
-- 支持按 **模型 ID、名称、分辨率、比例或说明** 实时搜索。
-- 点击任意 **模型 ID** 即可跳转到该模型的详细接口文档。
+## 常用入口
+
+<CardGroup cols={3}>
+  <Card title="快速入门指南" icon="rocket" href="/zh/index">
+    获取 API Key、充值与 4 步完成首次图片/视频调用。
+  </Card>
+  <Card title="开发指南" icon="code" href="/zh/development">
+    鉴权、幂等重试（Idempotency-Key）、轮询策略与最佳实践。
+  </Card>
+  <Card title="常见错误码" icon="triangle-exclamation" href="/zh/api-reference/common/errors">
+    HTTP 状态码、JSON 业务 code、`409` 幂等冲突与排查说明。
+  </Card>
+</CardGroup>
+
+<CardGroup cols={3}>
+  <Card title="文件上传与任务查询" icon="folder-open" href="/zh/api-reference/common/files-upload">
+    上传参考素材（`POST /v1/files`），查询 [视频任务](/zh/api-reference/common/query) 与 [图片任务](/zh/api-reference/images/query)。
+  </Card>
+  <Card title="模型目录与智能排队" icon="list" href="/zh/api-reference/common/model-catalog">
+    实时拉取模型列表（`GET /v1/model/catalog`），了解 [智能排队](/zh/api-reference/common/smart-queue)。
+  </Card>
+  <Card title="余额与额度查询" icon="wallet" href="/zh/api-reference/common/user-balance">
+    查询 [用户余额](/zh/api-reference/common/user-balance)、[Key 额度](/zh/api-reference/common/key-balance) 与 [余额预警](/zh/api-reference/common/balance-webhook)。
+  </Card>
+</CardGroup>
+
+## API 基础地址与通用接口
+
+OpenAPI 与控制台**同源**，基础地址（不含路径）为：
+
+```text
+https://sigrunai.com
+```
+
+所有接口路径均以 `/v1` 开头，鉴权方式为 `Authorization: Bearer <API Key>`。
+
+| 能力 | 方法与路径 | 说明 |
+| --- | --- | --- |
+| 创建视频任务 | `POST /v1/videos` | 统一视频生成入口，通过 `model` 指定模型 |
+| 查询视频任务 | `GET /v1/videos/{task_id}` | 轮询任务状态与成片 `result.video_url` |
+| 创建图片任务 | `POST /v1/images` | 统一图片生成入口，通过 `model` 指定模型 |
+| 查询图片任务 | `GET /v1/images/{task_id}` | 轮询任务状态与成图 `result.image_url` |
+| 上传文件 | `POST /v1/files` | 上传参考图/视频/音频获取公网 URL |
+| 模型目录（无需 Key） | `GET /v1/model/catalog` | 获取当前启用模型、能力限制与默认单价 |
+| 查询用户余额 / Key 额度 | `GET /v1/user/balance` · `GET /v1/key/balance` | 查询账户可用余额与当前 Key 额度 |
+
+## 模型能力与限制总览
+
+按 **视频模型** 与 **图片模型** 分类展示，支持实时搜索；点击任意 **模型 ID** 即可跳转到该模型的详细接口文档。
 
 <ModelCapabilitiesTable locale="zh" />

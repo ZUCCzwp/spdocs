@@ -23,6 +23,7 @@
               {
                 "group": "Getting started",
                 "pages": [
+                  "en/api-reference/common/models",
                   "en/index",
                   "en/development",
                   "en/api-reference/common/errors"
@@ -53,7 +54,6 @@
               {
                 "group": "Common",
                 "pages": [
-                  "en/api-reference/common/models",
                   "en/api-reference/common/model-catalog",
                   "en/api-reference/common/files-upload",
                   "en/api-reference/common/query",
@@ -235,6 +235,7 @@
               {
                 "group": "开始使用",
                 "pages": [
+                  "zh/api-reference/common/models",
                   "zh/index",
                   "zh/development",
                   "zh/api-reference/common/errors"
@@ -265,7 +266,6 @@
               {
                 "group": "通用",
                 "pages": [
-                  "zh/api-reference/common/models",
                   "zh/api-reference/common/model-catalog",
                   "zh/api-reference/common/files-upload",
                   "zh/api-reference/common/query",

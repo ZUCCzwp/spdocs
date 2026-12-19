@@ -1,14 +1,62 @@
 ---
 title: 'Model Capabilities'
-description: 'Searchable overview of all active video and image models, their parameter limits, unit prices, and direct links to each API reference.'
+description: 'AI Platform OpenAPI default entry: general overview, quickstart, development guide, error codes, and searchable video/image model capability matrix.'
 mode: 'wide'
+icon: 'sparkles'
 ---
 
 import { ModelCapabilitiesTable } from '/snippets/ModelCapabilitiesTable.jsx';
 
-This table lists all currently active **Video Models** (`POST /v1/videos`) and **Image Models** (`POST /v1/images`), synced from `GET /v1/model/catalog`.
+Welcome to **AI Platform OpenAPI**. Create image (`POST /v1/images`) and video (`POST /v1/videos`) tasks through unified async endpoints, then poll with `task_id` until completion.
 
-- Filter in real time by **Model ID, display name, resolution, ratio, or notes**.
-- Click any **Model ID** to jump directly to its API reference page.
+## Quick Links
+
+<CardGroup cols={3}>
+  <Card title="Quickstart Guide" icon="rocket" href="/en/index">
+    Get your API Key, top up, and make your first API call in 4 steps.
+  </Card>
+  <Card title="Development Guide" icon="code" href="/en/development">
+    Authentication, Idempotency-Key retries, polling strategy, and best practices.
+  </Card>
+  <Card title="Error Codes" icon="triangle-exclamation" href="/en/api-reference/common/errors">
+    HTTP status codes, JSON business codes, `409` conflicts, and troubleshooting.
+  </Card>
+</CardGroup>
+
+<CardGroup cols={3}>
+  <Card title="File Upload & Task Query" icon="folder-open" href="/en/api-reference/common/files-upload">
+    Upload reference media (`POST /v1/files`), poll [Video Tasks](/en/api-reference/common/query) and [Image Tasks](/en/api-reference/images/query).
+  </Card>
+  <Card title="Model Catalog & Smart Queue" icon="list" href="/en/api-reference/common/model-catalog">
+    Fetch active models (`GET /v1/model/catalog`) and configure [Smart Queue](/en/api-reference/common/smart-queue).
+  </Card>
+  <Card title="Balance & Quota" icon="wallet" href="/en/api-reference/common/user-balance">
+    Check [User Balance](/en/api-reference/common/user-balance), [Key Quota](/en/api-reference/common/key-balance), and [Balance Webhooks](/en/api-reference/common/balance-webhook).
+  </Card>
+</CardGroup>
+
+## Base URL & Common Endpoints
+
+OpenAPI shares the **same origin** as the console (without path):
+
+```text
+https://sigrunai.com
+```
+
+All endpoints start with `/v1` and authenticate via `Authorization: Bearer <API Key>`.
+
+| Capability | Method & Path | Notes |
+| --- | --- | --- |
+| Create video task | `POST /v1/videos` | Unified video generation endpoint; pick model via `model` |
+| Query video task | `GET /v1/videos/{task_id}` | Poll task status and `result.video_url` |
+| Create image task | `POST /v1/images` | Unified image generation endpoint; pick model via `model` |
+| Query image task | `GET /v1/images/{task_id}` | Poll task status and `result.image_url` |
+| Upload file | `POST /v1/files` | Upload reference images/videos/audios for public URLs |
+| Model catalog (no key) | `GET /v1/model/catalog` | Fetch active models, capability limits, and default unit prices |
+| Balance & Key quota | `GET /v1/user/balance` · `GET /v1/key/balance` | Check available balance and API key quota |
+
+## Model Capabilities & Limits
+
+Separated into **Video Models** and **Image Models** with real-time search. Click any **Model ID** to jump directly to its API reference.
 
 <ModelCapabilitiesTable locale="en" />
