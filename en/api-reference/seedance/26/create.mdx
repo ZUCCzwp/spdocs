@@ -1,0 +1,122 @@
+---
+title: 'Seedance 2.6'
+openapi: 'en/api-reference/specs/seedance-26-create.json POST /v1/videos'
+description: 'Create a Seedance 2.6 video via POST /v1/videos with 720p / 1080p / 4k, 4–30s, text/frames/reference/edit/extend modes.'
+---
+
+<RequestExample>
+
+```bash curl
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "seedance2.6",
+    "prompt": "A white paper plane gliding smoothly across a blue sky, tracking shot, soft sunlight",
+    "duration": 5,
+    "aspect_ratio": "16:9",
+    "resolution": "720p"
+  }'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "code": 20000,
+  "msg": "submitted",
+  "data": {
+    "task_id": "video_xxxxxxxx",
+    "status": "queued",
+    "progress": 0,
+    "model": "seedance2.6",
+    "cost": 18.8,
+    "result": {}
+  }
+}
+```
+
+</ResponseExample>
+
+Create a Seedance **2.6** video via `POST /v1/videos` with `model` set to `seedance2.6` (aliases: `seedance-2.6`, `sd2.6`, `sdj-2.6`). Poll [Query video task](/en/api-reference/common/query) for `result.video_url`.
+
+Billing is `per_second` (**output seconds only** — reference video duration is not billed, only selects the reference-video price tier per `resolution`). Check live unit prices in the [model catalog](/en/api-reference/common/model-catalog) and the `cost` field on create:
+
+- Fixed `duration` (4–30): pre-charged by requested seconds (unit price × `duration`).
+- `duration: -1` (with reference video or `edit` mode): pre-holds **30** seconds on submit; settles to **actual output seconds** upon completion (excess refunded; full refund on failure).
+
+## Models
+
+| `model` | Billing | Duration | Resolution |
+| --- | --- | --- | --- |
+| `seedance2.6` | `per_second` (output seconds only) | **4–30**s (`-1` supported with ref video / `edit`) | `720p` / `1080p` / `4k` (default `720p`) |
+
+Supports text-to-video, first/last frames (`first_image` / `last_image`), `reference`, `edit`, and `extend`. First/last frames and reference media are mutually exclusive.
+
+## Modes & `omni_reference_task_type`
+
+| Mode | `omni_reference_task_type` | Notes |
+| --- | --- | --- |
+| Text-to-video | omit | Pass `prompt` only |
+| First / first-last frame | omit | Pass `first_image` (optionally `last_image`); cannot mix with reference media |
+| Reference | `"reference"` (auto-triggered if omitted) | Pass at least 1 item in `images` / `videos` / `audios`; reference videos as `@video1`, `@video2` in `prompt` |
+| Video edit | `"edit"` | Pass at least 1 `videos` item; `duration` can be `4–30` or `-1` to match source duration |
+| Video extend | `"extend"` | Place source video first in `videos`; `duration` is **extension seconds** (`4–30`, `-1` not supported) |
+
+## Request fields
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | `seedance2.6` |
+| `prompt` | string | conditional | Generation prompt, max **15,000** chars (`prompt` or media required) |
+| `omni_reference_task_type` | string | no | `auto` / `reference` / `edit` / `extend` |
+| `duration` / `seconds` | int \| string | no | **4–30**; default `5`; `-1` supported with reference video or `edit` |
+| `aspect_ratio` / `ratio` | string | no | `21:9` / `16:9` / `4:3` / `1:1` / `3:4` / `9:16`; default `16:9` (`adaptive` unsupported) |
+| `resolution` | string | no | `720p` / `1080p` / `4k`; default `720p` |
+| `first_image` | string | no | First-frame image URL; mutually exclusive with reference media |
+| `last_image` | string | no | Last-frame image URL; requires `first_image` |
+| `images` / `reference_images` | string[] | no | Reference images, max **30** |
+| `videos` / `reference_videos` | string[] | no | Reference videos, max **10** (MP4/MOV, ≤ 200 MB each) |
+| `audios` / `reference_audios` | string[] | no | Reference audios, max **10** (combined total ≤ **50**) |
+| `smart_queue` | bool | no | Default `false`. See [Smart queue](/en/api-reference/common/smart-queue) |
+
+## Examples
+
+### Video edit (`edit` with `duration: -1`)
+
+```bash
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "seedance2.6",
+    "omni_reference_task_type": "edit",
+    "prompt": "Keep subject motion and camera movement, replace sunny background with rainy cyberpunk neon street",
+    "videos": ["https://example.com/source.mp4"],
+    "duration": -1,
+    "aspect_ratio": "16:9",
+    "resolution": "720p"
+  }'
+```
+
+### Video extend (`extend`)
+
+```bash
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "seedance2.6",
+    "omni_reference_task_type": "extend",
+    "prompt": "The paper plane keeps gliding forward as the camera follows it through clouds",
+    "videos": ["https://example.com/flight.mp4"],
+    "duration": 4,
+    "aspect_ratio": "16:9",
+    "resolution": "720p"
+  }'
+```

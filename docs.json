@@ -214,6 +214,8 @@
               {
                 "group": "Seedance 2.6",
                 "pages": [
+                  "en/api-reference/seedance/26/create",
+                  "en/api-reference/seedance/26/create-flash",
                   "en/api-reference/seedance/26/create-ac",
                   "en/api-reference/seedance/26/create-flash-ac"
                 ]
@@ -423,6 +425,8 @@
               {
                 "group": "Seedance 2.6",
                 "pages": [
+                  "zh/api-reference/seedance/26/create",
+                  "zh/api-reference/seedance/26/create-flash",
                   "zh/api-reference/seedance/26/create-ac",
                   "zh/api-reference/seedance/26/create-flash-ac"
                 ]
