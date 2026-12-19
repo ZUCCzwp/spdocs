@@ -1,0 +1,14 @@
+---
+title: 'Model Capabilities'
+description: 'Searchable overview of all active video and image models, their parameter limits, unit prices, and direct links to each API reference.'
+mode: 'wide'
+---
+
+import { ModelCapabilitiesTable } from '/snippets/ModelCapabilitiesTable.jsx';
+
+This table lists all currently active **Video Models** (`POST /v1/videos`) and **Image Models** (`POST /v1/images`), synced from `GET /v1/model/catalog`.
+
+- Filter in real time by **Model ID, display name, resolution, ratio, or notes**.
+- Click any **Model ID** to jump directly to its API reference page.
+
+<ModelCapabilitiesTable locale="en" />

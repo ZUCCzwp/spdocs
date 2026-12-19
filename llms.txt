@@ -10,6 +10,7 @@ Auth: Authorization: Bearer <API Key>
 - [Development](/zh/development.mdx): 异步创建可带 `Idempotency-Key` 幂等重试，每个响应带 `X-Request-Id`
 - [Error codes](/zh/api-reference/common/errors.mdx): HTTP status, JSON `code`, `409` 幂等冲突说明与 curl 示例
 - [Introduction](/zh/api-reference/introduction.mdx)
+- [模型能力总览](/zh/api-reference/common/models.mdx): 所有视频与图片模型的能力限制总览（支持搜索与跳转）
 - [Model catalog](/zh/api-reference/common/model-catalog.mdx): GET /v1/model/catalog
 - [Upload file](/zh/api-reference/common/files-upload.mdx): POST /v1/files
 - [User balance](/zh/api-reference/common/user-balance.mdx): GET /v1/user/balance
@@ -46,6 +47,7 @@ Auth: Authorization: Bearer <API Key>
 - [Development](/en/development.mdx): Async creates accept `Idempotency-Key` for safe retries; responses include `X-Request-Id`
 - [Error codes](/en/api-reference/common/errors.mdx): HTTP status, JSON `code`, `409` idempotency conflicts, and curl examples
 - [Introduction](/en/api-reference/introduction.mdx)
+- [Model Capabilities](/en/api-reference/common/models.mdx): Searchable capability matrix for all video and image models
 - [Model catalog](/en/api-reference/common/model-catalog.mdx)
 - [Upload file](/en/api-reference/common/files-upload.mdx)
 - [User balance](/en/api-reference/common/user-balance.mdx): GET /v1/user/balance

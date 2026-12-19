@@ -1,0 +1,14 @@
+---
+title: '模型能力总览'
+description: '按视频与图片分类列出所有上线模型的 ID、分辨率、时长、比例、素材上限及参考单价，支持搜索并跳转至对应接口文档。'
+mode: 'wide'
+---
+
+import { ModelCapabilitiesTable } from '/snippets/ModelCapabilitiesTable.jsx';
+
+下表汇总了当前线上所有启用的 **视频模型**（统一 `POST /v1/videos`）与 **图片模型**（统一 `POST /v1/images`），数据自动同步自 `GET /v1/model/catalog`。
+
+- 支持按 **模型 ID、名称、分辨率、比例或说明** 实时搜索。
+- 点击任意 **模型 ID** 即可跳转到该模型的详细接口文档。
+
+<ModelCapabilitiesTable locale="zh" />
