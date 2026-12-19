@@ -1,7 +1,7 @@
 ---
-title: '创建 Seedance 2.5 Flash AC 视频'
+title: '创建 Seedance 2.5 Flash 按次 视频'
 openapi: 'zh/api-reference/specs/seedance-25-create-flash-ac.json POST /v1/videos'
-description: '创建 Seedance 2.5 Flash AC 视频任务。'
+description: '创建 Seedance 2.5 Flash 按次 视频任务。'
 ---
 import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
@@ -44,7 +44,7 @@ curl --request POST \
 <ModelLimitsCard model="seedance2.5-flash-ac" locale="zh" />
 
 
-创建 Seedance **2.5 Flash AC** 视频任务。路径为统一的 `POST /v1/videos`，`model` 设为 `seedance2.5-flash-ac`。完成后从 [查询视频任务](/zh/api-reference/common/query) 的 `result.video_url` 取片。
+创建 Seedance **2.5 Flash 按次** 视频任务。路径为统一的 `POST /v1/videos`，`model` 设为 `seedance2.5-flash-ac`。完成后从 [查询视频任务](/zh/api-reference/common/query) 的 `result.video_url` 取片。
 
 固定 720p，按次计费（时长只影响成片秒数，不参与乘价）。必须上传至少一张参考图，不支持纯文生与参考视频。
 

@@ -1,7 +1,7 @@
 ---
-title: 'Seedance 2.5 720p AC'
+title: 'Seedance 2.5 720p Per-Task'
 openapi: 'en/api-reference/specs/seedance-25-create-720p-ac.json POST /v1/videos'
-description: 'Create a Seedance 2.5 720p AC video via POST /v1/videos with model set to seedance2.5-ac.'
+description: 'Create a Seedance 2.5 720p Per-Task video via POST /v1/videos with model set to seedance2.5-ac.'
 ---
 import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
@@ -44,7 +44,7 @@ curl --request POST \
 <ModelLimitsCard model="seedance2.5-ac" locale="en" />
 
 
-Create a Seedance **2.5 720p AC** video via `POST /v1/videos` with `model` set to `seedance2.5-ac`. Poll [Query video task](/en/api-reference/common/query) for `result.video_url`.
+Create a Seedance **2.5 720p Per-Task** video via `POST /v1/videos` with `model` set to `seedance2.5-ac`. Poll [Query video task](/en/api-reference/common/query) for `result.video_url`.
 
 Fixed 720p. Billed **per task** (`duration` only controls clip length, not the price multiplier).
 

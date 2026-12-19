@@ -1,7 +1,7 @@
 ---
-title: '创建 Seedance 2.0 AC 视频'
+title: '创建 Seedance 2.0 按次 视频'
 openapi: 'zh/api-reference/specs/seedance-20-create-ac.json POST /v1/videos'
-description: '创建 Seedance 2.0 AC 视频任务。'
+description: '创建 Seedance 2.0 按次 视频任务。'
 ---
 
 <RequestExample>
@@ -41,7 +41,7 @@ curl --request POST \
 
 </ResponseExample>
 
-创建 Seedance **2.0 AC** 视频任务。路径为统一的 `POST /v1/videos`，按分辨率选择 `sd2-480p-ac` 或 `sd2-720p-ac`。完成后从 [查询视频任务](/zh/api-reference/common/query) 的 `result.video_url` 取片。
+创建 Seedance **2.0 按次** 视频任务。路径为统一的 `POST /v1/videos`，按分辨率选择 `sd2-480p-ac` 或 `sd2-720p-ac`。完成后从 [查询视频任务](/zh/api-reference/common/query) 的 `result.video_url` 取片。
 
 按次计费（时长只影响成片秒数，不参与乘价）。
 

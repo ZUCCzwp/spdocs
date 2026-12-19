@@ -1,7 +1,7 @@
 ---
-title: '创建 Seedance 2.6 Flash AC 视频'
+title: '创建 Seedance 2.6 Flash 按次 视频'
 openapi: 'zh/api-reference/specs/seedance-26-create-flash-ac.json POST /v1/videos'
-description: '创建 Seedance 2.6 Flash AC 视频任务。'
+description: '创建 Seedance 2.6 Flash 按次 视频任务。'
 ---
 
 <RequestExample>
@@ -41,7 +41,7 @@ curl --request POST \
 
 </ResponseExample>
 
-创建 Seedance **2.6 Flash AC** 视频任务。路径为统一的 `POST /v1/videos`，`model` 设为 `seedance2.6-flash-ac`。完成后从 [查询视频任务](/zh/api-reference/common/query) 的 `result.video_url` 取片。
+创建 Seedance **2.6 Flash 按次** 视频任务。路径为统一的 `POST /v1/videos`，`model` 设为 `seedance2.6-flash-ac`。完成后从 [查询视频任务](/zh/api-reference/common/query) 的 `result.video_url` 取片。
 
 计费方式为 `per_second`（按秒），按 `resolution` 分档计价。实际单价以 [模型目录](/zh/api-reference/common/model-catalog) 与创建响应中的 `cost` 为准。
 

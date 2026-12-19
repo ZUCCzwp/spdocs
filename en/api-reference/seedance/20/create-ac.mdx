@@ -1,7 +1,7 @@
 ---
-title: 'Seedance 2.0 AC'
+title: 'Seedance 2.0 Per-Task'
 openapi: 'en/api-reference/specs/seedance-20-create-ac.json POST /v1/videos'
-description: 'Create a Seedance 2.0 AC video via POST /v1/videos with model set to sd2-480p-ac or sd2-720p-ac.'
+description: 'Create a Seedance 2.0 Per-Task video via POST /v1/videos with model set to sd2-480p-ac or sd2-720p-ac.'
 ---
 
 <RequestExample>
@@ -41,7 +41,7 @@ curl --request POST \
 
 </ResponseExample>
 
-Create a Seedance **2.0 AC** video via `POST /v1/videos` with `model` set to `sd2-480p-ac` or `sd2-720p-ac`. Poll [Query video task](/en/api-reference/common/query) for `result.video_url`.
+Create a Seedance **2.0 Per-Task** video via `POST /v1/videos` with `model` set to `sd2-480p-ac` or `sd2-720p-ac`. Poll [Query video task](/en/api-reference/common/query) for `result.video_url`.
 
 Billed per task (duration only controls clip length, not price).
 

@@ -1,7 +1,7 @@
 ---
-title: 'Seedance 2.6 Flash AC'
+title: 'Seedance 2.6 Flash Per-Task'
 openapi: 'en/api-reference/specs/seedance-26-create-flash-ac.json POST /v1/videos'
-description: 'Create a Seedance 2.6 Flash AC video via POST /v1/videos with model set to seedance2.6-flash-ac.'
+description: 'Create a Seedance 2.6 Flash Per-Task video via POST /v1/videos with model set to seedance2.6-flash-ac.'
 ---
 
 <RequestExample>
@@ -41,7 +41,7 @@ curl --request POST \
 
 </ResponseExample>
 
-Create a Seedance **2.6 Flash AC** video via `POST /v1/videos` with `model` set to `seedance2.6-flash-ac`. Poll [Query video task](/en/api-reference/common/query) for `result.video_url`.
+Create a Seedance **2.6 Flash Per-Task** video via `POST /v1/videos` with `model` set to `seedance2.6-flash-ac`. Poll [Query video task](/en/api-reference/common/query) for `result.video_url`.
 
 Billing is `per_second`, priced per `resolution` tier. Check the live unit price in the [model catalog](/en/api-reference/common/model-catalog) and the `cost` field on create.
 
