@@ -1,6 +1,6 @@
 ---
 title: '模型能力总览'
-description: 'AI Platform OpenAPI 默认入口：通用接入说明、快速入门/开发指南/错误码入口，以及全部视频与图片模型能力检索表。'
+description: 'AI Platform OpenAPI 默认入口：通用接入说明、全部视频与图片模型能力检索表，以及快速入门/开发指南/错误码入口。'
 mode: 'wide'
 icon: 'sparkles'
 ---
@@ -8,32 +8,6 @@ icon: 'sparkles'
 import { ModelCapabilitiesTable } from '/snippets/ModelCapabilitiesTable.jsx';
 
 欢迎使用 **AI Platform OpenAPI**。你可以通过统一的异步接口创建图片（`POST /v1/images`）与视频（`POST /v1/videos`）任务，再用 `task_id` 轮询结果。
-
-## 常用入口
-
-<CardGroup cols={3}>
-  <Card title="快速入门指南" icon="rocket" href="/zh/index">
-    获取 API Key、充值与 4 步完成首次图片/视频调用。
-  </Card>
-  <Card title="开发指南" icon="code" href="/zh/development">
-    鉴权、幂等重试（Idempotency-Key）、轮询策略与最佳实践。
-  </Card>
-  <Card title="常见错误码" icon="triangle-exclamation" href="/zh/api-reference/common/errors">
-    HTTP 状态码、JSON 业务 code、`409` 幂等冲突与排查说明。
-  </Card>
-</CardGroup>
-
-<CardGroup cols={3}>
-  <Card title="文件上传与任务查询" icon="folder-open" href="/zh/api-reference/common/files-upload">
-    上传参考素材（`POST /v1/files`），查询 [视频任务](/zh/api-reference/common/query) 与 [图片任务](/zh/api-reference/images/query)。
-  </Card>
-  <Card title="模型目录与智能排队" icon="list" href="/zh/api-reference/common/model-catalog">
-    实时拉取模型列表（`GET /v1/model/catalog`），了解 [智能排队](/zh/api-reference/common/smart-queue)。
-  </Card>
-  <Card title="余额与额度查询" icon="wallet" href="/zh/api-reference/common/user-balance">
-    查询 [用户余额](/zh/api-reference/common/user-balance)、[Key 额度](/zh/api-reference/common/key-balance) 与 [余额预警](/zh/api-reference/common/balance-webhook)。
-  </Card>
-</CardGroup>
 
 ## API 基础地址与通用接口
 
@@ -60,3 +34,29 @@ https://sigrunai.com
 按 **视频模型** 与 **图片模型** 分类展示，支持实时搜索；点击任意 **模型 ID** 即可跳转到该模型的详细接口文档。
 
 <ModelCapabilitiesTable locale="zh" />
+
+## 常用入口
+
+<CardGroup cols={3}>
+  <Card title="快速入门指南" icon="rocket" href="/zh/index">
+    获取 API Key、充值与 4 步完成首次图片/视频调用。
+  </Card>
+  <Card title="开发指南" icon="code" href="/zh/development">
+    鉴权、幂等重试（Idempotency-Key）、轮询策略与最佳实践。
+  </Card>
+  <Card title="常见错误码" icon="triangle-exclamation" href="/zh/api-reference/common/errors">
+    HTTP 状态码、JSON 业务 code、`409` 幂等冲突与排查说明。
+  </Card>
+</CardGroup>
+
+<CardGroup cols={3}>
+  <Card title="文件上传与任务查询" icon="folder-open" href="/zh/api-reference/common/files-upload">
+    上传参考素材（`POST /v1/files`），查询 [视频任务](/zh/api-reference/common/query) 与 [图片任务](/zh/api-reference/images/query)。
+  </Card>
+  <Card title="模型目录与智能排队" icon="list" href="/zh/api-reference/common/model-catalog">
+    实时拉取模型列表（`GET /v1/model/catalog`），了解 [智能排队](/zh/api-reference/common/smart-queue)。
+  </Card>
+  <Card title="余额与额度查询" icon="wallet" href="/zh/api-reference/common/user-balance">
+    查询 [用户余额](/zh/api-reference/common/user-balance)、[Key 额度](/zh/api-reference/common/key-balance) 与 [余额预警](/zh/api-reference/common/balance-webhook)。
+  </Card>
+</CardGroup>
