@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 
-export const CATALOG_UPDATED_AT = "2026-12-19 13:50 UTC";
+export const CATALOG_UPDATED_AT = "2026-12-20 16:49 UTC";
 export const CATALOG_MODELS = [
   {
     "id": "muse-video",
@@ -668,6 +668,31 @@ export const CATALOG_MODELS = [
     "refAudios": 0,
     "supportsFrames": false,
     "remark": "按次；每次 1 张；文生 / 参考图最多 10 张；比例可省略"
+  },
+  {
+    "id": "sd2-720p-dl",
+    "name": "Seedance 2.0 DL",
+    "kind": "video",
+    "docPath": "api-reference/common/model-catalog",
+    "priceMode": "per_task",
+    "price": "10 积分/次",
+    "resolutions": [
+      "720p"
+    ],
+    "ratios": [
+      "21:9",
+      "16:9",
+      "4:3",
+      "1:1",
+      "3:4",
+      "9:16"
+    ],
+    "durationText": "4–15s",
+    "refImages": 9,
+    "refVideos": 0,
+    "refAudios": 0,
+    "supportsFrames": false,
+    "remark": "固定 720p；时长固定 15s；文生 / 参考图≤10；按次计费"
   },
   {
     "id": "seedance2.5",
