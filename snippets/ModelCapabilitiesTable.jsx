@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 
-export const CATALOG_UPDATED_AT = "2026-12-21 06:52 UTC";
+export const CATALOG_UPDATED_AT = "2026-12-21 16:37 UTC";
 export const CATALOG_MODELS = [
   {
     "id": "muse-video",
@@ -456,6 +456,34 @@ export const CATALOG_MODELS = [
     "remark": "异步，按张计费"
   },
   {
+    "id": "happywan",
+    "name": "HappyWan",
+    "kind": "video",
+    "docPath": "api-reference/happywan/create",
+    "priceMode": "per_second",
+    "price": "0.9–2.2 积分/s",
+    "resolutions": [
+      "480p",
+      "720p",
+      "1080p"
+    ],
+    "ratios": [
+      "16:9",
+      "9:16",
+      "4:3",
+      "3:4",
+      "1:1",
+      "21:9",
+      "adaptive"
+    ],
+    "durationText": "10–45s",
+    "refImages": 50,
+    "refVideos": 1,
+    "refAudios": 10,
+    "supportsFrames": true,
+    "remark": "按秒；480p/720p/1080p；时长 10–45 秒；文生 / 参考图≤50 / 参考视频≤1 / 参考音频≤10；支持首尾帧"
+  },
+  {
     "id": "nano-banana-2.1",
     "name": "Nano Banana 2.1",
     "kind": "image",
@@ -567,7 +595,7 @@ export const CATALOG_MODELS = [
     "kind": "image",
     "docPath": "api-reference/images/nano-banana-3",
     "priceMode": "per_task",
-    "price": "0.6–1 积分/次",
+    "price": "0.7–1 积分/次",
     "resolutions": [
       "1k",
       "2k",
@@ -600,7 +628,7 @@ export const CATALOG_MODELS = [
     "kind": "image",
     "docPath": "api-reference/images/seedream-5.5",
     "priceMode": "per_task",
-    "price": "0.8–1 积分/次",
+    "price": "1.1–1.6 积分/次",
     "resolutions": [
       "1K",
       "2K"
@@ -695,6 +723,32 @@ export const CATALOG_MODELS = [
     "remark": "固定 720p；时长固定 15s；文生 / 参考图≤10；按次计费"
   },
   {
+    "id": "seedance2.0-fast",
+    "name": "Seedance 2.0 Fast",
+    "kind": "video",
+    "docPath": "api-reference/seedance/20/create-fast",
+    "priceMode": "per_second",
+    "price": "0.6–1.2 积分/s",
+    "resolutions": [
+      "480p",
+      "720p"
+    ],
+    "ratios": [
+      "16:9",
+      "9:16",
+      "1:1",
+      "4:3",
+      "3:4",
+      "21:9"
+    ],
+    "durationText": "4–15s",
+    "refImages": 9,
+    "refVideos": 3,
+    "refAudios": 3,
+    "supportsFrames": false,
+    "remark": "按秒；480p/720p；时长 4–15 秒；文生 / 参考图≤9 / 参考视频≤3 / 参考音频≤3；不支持首尾帧"
+  },
+  {
     "id": "seedance2.5",
     "name": "Seedance 2.5",
     "kind": "video",
@@ -766,60 +820,6 @@ export const CATALOG_MODELS = [
     "remark": "固定 720p；时长 4–30s（按次）；必须 1–10 张参考图；音频≤5；不支持参考视频和首尾帧"
   },
   {
-    "id": "seedance2.0-fast",
-    "name": "Seedance 2.0 Fast",
-    "kind": "video",
-    "docPath": "api-reference/seedance/20/create-fast",
-    "priceMode": "per_second",
-    "price": "0.6–1.2 积分/s",
-    "resolutions": [
-      "480p",
-      "720p"
-    ],
-    "ratios": [
-      "16:9",
-      "9:16",
-      "1:1",
-      "4:3",
-      "3:4",
-      "21:9"
-    ],
-    "durationText": "4–15s",
-    "refImages": 9,
-    "refVideos": 3,
-    "refAudios": 3,
-    "supportsFrames": false,
-    "remark": "按秒；480p/720p；时长 4–15 秒；文生 / 参考图≤9 / 参考视频≤3 / 参考音频≤3；不支持首尾帧"
-  },
-  {
-    "id": "happywan",
-    "name": "HappyWan",
-    "kind": "video",
-    "docPath": "api-reference/happywan/create",
-    "priceMode": "per_second",
-    "price": "0.9–2.2 积分/s",
-    "resolutions": [
-      "480p",
-      "720p",
-      "1080p"
-    ],
-    "ratios": [
-      "16:9",
-      "9:16",
-      "4:3",
-      "3:4",
-      "1:1",
-      "21:9",
-      "adaptive"
-    ],
-    "durationText": "10–45s",
-    "refImages": 50,
-    "refVideos": 1,
-    "refAudios": 10,
-    "supportsFrames": true,
-    "remark": "按秒；480p/720p/1080p；时长 10–45 秒；文生 / 参考图≤50 / 参考视频≤1 / 参考音频≤10；支持首尾帧"
-  },
-  {
     "id": "pixverse-v7",
     "name": "PixVerse V7",
     "kind": "video",
@@ -845,38 +845,6 @@ export const CATALOG_MODELS = [
     "refAudios": 5,
     "supportsFrames": true,
     "remark": "按次；720p；时长 3–60 秒（默认 5）；文生 / 参考图≤30 / 参考视频≤0 / 参考音频≤5；支持首尾帧（与参考素材互斥）；默认开音效"
-  },
-  {
-    "id": "midjourney-v9",
-    "name": "Midjourney v9",
-    "kind": "image",
-    "docPath": "api-reference/images/midjourney-v9",
-    "priceMode": "per_task",
-    "price": "3–4 积分/次",
-    "resolutions": [
-      "1k",
-      "2k",
-      "4k"
-    ],
-    "ratios": [
-      "auto",
-      "1:1",
-      "3:2",
-      "2:3",
-      "4:3",
-      "3:4",
-      "5:4",
-      "4:5",
-      "16:9",
-      "9:16",
-      "21:9"
-    ],
-    "durationText": "—",
-    "refImages": 5,
-    "refVideos": 0,
-    "refAudios": 0,
-    "supportsFrames": false,
-    "remark": "支持 1K/2K/4K；参考图≤5；文生 / 混图 / 反推 / 放大 / 变体等后续动作；按次计费"
   },
   {
     "id": "kling-4.5",
