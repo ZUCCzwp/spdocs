@@ -37,6 +37,7 @@ EXACT_DOC_MAP = {
     "pixverse-v7": "api-reference/pixverse/create",
     "kling-4.0": "api-reference/kling40/create",
     "kling-4.5": "api-reference/kling45/create",
+    "magi-2": "api-reference/magi-2/create",
     "grok-imagine-video": "api-reference/grok/create",
     # Images
     "gpt-image-2": "api-reference/images/create",

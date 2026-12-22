@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 
-export const CATALOG_UPDATED_AT = "2026-12-21 16:37 UTC";
+export const CATALOG_UPDATED_AT = "2026-12-22 04:15 UTC";
 export const CATALOG_MODELS = [
   {
     "id": "muse-video",
@@ -153,6 +153,31 @@ export const CATALOG_MODELS = [
     "refAudios": 5,
     "supportsFrames": true,
     "remark": "按输出秒计费；720p/1080p；时长 4–30s（带参考视频/edit 可传 -1）；图≤10 视频≤5 音频≤5（总数≤20）；支持首尾帧、reference、edit、extend"
+  },
+  {
+    "id": "magi-2",
+    "name": "Magi 2",
+    "kind": "video",
+    "docPath": "api-reference/magi-2/create",
+    "priceMode": "per_second",
+    "price": "1.5 积分/s",
+    "resolutions": [
+      "1080p"
+    ],
+    "ratios": [
+      "21:9",
+      "16:9",
+      "4:3",
+      "1:1",
+      "3:4",
+      "9:16"
+    ],
+    "durationText": "4–30s",
+    "refImages": 10,
+    "refVideos": 5,
+    "refAudios": 5,
+    "supportsFrames": false,
+    "remark": ""
   },
   {
     "id": "gpt-image-2-sync",

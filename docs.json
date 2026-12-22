@@ -169,6 +169,12 @@
                 ]
               },
               {
+                "group": "Magi 2",
+                "pages": [
+                  "en/api-reference/magi-2/create"
+                ]
+              },
+              {
                 "group": "HappyWan",
                 "pages": [
                   "en/api-reference/happywan/create"
@@ -372,6 +378,12 @@
                 "group": "Kling 4.5",
                 "pages": [
                   "zh/api-reference/kling45/create"
+                ]
+              },
+              {
+                "group": "Magi 2",
+                "pages": [
+                  "zh/api-reference/magi-2/create"
                 ]
               },
               {
