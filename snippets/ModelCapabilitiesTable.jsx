@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 
-export const CATALOG_UPDATED_AT = "2026-12-22 04:15 UTC";
+export const CATALOG_UPDATED_AT = "2026-12-22 06:22 UTC";
 export const CATALOG_MODELS = [
   {
     "id": "muse-video",
@@ -134,7 +134,7 @@ export const CATALOG_MODELS = [
     "kind": "video",
     "docPath": "api-reference/seedance/26/create-flash",
     "priceMode": "per_second",
-    "price": "0.87–7.66 积分/s",
+    "price": "1.4–7.66 积分/s",
     "resolutions": [
       "720p",
       "1080p"
