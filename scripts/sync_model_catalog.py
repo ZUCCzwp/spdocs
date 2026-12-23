@@ -26,6 +26,7 @@ EXACT_DOC_MAP = {
     "veo3.1-lite-hd": "api-reference/veo/create",
     "seedance2.0-mini-ac": "api-reference/seedance/20/create-mini-720p",
     "seedance2.0-fast": "api-reference/seedance/20/create-fast",
+    "seedance2.0-fast-ac": "api-reference/seedance/20/create-fast-ac",
     "seedance2.5": "api-reference/seedance/25/create",
     "seedance2.5-ac": "api-reference/seedance/25/create-720p-ac",
     "seedance2.5-flash-ac": "api-reference/seedance/25/create-flash-ac",

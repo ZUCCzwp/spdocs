@@ -1,0 +1,118 @@
+---
+title: 'Seedance 2.0 Fast (Per-Task)'
+openapi: 'en/api-reference/specs/seedance-20-create-fast-ac.json POST /v1/videos'
+description: 'Create a Seedance 2.0 Fast per-task video via POST /v1/videos with model set to seedance2.0-fast-ac.'
+---
+import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
+
+<RequestExample>
+
+```bash curl
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "seedance2.0-fast-ac",
+    "prompt": "Sunset over the ocean, slow push-in, golden light on the water",
+    "duration": 4,
+    "aspect_ratio": "16:9",
+    "resolution": "720p"
+  }'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "code": 20000,
+  "msg": "submitted",
+  "data": {
+    "task_id": "video_xxxxxxxx",
+    "status": "queued",
+    "progress": 0,
+    "model": "seedance2.0-fast-ac",
+    "cost": 0.3,
+    "result": {}
+  }
+}
+```
+
+</ResponseExample>
+
+<ModelLimitsCard model="seedance2.0-fast-ac" locale="en" />
+
+
+Create a Seedance **2.0 Fast (Per-Task)** video via `POST /v1/videos` with `model` set to `seedance2.0-fast-ac`. Poll [Query video task](/en/api-reference/common/query) for `result.video_url`.
+
+Billing is `per_task`. Every request between 4 and 15 seconds (with or without reference media) is billed per task. Check the live unit price in the [model catalog](/en/api-reference/common/model-catalog) and the `cost` field on create.
+
+## Models
+
+| `model` | Billing | Duration | Resolution |
+| --- | --- | --- | --- |
+| `seedance2.0-fast-ac` | `per_task` | **4–15** seconds | `720p` |
+
+Supports text-to-video and image / video / audio references. First/last frames are not supported.
+
+## Mode selection
+
+| Mode | How to call |
+| --- | --- |
+| Text-to-video | Omit `images` / `videos` / `audios`, or pass empty arrays |
+| Reference-guided | Pass at least one image, video, or audio reference |
+
+Describe each reference’s role and index in `prompt` (for example image 1, video 1, audio 1).
+
+## Request fields
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `model` | string | yes | `seedance2.0-fast-ac` |
+| `prompt` | string | yes | Generation prompt |
+| `duration` / `seconds` | int \| string | no | **4–15**; default 4; string values such as `"4"` are accepted |
+| `aspect_ratio` / `ratio` | string | no | `16:9` / `9:16` / `1:1` / `4:3` / `3:4` / `21:9` / `auto`; default `16:9` |
+| `resolution` | string | no | `720p` |
+| `images` / `reference_images` | string[] | no | Reference images, max **9** |
+| `videos` / `reference_videos` | string[] | no | Reference videos, max **3** |
+| `audios` / `reference_audios` | string[] | no | Reference audios, max **3** |
+| `smart_queue` | bool | no | Default `false`. When `true`, a very low recent success rate keeps the task `queued` until recovery (up to about 2 hours). See [Smart queue](/en/api-reference/common/smart-queue) |
+
+Reference media must be public `https://` URLs.
+
+## Examples
+
+### Text-to-video
+
+```bash
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "seedance2.0-fast-ac",
+    "prompt": "Sunset over the ocean, slow push-in, golden light on the water",
+    "duration": 4,
+    "aspect_ratio": "16:9",
+    "resolution": "720p"
+  }'
+```
+
+### Reference video
+
+```bash
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "seedance2.0-fast-ac",
+    "prompt": "Follow the camera rhythm and framing of video 1 to create a sunset ocean clip",
+    "duration": 4,
+    "aspect_ratio": "16:9",
+    "resolution": "720p",
+    "videos": ["https://example.com/reference.mp4"]
+  }'
+```

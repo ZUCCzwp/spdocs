@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 
-export const CATALOG_UPDATED_AT = "2026-12-23 11:46 UTC";
+export const CATALOG_UPDATED_AT = "2026-12-23 12:50 UTC";
 export const CATALOG_MODELS = [
   {
     "id": "muse-video",
@@ -851,7 +851,7 @@ export const CATALOG_MODELS = [
     "id": "seedance2.0-fast-ac",
     "name": "Seedance 2.0 Fast AC",
     "kind": "video",
-    "docPath": "api-reference/common/model-catalog",
+    "docPath": "api-reference/seedance/20/create-fast-ac",
     "priceMode": "per_task",
     "price": "5 积分/次",
     "resolutions": [

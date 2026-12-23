@@ -201,7 +201,8 @@
                   "en/api-reference/seedance/20/create-dl",
                   "en/api-reference/seedance/20/create-db",
                   "en/api-reference/seedance/20/create-mini-720p",
-                  "en/api-reference/seedance/20/create-fast"
+                  "en/api-reference/seedance/20/create-fast",
+                  "en/api-reference/seedance/20/create-fast-ac"
                 ]
               },
               {
@@ -413,7 +414,8 @@
                   "zh/api-reference/seedance/20/create-dl",
                   "zh/api-reference/seedance/20/create-db",
                   "zh/api-reference/seedance/20/create-mini-720p",
-                  "zh/api-reference/seedance/20/create-fast"
+                  "zh/api-reference/seedance/20/create-fast",
+                  "zh/api-reference/seedance/20/create-fast-ac"
                 ]
               },
               {
