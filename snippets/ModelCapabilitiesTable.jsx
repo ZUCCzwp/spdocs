@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 
-export const CATALOG_UPDATED_AT = "2026-12-23 08:19 UTC";
+export const CATALOG_UPDATED_AT = "2026-12-23 11:46 UTC";
 export const CATALOG_MODELS = [
   {
     "id": "muse-video",
@@ -846,6 +846,32 @@ export const CATALOG_MODELS = [
     "refAudios": 5,
     "supportsFrames": true,
     "remark": "按次；720p；时长 3–60 秒（默认 5）；文生 / 参考图≤30 / 参考视频≤0 / 参考音频≤5；支持首尾帧（与参考素材互斥）；默认开音效"
+  },
+  {
+    "id": "seedance2.0-fast-ac",
+    "name": "Seedance 2.0 Fast AC",
+    "kind": "video",
+    "docPath": "api-reference/common/model-catalog",
+    "priceMode": "per_task",
+    "price": "5 积分/次",
+    "resolutions": [
+      "720p"
+    ],
+    "ratios": [
+      "16:9",
+      "9:16",
+      "1:1",
+      "4:3",
+      "3:4",
+      "21:9",
+      "auto"
+    ],
+    "durationText": "4–15s",
+    "refImages": 9,
+    "refVideos": 3,
+    "refAudios": 3,
+    "supportsFrames": false,
+    "remark": "按次；720p；时长 4–15 秒；文生 / 参考图≤9 / 参考视频≤3 / 参考音频≤3；不支持首尾帧"
   },
   {
     "id": "kling-4.5",
