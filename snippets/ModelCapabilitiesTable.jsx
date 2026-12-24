@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 
-export const CATALOG_UPDATED_AT = "2026-12-24 15:09 UTC";
+export const CATALOG_UPDATED_AT = "2026-12-24 17:01 UTC";
 export const CATALOG_MODELS = [
   {
     "id": "muse-video",
@@ -155,7 +155,7 @@ export const CATALOG_MODELS = [
   },
   {
     "id": "seedance2.6-ac",
-    "name": "Seedance 2.6 AC",
+    "name": "Seedance 2.6按次",
     "kind": "video",
     "docPath": "api-reference/seedance/26/create-ac",
     "priceMode": "per_task",
@@ -436,7 +436,7 @@ export const CATALOG_MODELS = [
   },
   {
     "id": "seedance2.0-fast-ac",
-    "name": "Seedance 2.0 Fast AC",
+    "name": "Seedance 2.0 Fast按次",
     "kind": "video",
     "docPath": "api-reference/seedance/20/create-fast-ac",
     "priceMode": "per_task",
@@ -569,34 +569,6 @@ export const CATALOG_MODELS = [
     "refAudios": 0,
     "supportsFrames": false,
     "remark": "异步；按张统一价，quality 不影响单价"
-  },
-  {
-    "id": "happywan-ac",
-    "name": "Happy Wan 按次",
-    "kind": "video",
-    "docPath": "api-reference/common/model-catalog",
-    "priceMode": "per_task",
-    "price": "18 积分/次",
-    "resolutions": [
-      "480p",
-      "720p",
-      "1080p"
-    ],
-    "ratios": [
-      "16:9",
-      "9:16",
-      "4:3",
-      "3:4",
-      "21:9",
-      "1:1",
-      "auto"
-    ],
-    "durationText": "2–45s",
-    "refImages": 50,
-    "refVideos": 10,
-    "refAudios": 10,
-    "supportsFrames": true,
-    "remark": "参考视频不加收费用"
   },
   {
     "id": "wan3-ac",
