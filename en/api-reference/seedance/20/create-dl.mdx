@@ -3,6 +3,7 @@ title: 'Seedance 2.0 DL'
 openapi: 'en/api-reference/specs/seedance-20-create-dl.json POST /v1/videos'
 description: 'Create a Seedance 2.0 DL video via POST /v1/videos with model set to sd2-720p-dl.'
 ---
+import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 
 <RequestExample>
 
@@ -40,6 +41,8 @@ curl --request POST \
 ```
 
 </ResponseExample>
+
+<ModelLimitsCard model="sd2-720p-dl" locale="en" />
 
 Create a Seedance **2.0 DL** video via `POST /v1/videos` with `model` set to `sd2-720p-dl`. Poll [Query video task](/en/api-reference/common/query) for `result.video_url`.
 

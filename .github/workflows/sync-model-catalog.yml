@@ -23,12 +23,12 @@ jobs:
 
       - name: Commit & push if changed
         run: |
-          if git diff --quiet --ignore-matching-lines='CATALOG_UPDATED_AT' -- snippets/ModelCapabilitiesTable.jsx; then
+          if git diff --quiet --ignore-matching-lines='CATALOG_UPDATED_AT' --ignore-matching-lines='同步自 `/v1/model/catalog`，时间：' --ignore-matching-lines='synced from `/v1/model/catalog` at ' -- snippets/ModelCapabilitiesTable.jsx zh/api-reference/specs en/api-reference/specs; then
             echo "No model catalog changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add snippets/ModelCapabilitiesTable.jsx
-          git commit -m "chore(docs): sync model capabilities from /v1/model/catalog"
+          git add snippets/ModelCapabilitiesTable.jsx zh/api-reference/specs en/api-reference/specs
+          git commit -m "chore(docs): sync model capabilities and OpenAPI specs from /v1/model/catalog"
           git push

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 
-export const CATALOG_UPDATED_AT = "2026-12-24 03:56 UTC";
+export const CATALOG_UPDATED_AT = "2026-12-24 04:22 UTC";
 export const CATALOG_MODELS = [
   {
     "id": "muse-video",
@@ -356,7 +356,7 @@ export const CATALOG_MODELS = [
     "id": "sd2-720p-dl",
     "name": "Seedance 2.0 DL",
     "kind": "video",
-    "docPath": "api-reference/common/model-catalog",
+    "docPath": "api-reference/seedance/20/create-dl",
     "priceMode": "per_task",
     "price": "10 积分/次",
     "resolutions": [
@@ -1144,9 +1144,25 @@ export function ModelLimitsCard({ model, models, locale = 'zh' }) {
               return (
                 <tr key={m.id}>
                   <td className="py-2 px-3 font-mono font-semibold text-zinc-900 dark:text-zinc-100 whitespace-nowrap">{m.id}</td>
-                  <td className="py-2 px-3 text-zinc-700 dark:text-zinc-300">{m.resolutions?.length ? m.resolutions.join(' / ') : '—'}</td>
+                  <td className="py-2 px-3 text-zinc-700 dark:text-zinc-300">
+                    {m.resolutions?.length ? (
+                      <div className="flex flex-wrap gap-1 min-w-[72px]">
+                        {m.resolutions.map((r) => (
+                          <span key={r} className="inline-block px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 font-mono whitespace-nowrap">{r}</span>
+                        ))}
+                      </div>
+                    ) : '—'}
+                  </td>
                   {isVideo && <td className="py-2 px-3 whitespace-nowrap text-zinc-700 dark:text-zinc-300">{m.durationText || '—'}</td>}
-                  <td className="py-2 px-3 text-zinc-700 dark:text-zinc-300">{m.ratios?.length ? m.ratios.join(' / ') : '—'}</td>
+                  <td className="py-2 px-3 text-zinc-700 dark:text-zinc-300">
+                    {m.ratios?.length ? (
+                      <div className="flex flex-wrap gap-1 min-w-[160px]">
+                        {m.ratios.map((r) => (
+                          <span key={r} className="inline-block px-1.5 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 font-mono whitespace-nowrap">{r}</span>
+                        ))}
+                      </div>
+                    ) : '—'}
+                  </td>
                   <td className="py-2 px-3 whitespace-nowrap text-zinc-700 dark:text-zinc-300">{refText}</td>
                   {isVideo && <td className="py-2 px-3 whitespace-nowrap text-zinc-700 dark:text-zinc-300">{m.supportsFrames ? (zh ? '支持' : 'Yes') : (zh ? '不支持' : 'No')}</td>}
                   <td className="py-2 px-3 whitespace-nowrap font-mono text-zinc-700 dark:text-zinc-300">{priceText}</td>

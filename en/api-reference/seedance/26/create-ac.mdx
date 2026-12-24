@@ -3,6 +3,7 @@ title: 'Seedance 2.6 Per-Task'
 openapi: 'en/api-reference/specs/seedance-26-create-ac.json POST /v1/videos'
 description: 'Create a Seedance 2.6 Per-Task video via POST /v1/videos with model set to seedance2.6-ac.'
 ---
+import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 
 <RequestExample>
 
@@ -40,6 +41,8 @@ curl --request POST \
 ```
 
 </ResponseExample>
+
+<ModelLimitsCard model="seedance2.6-ac" locale="en" />
 
 Create a Seedance **2.6 Per-Task** video via `POST /v1/videos` with `model` set to `seedance2.6-ac`. Poll [Query video task](/en/api-reference/common/query) for `result.video_url`.
 

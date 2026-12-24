@@ -3,6 +3,7 @@ title: '创建 Seedance 2.0 DL 视频'
 openapi: 'zh/api-reference/specs/seedance-20-create-dl.json POST /v1/videos'
 description: '创建 Seedance 2.0 DL 视频任务。'
 ---
+import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 
 <RequestExample>
 
@@ -40,6 +41,8 @@ curl --request POST \
 ```
 
 </ResponseExample>
+
+<ModelLimitsCard model="sd2-720p-dl" locale="zh" />
 
 创建 Seedance **2.0 DL** 视频任务。路径为统一的 `POST /v1/videos`，`model` 设为 `sd2-720p-dl`。完成后从 [查询视频任务](/zh/api-reference/common/query) 的 `result.video_url` 取片。
 
