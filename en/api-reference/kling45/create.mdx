@@ -64,6 +64,10 @@ Billing is `per_second`. Pick the tier with `resolution`; cost = unit price for 
 
 `last_image` requires `first_image`. First/last frames total at most **2** images. Reference videos and reference audios are **not** supported.
 
+<Note>
+When `first_image` is provided, the output aspect ratio follows the first-frame image itself; `aspect_ratio` only applies to text-to-video. Crop or pad your first-frame image to the desired ratio (such as `21:9`) before passing it.
+</Note>
+
 ## Request fields
 
 | Field | Type | Required | Description |
@@ -71,7 +75,7 @@ Billing is `per_second`. Pick the tier with `resolution`; cost = unit price for 
 | `model` | string | yes | `kling-4.5` |
 | `prompt` | string | conditional | Required for text-to-video; optional when only a first frame is provided; up to about 22000 characters |
 | `duration` / `seconds` | int \| string | no | **4–45**; default **5**; string values such as `"10"` are accepted |
-| `aspect_ratio` / `ratio` | string | no | `21:9` / `16:9` / `4:3` / `1:1` / `3:4` / `9:16`; default `16:9` |
+| `aspect_ratio` / `ratio` | string | no | `21:9` / `16:9` / `4:3` / `1:1` / `3:4` / `9:16`; default `16:9` (applies to text-to-video only; first-frame tasks follow the input image ratio) |
 | `resolution` | string | no | `480p` or `1080p`; default `480p` |
 | `first_image` / `first_image_url` | string | no | First-frame public `https://` URL |
 | `last_image` / `last_image_url` | string | no | Last-frame public `https://` URL; requires first frame |
