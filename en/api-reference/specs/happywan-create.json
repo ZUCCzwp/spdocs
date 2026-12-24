@@ -251,7 +251,7 @@
             "source": "curl --request POST \\\n  --url https://sigrunai.com/v1/videos \\\n  --header 'Authorization: Bearer sk_xxx' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"model\": \"seedance2.5\",\n    \"prompt\": \"A cat walking in sunlight\",\n    \"duration\": 5,\n    \"aspect_ratio\": \"16:9\",\n    \"resolution\": \"720p\"\n  }'"
           }
         ],
-        "description": "Shows only fields and live limits supported by `happywan` (synced from `/v1/model/catalog` at 2026-12-24 05:09 UTC)."
+        "description": "Shows only fields and live limits supported by `happywan` (synced from `/v1/model/catalog` at 2026-12-24 09:50 UTC)."
       }
     }
   },
@@ -276,7 +276,7 @@
             "enum": [
               "happywan"
             ],
-            "description": "Model ID. Live unit price: `happywan`: 0.9–2.2 credits/s",
+            "description": "Model ID. Live unit price: `happywan`: 1–2.4 credits/s",
             "example": "happywan"
           },
           "prompt": {
@@ -340,8 +340,8 @@
               "type": "string",
               "format": "uri"
             },
-            "maxItems": 1,
-            "description": "Reference video URLs, max 1"
+            "maxItems": 10,
+            "description": "Reference video URLs, max 10"
           },
           "audios": {
             "type": "array",

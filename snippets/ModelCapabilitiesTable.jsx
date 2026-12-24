@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 
-export const CATALOG_UPDATED_AT = "2026-12-24 05:09 UTC";
+export const CATALOG_UPDATED_AT = "2026-12-24 09:50 UTC";
 export const CATALOG_MODELS = [
   {
     "id": "muse-video",
@@ -571,6 +571,34 @@ export const CATALOG_MODELS = [
     "remark": "异步；按张统一价，quality 不影响单价"
   },
   {
+    "id": "happywan-ac",
+    "name": "Happy Wan 按次",
+    "kind": "video",
+    "docPath": "api-reference/common/model-catalog",
+    "priceMode": "per_task",
+    "price": "18 积分/次",
+    "resolutions": [
+      "480p",
+      "720p",
+      "1080p"
+    ],
+    "ratios": [
+      "16:9",
+      "9:16",
+      "4:3",
+      "3:4",
+      "21:9",
+      "1:1",
+      "auto"
+    ],
+    "durationText": "2–45s",
+    "refImages": 50,
+    "refVideos": 10,
+    "refAudios": 10,
+    "supportsFrames": true,
+    "remark": "参考视频不加收费用"
+  },
+  {
     "id": "nano-banana-2",
     "name": "Nano Banana 2",
     "kind": "image",
@@ -605,7 +633,7 @@ export const CATALOG_MODELS = [
     "kind": "video",
     "docPath": "api-reference/happywan/create",
     "priceMode": "per_second",
-    "price": "0.9–2.2 积分/s",
+    "price": "1–2.4 积分/s",
     "resolutions": [
       "480p",
       "720p",
@@ -622,10 +650,10 @@ export const CATALOG_MODELS = [
     ],
     "durationText": "10–45s",
     "refImages": 50,
-    "refVideos": 1,
+    "refVideos": 10,
     "refAudios": 10,
     "supportsFrames": true,
-    "remark": "按秒；480p/720p/1080p；时长 10–45 秒；文生 / 参考图≤50 / 参考视频≤1 / 参考音频≤10；支持首尾帧"
+    "remark": "参考视频不额外计费；"
   },
   {
     "id": "nano-banana-2.1",
