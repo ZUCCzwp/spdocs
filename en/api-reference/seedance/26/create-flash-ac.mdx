@@ -17,7 +17,7 @@ curl --request POST \
     "prompt": "Sunset over the ocean, slow push-in, golden light on the water",
     "duration": 5,
     "aspect_ratio": "16:9",
-    "resolution": "720p"
+    "resolution": "480p"
   }'
 ```
 
@@ -31,7 +31,7 @@ curl --request POST \
     "prompt": "The character in image 1 performs the motion from video 1 on a neon street",
     "duration": 10,
     "aspect_ratio": "9:16",
-    "resolution": "1080p",
+    "resolution": "480p",
     "images": ["https://example.com/character.jpg"],
     "videos": ["https://example.com/dance.mp4"]
   }'
@@ -64,27 +64,23 @@ curl --request POST \
 
 | `model` | Billing | Duration | Resolution |
 | --- | --- | --- | --- |
-| `seedance2.6-flash-ac` | `per_second` | **4–30** seconds | `720p` / `1080p` (default `720p`) |
+| `seedance2.6-flash-ac` | `per_task` | **4–30** seconds | `480p` |
 
-Supports text-to-video, first/last frames (`first_image` / `last_image`), and image / video / audio references. First/last frames and reference media are mutually exclusive.
+Supports text-to-video and image (≤10) / video (≤5) / audio (≤5) references. Does **not** support first/last frames.
 
 ## Billing
 
-Billing is `per_second`, priced per `resolution` tier. Check the live unit price in the [model catalog](/en/api-reference/common/model-catalog) and the `cost` field on create.
-
-- Text-to-video, first/last frames, or image/audio-only refs: billed by requested output duration (unit price × `duration`/`seconds`).
-- With reference video(s): create pre-holds a fixed **30** seconds for the reference portion; on completion, settle as output duration + actual reference-video duration (refund or top-up). Query may include a `billing_duration` breakdown.
+Billing is `per_task`: charged once per task regardless of duration (4–30 seconds) or reference media. Check the live unit price in the [model catalog](/en/api-reference/common/model-catalog) and the `cost` field on create.
 
 ## Mode selection
 
 | Mode | How to call |
 | --- | --- |
-| Text-to-video | Pass only `prompt` (omit first/last frames and `images` / `videos` / `audios`) |
-| First / first-last frame | Pass `first_image` (or both `first_image` and `last_image`); cannot be combined with reference media |
-| Reference-guided | Pass at least one of `images` / `videos` / `audios`; cannot be combined with first/last frames |
+| Text-to-video | Pass only `prompt` (omit `images` / `videos` / `audios`) |
+| Reference-guided | Pass at least one of `images` / `videos` / `audios` |
 
 Describe each reference's role and index in `prompt` (for example image 1, video 1, audio 1).
 
 ## Notes
 
-Reference media and frame images must be public `https://` URLs.
+Reference media must be public `https://` URLs.

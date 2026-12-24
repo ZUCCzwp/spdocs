@@ -17,7 +17,7 @@ curl --request POST \
     "prompt": "海边日落，镜头缓慢推进，金色阳光洒在海面上",
     "duration": 5,
     "aspect_ratio": "16:9",
-    "resolution": "720p"
+    "resolution": "480p"
   }'
 ```
 
@@ -31,7 +31,7 @@ curl --request POST \
     "prompt": "图片 1 中的角色按照视频 1 的动作在霓虹街头起舞",
     "duration": 10,
     "aspect_ratio": "9:16",
-    "resolution": "1080p",
+    "resolution": "480p",
     "images": ["https://example.com/character.jpg"],
     "videos": ["https://example.com/dance.mp4"]
   }'
@@ -64,27 +64,23 @@ curl --request POST \
 
 | `model` | 计费 | 时长 | 分辨率 |
 | --- | --- | --- | --- |
-| `seedance2.6-flash-ac` | `per_second`（按秒） | **4–30** 秒 | `720p` / `1080p`（默认 `720p`） |
+| `seedance2.6-flash-ac` | `per_task`（按次） | **4–30** 秒 | `480p` |
 
-支持文生、首尾帧（`first_image` / `last_image`）及图片 / 视频 / 音频参考；首尾帧与参考素材互斥。
+支持文生及图片（≤10）/ 视频（≤5）/ 音频（≤5）参考；**不支持**首尾帧。
 
 ## 计费方式
 
-计费方式为 `per_second`（按秒），按 `resolution` 分档计价。实际单价以 [模型目录](/zh/api-reference/common/model-catalog) 与创建响应中的 `cost` 为准。
-
-- 文生 / 首尾帧 / 仅图或音频参考：按请求成片时长计费（费用 = 单价 × `duration`/`seconds`）。
-- 带参考视频：创建时参考部分固定按 **30** 秒预扣；完成后按「成片时长 + 参考视频实际时长」结算，多退少补。查询结果可含 `billing_duration` 明细。
+计费方式为 `per_task`（按次），无论 4–30 秒或是否携带参考素材均按单次任务计费。实际单价以 [模型目录](/zh/api-reference/common/model-catalog) 与创建响应中的 `cost` 为准。
 
 ## 模式判定
 
 | 模式 | 传参 |
 | --- | --- |
-| 文生视频 | 仅传 `prompt`（不传首尾帧与 `images` / `videos` / `audios`） |
-| 首帧 / 首尾帧生视频 | 传 `first_image`（或同时传 `first_image` 与 `last_image`）；不可与参考素材混用 |
-| 参考内容生成 | 至少传入一项 `images` / `videos` / `audios`；不可与首尾帧混用 |
+| 文生视频 | 仅传 `prompt`（不传 `images` / `videos` / `audios`） |
+| 参考内容生成 | 至少传入一项 `images` / `videos` / `audios` |
 
 参考素材建议在 `prompt` 中说明作用与编号（如图片 1、视频 1、音频 1）。
 
 ## 说明
 
-参考素材与首尾帧图片须为公网 `https://` URL。
+参考素材须为公网 `https://` URL。
