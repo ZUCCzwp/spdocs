@@ -4,6 +4,7 @@ openapi: 'en/api-reference/specs/seedance-26-create-flash.json POST /v1/videos'
 description: 'Create a Seedance 2.6 Flash video via POST /v1/videos with 720p / 1080p, 4–30s, text/frames/reference/edit/extend modes.'
 ---
 import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
+
 <RequestExample>
 
 ```bash curl
@@ -20,7 +21,7 @@ curl --request POST \
   }'
 ```
 
-```bash Reference (`reference`)
+```bash Reference (reference)
 curl --request POST \
   --url https://sigrunai.com/v1/videos \
   --header 'Authorization: Bearer sk_xxx' \

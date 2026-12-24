@@ -4,9 +4,10 @@ openapi: 'en/api-reference/specs/muse-create.json POST /v1/videos'
 description: 'Create async Muse Video jobs via the shared POST /v1/videos endpoint.'
 ---
 import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
+
 <RequestExample>
 
-```bash Text-to-video (8 seconds, billed as `muse-video`)
+```bash Text-to-video (8 seconds, billed as muse-video)
 curl --request POST \
   --url https://sigrunai.com/v1/videos \
   --header 'Authorization: Bearer sk_xxx' \
@@ -20,7 +21,7 @@ curl --request POST \
   }'
 ```
 
-```bash 25 seconds (billed as `muse-video`)
+```bash 25 seconds (billed as muse-video)
 curl --request POST \
   --url https://sigrunai.com/v1/videos \
   --header 'Authorization: Bearer sk_xxx' \

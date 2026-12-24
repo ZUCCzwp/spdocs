@@ -4,6 +4,7 @@ openapi: 'zh/api-reference/specs/seedance-26-create.json POST /v1/videos'
 description: '创建 Seedance 2.6 视频任务，支持 720p / 1080p / 4k、4~30 秒直出、文生/首尾帧/视频参考/视频编辑/视频延长。'
 ---
 import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
+
 <RequestExample>
 
 ```bash curl
@@ -20,7 +21,7 @@ curl --request POST \
   }'
 ```
 
-```bash 视频编辑（`edit`，时长自动对齐 `-1`）
+```bash 视频编辑（edit，时长自动对齐 -1）
 curl --request POST \
   --url https://sigrunai.com/v1/videos \
   --header 'Authorization: Bearer sk_xxx' \
@@ -36,7 +37,7 @@ curl --request POST \
   }'
 ```
 
-```bash 视频延长（`extend`）
+```bash 视频延长（extend）
 curl --request POST \
   --url https://sigrunai.com/v1/videos \
   --header 'Authorization: Bearer sk_xxx' \

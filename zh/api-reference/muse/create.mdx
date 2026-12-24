@@ -4,9 +4,10 @@ openapi: 'zh/api-reference/specs/muse-create.json POST /v1/videos'
 description: '异步生成 Muse Video。'
 ---
 import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
+
 <RequestExample>
 
-```bash 文生视频（8 秒，计费 `muse-video`）
+```bash 文生视频（8 秒，计费 muse-video）
 curl --request POST \
   --url https://sigrunai.com/v1/videos \
   --header 'Authorization: Bearer sk_xxx' \
@@ -20,7 +21,7 @@ curl --request POST \
   }'
 ```
 
-```bash 25 秒（计费 `muse-video`）
+```bash 25 秒（计费 muse-video）
 curl --request POST \
   --url https://sigrunai.com/v1/videos \
   --header 'Authorization: Bearer sk_xxx' \
