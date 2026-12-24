@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 
-export const CATALOG_UPDATED_AT = "2026-12-24 02:14 UTC";
+export const CATALOG_UPDATED_AT = "2026-12-24 03:56 UTC";
 export const CATALOG_MODELS = [
   {
     "id": "muse-video",
@@ -78,84 +78,6 @@ export const CATALOG_MODELS = [
     "remark": "按秒；720p / 1080p；时长支持 5/6/7/8/9/10/15/20/30/40/50/60 秒（默认 10s）；文生 / 图≤20 视频≤5 音频≤5 / 首尾帧（互斥）"
   },
   {
-    "id": "seedance2.6",
-    "name": "Seedance 2.6",
-    "kind": "video",
-    "docPath": "api-reference/seedance/26/create",
-    "priceMode": "per_second",
-    "price": "3.76–43.33 积分/s",
-    "resolutions": [
-      "720p",
-      "1080p",
-      "4k"
-    ],
-    "ratios": [
-      "21:9",
-      "16:9",
-      "4:3",
-      "1:1",
-      "3:4",
-      "9:16"
-    ],
-    "durationText": "4–30s",
-    "refImages": 30,
-    "refVideos": 10,
-    "refAudios": 10,
-    "supportsFrames": true,
-    "remark": "按输出秒计费；720p/1080p/4k；时长 4–30s（带参考视频/edit 可传 -1）；图≤30 视频≤10 音频≤10（总数≤50）；支持首尾帧、reference、edit、extend"
-  },
-  {
-    "id": "seedance2.6-flash",
-    "name": "Seedance 2.6 Flash",
-    "kind": "video",
-    "docPath": "api-reference/seedance/26/create-flash",
-    "priceMode": "per_second",
-    "price": "1.4–7.66 积分/s",
-    "resolutions": [
-      "720p",
-      "1080p"
-    ],
-    "ratios": [
-      "21:9",
-      "16:9",
-      "4:3",
-      "1:1",
-      "3:4",
-      "9:16"
-    ],
-    "durationText": "4–30s",
-    "refImages": 10,
-    "refVideos": 5,
-    "refAudios": 5,
-    "supportsFrames": true,
-    "remark": "按输出秒计费；720p/1080p；时长 4–30s（带参考视频/edit 可传 -1）；图≤10 视频≤5 音频≤5（总数≤20）；支持首尾帧、reference、edit、extend"
-  },
-  {
-    "id": "magi-2",
-    "name": "Magi 2",
-    "kind": "video",
-    "docPath": "api-reference/magi-2/create",
-    "priceMode": "per_second",
-    "price": "1.5 积分/s",
-    "resolutions": [
-      "1080p"
-    ],
-    "ratios": [
-      "21:9",
-      "16:9",
-      "4:3",
-      "1:1",
-      "3:4",
-      "9:16"
-    ],
-    "durationText": "4–30s",
-    "refImages": 10,
-    "refVideos": 5,
-    "refAudios": 5,
-    "supportsFrames": false,
-    "remark": ""
-  },
-  {
     "id": "gpt-image-2-sync",
     "name": "Gpt Image 2 Sync",
     "kind": "image",
@@ -211,6 +133,129 @@ export const CATALOG_MODELS = [
     "remark": "异步；固定 10s/720p；支持文生、最多 7 张参考图、首尾帧（first_image/last_image）"
   },
   {
+    "id": "omni-1.2",
+    "name": "Gemini Omni 1.2",
+    "kind": "video",
+    "docPath": "api-reference/gemini-omni/create-1.2",
+    "priceMode": "per_task",
+    "price": "5.5–15 积分/次",
+    "resolutions": [
+      "720p"
+    ],
+    "ratios": [
+      "9:16",
+      "16:9"
+    ],
+    "durationText": "10s, 15s",
+    "refImages": 7,
+    "refVideos": 1,
+    "refAudios": 0,
+    "supportsFrames": false,
+    "remark": "异步；固定 10s/720p；支持文生、最多 7 张参考图"
+  },
+  {
+    "id": "seedance2.6-ac",
+    "name": "Seedance 2.6 AC",
+    "kind": "video",
+    "docPath": "api-reference/seedance/26/create-ac",
+    "priceMode": "per_task",
+    "price": "45 积分/次",
+    "resolutions": [
+      "720p"
+    ],
+    "ratios": [
+      "21:9",
+      "16:9",
+      "4:3",
+      "1:1",
+      "3:4",
+      "9:16"
+    ],
+    "durationText": "4–30s",
+    "refImages": 30,
+    "refVideos": 10,
+    "refAudios": 10,
+    "supportsFrames": true,
+    "remark": "按次；720p；时长 4–30 秒（默认 30s）；支持 30 图、10 视频、10 音频（合计最多 30 项）；支持纯音频参考"
+  },
+  {
+    "id": "seedance2.6-flash-ac",
+    "name": "Seedance 2.6 Flash按次",
+    "kind": "video",
+    "docPath": "api-reference/seedance/26/create-flash-ac",
+    "priceMode": "per_task",
+    "price": "14 积分/次",
+    "resolutions": [
+      "480p"
+    ],
+    "ratios": [
+      "16:9",
+      "9:16",
+      "4:3",
+      "3:4",
+      "1:1"
+    ],
+    "durationText": "4–30s",
+    "refImages": 10,
+    "refVideos": 5,
+    "refAudios": 5,
+    "supportsFrames": false,
+    "remark": "按次；480p, 10图5视5音频，支持4-30秒，原生过人脸，参考视频不加收费用，按次计费。"
+  },
+  {
+    "id": "seedance2.6",
+    "name": "Seedance 2.6",
+    "kind": "video",
+    "docPath": "api-reference/seedance/26/create",
+    "priceMode": "per_second",
+    "price": "3.76–43.33 积分/s",
+    "resolutions": [
+      "720p",
+      "1080p",
+      "4k"
+    ],
+    "ratios": [
+      "21:9",
+      "16:9",
+      "4:3",
+      "1:1",
+      "3:4",
+      "9:16"
+    ],
+    "durationText": "4–30s",
+    "refImages": 30,
+    "refVideos": 10,
+    "refAudios": 10,
+    "supportsFrames": true,
+    "remark": "按输出秒计费；720p/1080p/4k；时长 4–30s（带参考视频/edit 可传 -1）；图≤30 视频≤10 音频≤10（总数≤50）；支持首尾帧、reference、edit、extend"
+  },
+  {
+    "id": "seedance2.6-flash",
+    "name": "Seedance 2.6 Flash",
+    "kind": "video",
+    "docPath": "api-reference/seedance/26/create-flash",
+    "priceMode": "per_second",
+    "price": "1.4–7.66 积分/s",
+    "resolutions": [
+      "720p",
+      "1080p"
+    ],
+    "ratios": [
+      "21:9",
+      "16:9",
+      "4:3",
+      "1:1",
+      "3:4",
+      "9:16"
+    ],
+    "durationText": "4–30s",
+    "refImages": 10,
+    "refVideos": 5,
+    "refAudios": 5,
+    "supportsFrames": true,
+    "remark": "按输出秒计费；720p/1080p；时长 4–30s（带参考视频/edit 可传 -1）；图≤10 视频≤5 音频≤5（总数≤20）；支持首尾帧、reference、edit、extend"
+  },
+  {
     "id": "gpt-image-2.5",
     "name": "Gpt Image 2.5",
     "kind": "image",
@@ -241,12 +286,58 @@ export const CATALOG_MODELS = [
     "remark": "同步文生图；按张；1K；quality 不影响单价"
   },
   {
-    "id": "omni-1.2",
-    "name": "Gemini Omni 1.2",
+    "id": "seedance2.5",
+    "name": "Seedance 2.5",
     "kind": "video",
-    "docPath": "api-reference/gemini-omni/create-1.2",
+    "docPath": "api-reference/seedance/25/create",
+    "priceMode": "per_second",
+    "price": "2–12 积分/s",
+    "resolutions": [
+      "480p",
+      "720p"
+    ],
+    "ratios": [
+      "16:9",
+      "9:16",
+      "1:1",
+      "4:3",
+      "3:4"
+    ],
+    "durationText": "5–30s",
+    "refImages": 30,
+    "refVideos": 10,
+    "refAudios": 10,
+    "supportsFrames": false,
+    "remark": "按秒；480p；时长 5–30s；满参；不支持首尾帧"
+  },
+  {
+    "id": "seedance2.5-ac",
+    "name": "Seedance 2.5 720p 按次",
+    "kind": "video",
+    "docPath": "api-reference/seedance/25/create-720p-ac",
     "priceMode": "per_task",
-    "price": "5.5–15 积分/次",
+    "price": "40 积分/次",
+    "resolutions": [
+      "720p"
+    ],
+    "ratios": [
+      "16:9",
+      "9:16"
+    ],
+    "durationText": "4–30s",
+    "refImages": 30,
+    "refVideos": 10,
+    "refAudios": 10,
+    "supportsFrames": false,
+    "remark": "固定 720p；时长 4–30s（按次计费，时长不计价）；支持文生、参考图/视频/音频；不支持首尾帧；人脸不打码"
+  },
+  {
+    "id": "seedance2.0-mini-ac",
+    "name": "Seedance 2.0 Mini 按次",
+    "kind": "video",
+    "docPath": "api-reference/seedance/20/create-mini-720p",
+    "priceMode": "per_task",
+    "price": "15 积分/次",
     "resolutions": [
       "720p"
     ],
@@ -254,38 +345,37 @@ export const CATALOG_MODELS = [
       "9:16",
       "16:9"
     ],
-    "durationText": "10s, 15s",
-    "refImages": 7,
-    "refVideos": 1,
+    "durationText": "15s",
+    "refImages": 10,
+    "refVideos": 0,
     "refAudios": 0,
     "supportsFrames": false,
-    "remark": "异步；固定 10s/720p；支持文生、最多 7 张参考图"
+    "remark": ""
   },
   {
-    "id": "minimax-h3",
-    "name": "MiniMax H3",
+    "id": "sd2-720p-dl",
+    "name": "Seedance 2.0 DL",
     "kind": "video",
-    "docPath": "api-reference/minimax-h3/create",
-    "priceMode": "per_second",
-    "price": "0.35–0.4 积分/s",
+    "docPath": "api-reference/common/model-catalog",
+    "priceMode": "per_task",
+    "price": "10 积分/次",
     "resolutions": [
-      "480p",
-      "768p"
+      "720p"
     ],
     "ratios": [
+      "21:9",
       "16:9",
-      "9:16",
-      "1:1",
       "4:3",
+      "1:1",
       "3:4",
-      "21:9"
+      "9:16"
     ],
     "durationText": "4–15s",
     "refImages": 9,
-    "refVideos": 9,
-    "refAudios": 9,
+    "refVideos": 0,
+    "refAudios": 0,
     "supportsFrames": false,
-    "remark": "按秒；480p/768p；文生或图视频音频参考合计不超过 9；时长 4–15 秒"
+    "remark": "固定 720p；时长固定 15s；文生 / 参考图≤10；按次计费"
   },
   {
     "id": "gpt-image-2.6",
@@ -317,6 +407,58 @@ export const CATALOG_MODELS = [
     "refAudios": 0,
     "supportsFrames": false,
     "remark": "异步；按张统一价"
+  },
+  {
+    "id": "seedance2.0-fast",
+    "name": "Seedance 2.0 Fast",
+    "kind": "video",
+    "docPath": "api-reference/seedance/20/create-fast",
+    "priceMode": "per_second",
+    "price": "0.6–1.2 积分/s",
+    "resolutions": [
+      "480p",
+      "720p"
+    ],
+    "ratios": [
+      "16:9",
+      "9:16",
+      "1:1",
+      "4:3",
+      "3:4",
+      "21:9"
+    ],
+    "durationText": "4–15s",
+    "refImages": 9,
+    "refVideos": 3,
+    "refAudios": 3,
+    "supportsFrames": false,
+    "remark": "按秒；480p/720p；时长 4–15 秒；文生 / 参考图≤9 / 参考视频≤3 / 参考音频≤3；不支持首尾帧"
+  },
+  {
+    "id": "seedance2.0-fast-ac",
+    "name": "Seedance 2.0 Fast AC",
+    "kind": "video",
+    "docPath": "api-reference/seedance/20/create-fast-ac",
+    "priceMode": "per_task",
+    "price": "5 积分/次",
+    "resolutions": [
+      "720p"
+    ],
+    "ratios": [
+      "16:9",
+      "9:16",
+      "1:1",
+      "4:3",
+      "3:4",
+      "21:9",
+      "auto"
+    ],
+    "durationText": "4–15s",
+    "refImages": 9,
+    "refVideos": 3,
+    "refAudios": 3,
+    "supportsFrames": false,
+    "remark": "按次；720p；时长 4–15 秒；文生 / 参考图≤9 / 参考视频≤3 / 参考音频≤3；不支持首尾帧"
   },
   {
     "id": "gpt-image-2.6-flare",
@@ -374,6 +516,32 @@ export const CATALOG_MODELS = [
     "remark": "异步；按秒；480p/768p；文生 / 图视频音频参考合计≤9；时长 4–15s"
   },
   {
+    "id": "minimax-h3",
+    "name": "MiniMax H3",
+    "kind": "video",
+    "docPath": "api-reference/minimax-h3/create",
+    "priceMode": "per_second",
+    "price": "0.35–0.4 积分/s",
+    "resolutions": [
+      "480p",
+      "768p"
+    ],
+    "ratios": [
+      "16:9",
+      "9:16",
+      "1:1",
+      "4:3",
+      "3:4",
+      "21:9"
+    ],
+    "durationText": "4–15s",
+    "refImages": 9,
+    "refVideos": 9,
+    "refAudios": 9,
+    "supportsFrames": false,
+    "remark": "按秒；480p/768p；文生或图视频音频参考合计不超过 9；时长 4–15 秒"
+  },
+  {
     "id": "gpt-image-2.6-sunburst",
     "name": "GPT Image 2.6 Sunburst",
     "kind": "image",
@@ -401,31 +569,6 @@ export const CATALOG_MODELS = [
     "refAudios": 0,
     "supportsFrames": false,
     "remark": "异步；按张统一价，quality 不影响单价"
-  },
-  {
-    "id": "wan3-ac",
-    "name": "Wan 3 按次",
-    "kind": "video",
-    "docPath": "api-reference/wan/create-ac",
-    "priceMode": "per_task",
-    "price": "30.5–30.6 积分/次",
-    "resolutions": [
-      "1080p",
-      "720p"
-    ],
-    "ratios": [
-      "16:9",
-      "9:16",
-      "4:3",
-      "3:4",
-      "1:1"
-    ],
-    "durationText": "2–30s",
-    "refImages": 10,
-    "refVideos": 5,
-    "refAudios": 5,
-    "supportsFrames": false,
-    "remark": "按次；1080p；时长 2–24s（按次计费，时长不计价）；比例 16:9/9:16/4:3/3:4/1:1；文生 / 参考图≤10 / 视频≤5 / 音频≤5；不支持首尾帧"
   },
   {
     "id": "nano-banana-2",
@@ -654,27 +797,6 @@ export const CATALOG_MODELS = [
     "remark": "异步；按张；1K；文生 / 参考图最多 8 张"
   },
   {
-    "id": "seedance2.0-mini-ac",
-    "name": "Seedance 2.0 Mini 按次",
-    "kind": "video",
-    "docPath": "api-reference/seedance/20/create-mini-720p",
-    "priceMode": "per_task",
-    "price": "15 积分/次",
-    "resolutions": [
-      "720p"
-    ],
-    "ratios": [
-      "9:16",
-      "16:9"
-    ],
-    "durationText": "15s",
-    "refImages": 10,
-    "refVideos": 0,
-    "refAudios": 0,
-    "supportsFrames": false,
-    "remark": ""
-  },
-  {
     "id": "muse-image",
     "name": "Muse Image",
     "kind": "image",
@@ -699,14 +821,14 @@ export const CATALOG_MODELS = [
     "remark": "按次；每次 1 张；文生 / 参考图最多 10 张；比例可省略"
   },
   {
-    "id": "sd2-720p-dl",
-    "name": "Seedance 2.0 DL",
+    "id": "magi-2",
+    "name": "Magi 2",
     "kind": "video",
-    "docPath": "api-reference/common/model-catalog",
-    "priceMode": "per_task",
-    "price": "10 积分/次",
+    "docPath": "api-reference/magi-2/create",
+    "priceMode": "per_second",
+    "price": "1.5 积分/s",
     "resolutions": [
-      "720p"
+      "1080p"
     ],
     "ratios": [
       "21:9",
@@ -715,136 +837,13 @@ export const CATALOG_MODELS = [
       "1:1",
       "3:4",
       "9:16"
-    ],
-    "durationText": "4–15s",
-    "refImages": 9,
-    "refVideos": 0,
-    "refAudios": 0,
-    "supportsFrames": false,
-    "remark": "固定 720p；时长固定 15s；文生 / 参考图≤10；按次计费"
-  },
-  {
-    "id": "seedance2.0-fast",
-    "name": "Seedance 2.0 Fast",
-    "kind": "video",
-    "docPath": "api-reference/seedance/20/create-fast",
-    "priceMode": "per_second",
-    "price": "0.6–1.2 积分/s",
-    "resolutions": [
-      "480p",
-      "720p"
-    ],
-    "ratios": [
-      "16:9",
-      "9:16",
-      "1:1",
-      "4:3",
-      "3:4",
-      "21:9"
-    ],
-    "durationText": "4–15s",
-    "refImages": 9,
-    "refVideos": 3,
-    "refAudios": 3,
-    "supportsFrames": false,
-    "remark": "按秒；480p/720p；时长 4–15 秒；文生 / 参考图≤9 / 参考视频≤3 / 参考音频≤3；不支持首尾帧"
-  },
-  {
-    "id": "seedance2.0-fast-ac",
-    "name": "Seedance 2.0 Fast AC",
-    "kind": "video",
-    "docPath": "api-reference/seedance/20/create-fast-ac",
-    "priceMode": "per_task",
-    "price": "5 积分/次",
-    "resolutions": [
-      "720p"
-    ],
-    "ratios": [
-      "16:9",
-      "9:16",
-      "1:1",
-      "4:3",
-      "3:4",
-      "21:9",
-      "auto"
-    ],
-    "durationText": "4–15s",
-    "refImages": 9,
-    "refVideos": 3,
-    "refAudios": 3,
-    "supportsFrames": false,
-    "remark": "按次；720p；时长 4–15 秒；文生 / 参考图≤9 / 参考视频≤3 / 参考音频≤3；不支持首尾帧"
-  },
-  {
-    "id": "seedance2.5",
-    "name": "Seedance 2.5",
-    "kind": "video",
-    "docPath": "api-reference/seedance/25/create",
-    "priceMode": "per_second",
-    "price": "2–12 积分/s",
-    "resolutions": [
-      "480p",
-      "720p"
-    ],
-    "ratios": [
-      "16:9",
-      "9:16",
-      "1:1",
-      "4:3",
-      "3:4"
-    ],
-    "durationText": "5–30s",
-    "refImages": 30,
-    "refVideos": 10,
-    "refAudios": 10,
-    "supportsFrames": false,
-    "remark": "按秒；480p；时长 5–30s；满参；不支持首尾帧"
-  },
-  {
-    "id": "seedance2.5-ac",
-    "name": "Seedance 2.5 720p 按次",
-    "kind": "video",
-    "docPath": "api-reference/seedance/25/create-720p-ac",
-    "priceMode": "per_task",
-    "price": "40 积分/次",
-    "resolutions": [
-      "720p"
-    ],
-    "ratios": [
-      "16:9",
-      "9:16"
-    ],
-    "durationText": "4–30s",
-    "refImages": 30,
-    "refVideos": 10,
-    "refAudios": 10,
-    "supportsFrames": false,
-    "remark": "固定 720p；时长 4–30s（按次计费，时长不计价）；支持文生、参考图/视频/音频；不支持首尾帧；人脸不打码"
-  },
-  {
-    "id": "seedance2.5-flash-ac",
-    "name": "Seedance 2.5 Flash 按次",
-    "kind": "video",
-    "docPath": "api-reference/seedance/25/create-flash-ac",
-    "priceMode": "per_task",
-    "price": "35 积分/次",
-    "resolutions": [
-      "720p"
-    ],
-    "ratios": [
-      "16:9",
-      "9:16",
-      "1:1",
-      "4:3",
-      "3:4",
-      "21:9"
     ],
     "durationText": "4–30s",
     "refImages": 10,
-    "refVideos": 0,
+    "refVideos": 5,
     "refAudios": 5,
     "supportsFrames": false,
-    "remark": "固定 720p；时长 4–30s（按次）；必须 1–10 张参考图；音频≤5；不支持参考视频和首尾帧"
+    "remark": ""
   },
   {
     "id": "pixverse-v7",
