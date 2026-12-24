@@ -20,7 +20,7 @@
     "/v1/images": {
       "post": {
         "summary": "Create nano-banana-3 image task",
-        "description": "Shows only fields and live limits supported by `nano-banana-3` (synced from `/v1/model/catalog` at 2026-12-24 04:22 UTC).",
+        "description": "Shows only fields and live limits supported by `nano-banana-3` (synced from `/v1/model/catalog` at 2026-12-24 04:41 UTC).",
         "operationId": "createImage",
         "tags": [
           "Images"

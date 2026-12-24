@@ -610,7 +610,32 @@ def _build_tailored_request_schema(
                 ),
                 "example": "1:1" if "1:1" in ratios else ratios[0],
             }
-        if any(mid.startswith("gpt-image-2") for mid in model_ids):
+        if any(mid.startswith("gpt-image-2.6") for mid in model_ids):
+            props["quality"] = {
+                "type": "string",
+                "enum": ["auto", "low", "medium", "high", "xhigh", "max"],
+                "default": "auto",
+                "description": "画质档位，默认 auto" if zh else "Quality tier, default auto",
+                "example": "medium",
+            }
+            props["output_format"] = {
+                "type": "string",
+                "enum": ["png", "jpeg", "webp", "svg", "gif"],
+                "description": (
+                    "输出格式（jpg 按 jpeg 处理；svg/gif 不能带参考图，gif 比例仅支持 auto 或省略）"
+                    if zh
+                    else "Output format (svg/gif do not accept reference images; gif ratio must be omitted or auto)"
+                ),
+            }
+            props["size"] = {
+                "type": "string",
+                "description": (
+                    "ratio 别名；不接受像素尺寸（如 1024x1024）"
+                    if zh
+                    else "Alias of ratio; pixel dimensions such as 1024x1024 are not accepted"
+                ),
+            }
+        elif any(mid.startswith("gpt-image-2") for mid in model_ids):
             props["quality"] = {
                 "type": "string",
                 "enum": ["low", "medium", "high"],

@@ -42,33 +42,15 @@ curl --request POST \
 
 <ModelLimitsCard model="seedream-5.5" locale="zh" />
 
-
-创建 Seedream 5.5 异步生图任务，支持普通生图和**图层拆分**。成功后返回 `task_id`，请用 [查询图片任务](/zh/api-reference/images/query) 轮询。普通生图读取 `data.result.image_url`，图层拆分同时读取 `data.result.image_urls`。
-
-GPT Image 2 见 [创建 GPT Image 2 任务](/zh/api-reference/images/create)。GPT Image 2.5 见 [创建 GPT Image 2.5 任务](/zh/api-reference/images/gpt-image-2.5)。GPT Image 2.6 见 [创建 GPT Image 2.6 任务](/zh/api-reference/images/gpt-image-2.6)。Nano Banana 系列见 [创建 Nano Banana 任务](/zh/api-reference/images/nano-banana)。Midjourney v9 见 [创建 Midjourney v9 任务](/zh/api-reference/images/midjourney-v9)。Muse Image 见 [创建 Muse Image 任务](/zh/api-reference/images/muse-image)。
-
 ## 模型
 
 | `model` | 说明 | `resolution` | 计费键 |
 | --- | --- | --- | --- |
 | `seedream-5.5` | 文生 / 参考图；每次 1 张 | `1K` / `2K`（也可用 `1k` / `2k`） | `seedream-5.5` / `seedream-5.5` |
 
+## 计费方式
+
 按分辨率对应的计费模型扣费（`per_task`，每次 1 张）。实际单价以 [模型目录](/zh/api-reference/common/model-catalog) 与创建响应中的 `cost` 为准。也可直接传计费键作为 `model`。
-
-## 请求参数
-
-| 字段 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| `model` | string | 是 | `seedream-5.5`，或 `seedream-5.5` / `seedream-5.5` |
-| `prompt` | string | 条件 | 文生图必填；有参考图时可为空。最长 **4000** 字符 |
-| `n` | int | 否 | 固定 **1** |
-| `ratio` | string | 否 | 画面比例；也可用 `size`。可选：`1:1` / `16:9` / `9:16` / `4:3` / `3:4` / `3:2` / `2:3` / `21:9` / `5:4` / `4:5`。图层拆分时不可传 |
-| `size` | string | 否 | `ratio` 别名。图层拆分时不可传 |
-| `resolution` | string | 否 | 分辨率档位，默认 `1K` |
-| `images` | string[] | 否 | 参考图公网 URL，最多 **8** 张。图层拆分时必须恰好 **1** 张 |
-| `layer` | boolean | 否 | 默认 `false`。为 `true` 时按图层交付，详见下文「图层拆分」 |
-| `layer_max_count` | int | 否 | 仅 `layer` 为 `true` 时生效。图层上限 **2**–**30**。传了按该值预扣并作为上限；不传则默认 8 层，只预扣 1 张单价，完成后按实际张数结算 |
-| `smart_queue` | bool | 否 | 默认 `false`。为 `true` 时，近期成功率过低会先保持 `queued`，恢复后再提交（最长约 2 小时）。详见 [智能排队](/zh/api-reference/common/smart-queue) |
 
 ## 图层拆分
 

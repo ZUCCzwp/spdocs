@@ -43,16 +43,15 @@ curl --request POST \
 
 <ModelLimitsCard model="pixverse-v7" locale="en" />
 
-
-Create a **PixVerse V7** video via `POST /v1/videos` with `model` set to `pixverse-v7`. Poll [Query video task](/en/api-reference/common/query) for `result.video_url`.
-
-Billing is `per_task`. Duration controls output length only and does not multiply the price. Check the live unit price in the [model catalog](/en/api-reference/common/model-catalog) and the `cost` field on create. Output includes audio by default.
-
 ## Models
 
 | `model` | Billing | Duration | Resolution |
 | --- | --- | --- | --- |
 | `pixverse-v7` | `per_task` | **3–60** seconds (default **5**) | `720p` |
+
+## Billing
+
+Billing is `per_task`. Duration controls output length only and does not multiply the price. Check the live unit price in the [model catalog](/en/api-reference/common/model-catalog) and the `cost` field on create. Output includes audio by default.
 
 ## Mode selection
 
@@ -73,22 +72,6 @@ Billing is `per_task`. Duration controls output length only and does not multipl
 | Audios | **5** |
 
 Reference media must be public `https://` URLs.
-
-## Request fields
-
-| Field | Type | Required | Description |
-| --- | --- | --- | --- |
-| `model` | string | yes | `pixverse-v7` |
-| `prompt` | string | yes | Generation prompt; max **20000** characters |
-| `duration` / `seconds` | int \| string | no | **3–60**; default **5**; string values such as `"5"` are accepted |
-| `aspect_ratio` / `ratio` | string | no | `16:9` / `9:16` / `1:1` / `4:3` / `3:4` / `21:9` / `3:2` / `2:3`; default `16:9` |
-| `resolution` | string | no | `720p` only; default `720p` |
-| `first_image` / `first_image_url` | string | no | First-frame URL; mutually exclusive with references |
-| `last_image` / `last_image_url` | string | no | Last-frame URL; requires first frame |
-| `images` / `reference_images` | string[] | no | Reference images, max **30** |
-| `videos` / `reference_videos` | string[] | no | Reference videos, max **5** |
-| `audios` / `reference_audios` | string[] | no | Reference audios, max **5** |
-| `smart_queue` | bool | no | Default `false`. When `true`, a very low recent success rate keeps the task `queued` until recovery (up to about 2 hours). See [Smart queue](/en/api-reference/common/smart-queue) |
 
 ## Examples
 

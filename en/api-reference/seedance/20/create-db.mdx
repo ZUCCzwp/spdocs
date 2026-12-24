@@ -41,10 +41,6 @@ curl --request POST \
 
 </ResponseExample>
 
-Create a Seedance **2.0 DB** video via `POST /v1/videos` with `model` set to `sd2-720p-db`. Poll [Query video task](/en/api-reference/common/query) for `result.video_url`.
-
-Billed per task (duration is 5 / 10 / 15 seconds and does not multiply price).
-
 ## Models
 
 | `model` | Billing | Duration | Resolution |
@@ -52,6 +48,10 @@ Billed per task (duration is 5 / 10 / 15 seconds and does not multiply price).
 | `sd2-720p-db` | `per_task` | **5** / **10** / **15** seconds | Fixed **720p** |
 
 First/last frames, reference videos, and reference audios are not supported.
+
+## Billing
+
+Billed per task (duration is 5 / 10 / 15 seconds and does not multiply price).
 
 ## Request parameters
 

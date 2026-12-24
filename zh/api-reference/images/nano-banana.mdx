@@ -42,11 +42,6 @@ curl --request POST \
 
 <ModelLimitsCard models={["nano-banana-2", "nano-banana-2.1", "nano-banana-pro"]} locale="zh" />
 
-
-创建 Nano Banana 异步生图任务。成功后返回 `task_id`，请用 [查询图片任务](/zh/api-reference/images/query) 轮询，完成后从 `result.image_url` 取图。
-
-GPT Image 2 见 [创建 GPT Image 2 任务](/zh/api-reference/images/create)。GPT Image 2.5 见 [创建 GPT Image 2.5 任务](/zh/api-reference/images/gpt-image-2.5)。GPT Image 2.6 见 [创建 GPT Image 2.6 任务](/zh/api-reference/images/gpt-image-2.6)。Nano Banana 3 见 [创建 Nano Banana 3 任务](/zh/api-reference/images/nano-banana-3)。Seedream 5.5 见 [创建 Seedream 5.5 任务](/zh/api-reference/images/seedream-5.5)。
-
 ## 模型
 
 | `model` | 说明 | `resolution` | 计费键示例 |
@@ -55,20 +50,9 @@ GPT Image 2 见 [创建 GPT Image 2 任务](/zh/api-reference/images/create)。G
 | `nano-banana-2.1` | 高效迭代，提升细节与文字表现 | `1k` / `2k` / `4k` | `nanobanana2.1-2k` |
 | `nano-banana-pro` | 商业级细节与光影 | `1k` / `2k` / `4k` | `nanobananapro-4k` |
 
+## 计费方式
+
 按分辨率对应的计费模型扣费（`per_task`，每次 1 张）。实际单价以 [模型目录](/zh/api-reference/common/model-catalog) 与创建响应中的 `cost` 为准。
-
-## 请求参数
-
-| 字段 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| `model` | string | 是 | 见上表 |
-| `prompt` | string | 条件 | 文生图必填；有参考图时可为空。最长 **10000** 字符 |
-| `n` | int | 否 | 固定 **1**（不传或传其他值均按 1 张） |
-| `ratio` | string | 否 | 画面比例；也可用 `size`。常用 `1:1` / `9:16` / `16:9` / `auto` |
-| `size` | string | 否 | `ratio` 别名 |
-| `resolution` | string | 否 | 分辨率档位，默认 `1k`（见上表） |
-| `images` | string[] | 否 | 参考图公网 URL，最多 **5** 张 |
-| `smart_queue` | bool | 否 | 默认 `false`。为 `true` 时，近期成功率过低会先保持 `queued`，恢复后再提交（最长约 2 小时）。详见 [智能排队](/zh/api-reference/common/smart-queue) |
 
 ## 示例
 

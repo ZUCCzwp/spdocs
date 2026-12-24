@@ -43,11 +43,6 @@ curl --request POST \
 
 <ModelLimitsCard models={["gpt-image-2", "gpt-image-2-sync"]} locale="en" />
 
-
-Create an async GPT Image 2 task. Poll with [Query image task](/en/api-reference/images/query) and read `result.image_url` when completed.
-
-For GPT Image 2.5, see [Create GPT Image 2.5 task](/en/api-reference/images/gpt-image-2.5). For GPT Image 2.6, see [Create GPT Image 2.6 task](/en/api-reference/images/gpt-image-2.6). For Nano Banana, see [Create Nano Banana task](/en/api-reference/images/nano-banana). For Seedream 5.5, see [Create Seedream 5.5 task](/en/api-reference/images/seedream-5.5). For Midjourney v9, see [Create Midjourney v9 task](/en/api-reference/images/midjourney-v9). For Muse Image, see [Create Muse Image task](/en/api-reference/images/muse-image).
-
 ## Models
 
 | `model` | Notes | Billing |
@@ -56,6 +51,8 @@ For GPT Image 2.5, see [Create GPT Image 2.5 task](/en/api-reference/images/gpt-
 | `gpt-image-2-low` | Low tier | `per_task` |
 | `gpt-image-2-medium` | Medium tier | `per_task` |
 | `gpt-image-2-high` | High tier | `per_task` |
+
+## Billing
 
 If `model` is `gpt-image-2` and `quality` is `low` / `medium` / `high`, billing uses the matching `gpt-image-2-*` model. Default `quality` is `auto`.
 

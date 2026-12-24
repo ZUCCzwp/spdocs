@@ -43,16 +43,15 @@ curl --request POST \
 
 <ModelLimitsCard model="happywan" locale="en" />
 
-
-Create a **HappyWan** video via `POST /v1/videos` with `model` set to `happywan`. Poll [Query video task](/en/api-reference/common/query) for `result.video_url`.
-
-Billing is `per_second`. Pick the tier with `resolution`; cost = unit price for that resolution × requested duration. Check the live unit price in the [model catalog](/en/api-reference/common/model-catalog) and the `cost` field on create. Output includes audio by default.
-
 ## Models
 
 | `model` | Billing | Duration | Resolution |
 | --- | --- | --- | --- |
 | `happywan` | `per_second` | **20–45** seconds | `480p` / `720p` / `1080p` (default `480p`) |
+
+## Billing
+
+Billing is `per_second`. Pick the tier with `resolution`; cost = unit price for that resolution × requested duration. Check the live unit price in the [model catalog](/en/api-reference/common/model-catalog) and the `cost` field on create. Output includes audio by default.
 
 ## Mode selection
 
@@ -73,23 +72,6 @@ Billing is `per_second`. Pick the tier with `resolution`; cost = unit price for 
 | Audios | **10** |
 
 Reference media must be public `https://` URLs.
-
-## Request fields
-
-| Field | Type | Required | Description |
-| --- | --- | --- | --- |
-| `model` | string | yes | `happywan` |
-| `prompt` | string | yes | Generation prompt |
-| `duration` / `seconds` | int \| string | no | **20–45**; default **20**; string values such as `"20"` are accepted |
-| `aspect_ratio` / `ratio` | string | no | `16:9` / `9:16` / `1:1` / `4:3` / `3:4` / `21:9` / `adaptive`; default `16:9` |
-| `resolution` | string | no | `480p` / `720p` / `1080p`; default `480p` |
-| `first_image` / `first_image_url` | string | no | First-frame URL |
-| `last_image` / `last_image_url` | string | no | Last-frame URL; requires first frame |
-| `images` / `reference_images` | string[] | no | Reference images, max **50** |
-| `videos` / `reference_videos` | string[] | no | Reference videos, max **1** |
-| `audios` / `reference_audios` | string[] | no | Reference audios, max **10** |
-| `negative_prompt` | string | no | Content to avoid |
-| `smart_queue` | bool | no | Default `false`. When `true`, a very low recent success rate keeps the task `queued` until recovery (up to about 2 hours). See [Smart queue](/en/api-reference/common/smart-queue) |
 
 ## Examples
 

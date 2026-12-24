@@ -43,33 +43,19 @@ curl --request POST \
 
 <ModelLimitsCard model="gpt-image-2.6" locale="zh" />
 
-
-创建 GPT Image 2.6 异步生图任务。成功后返回 `task_id`，请用 [查询图片任务](/zh/api-reference/images/query) 轮询，完成后从 `result.image_url` 取图。
-
-按模型计费的变体见：[Flare](/zh/api-reference/images/gpt-image-2.6-flare)、[Sunburst](/zh/api-reference/images/gpt-image-2.6-sunburst)。GPT Image 2 见 [创建 GPT Image 2 任务](/zh/api-reference/images/create)。GPT Image 2.5 见 [创建 GPT Image 2.5 任务](/zh/api-reference/images/gpt-image-2.5)。Nano Banana 见 [创建 Nano Banana 任务](/zh/api-reference/images/nano-banana)。
-
 ## 模型
 
 | `model` | 说明 | `resolution` | 计费键 |
 | --- | --- | --- | --- |
 | `gpt-image-2.6` | 文生 / 参考图；每次 1 张 | `1k`（也可用 `1K`） | `gpt-image-2.6-1k` |
 
+## 计费方式
+
+按模型计费的变体见：[Flare](/zh/api-reference/images/gpt-image-2.6-flare)、[Sunburst](/zh/api-reference/images/gpt-image-2.6-sunburst)。
+
 按分辨率对应的计费模型扣费（`per_task`，每次 1 张）。省略 `resolution` 时按 `1k` 计费。也可以直接把计费键当作 `model`。可用档位与单价以 [模型目录](/zh/api-reference/common/model-catalog) 和创建响应里的 `cost` 为准。
 
 Flare / Sunburst 是同系列的其他公开模型，按模型名计费、不按 `resolution` 分档，见对应文档。
-
-## 请求参数
-
-| 字段 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| `model` | string | 是 | `gpt-image-2.6`，或直接传 `gpt-image-2.6-1k` |
-| `prompt` | string | 是 | 提示词，1–32000 字符 |
-| `resolution` | string | 否 | `1k`（默认）。决定计费键 |
-| `n` | int | 否 | 只支持 **1**。省略时按 1 张计费 |
-| `ratio` | string | 否 | `auto`、`1:1`、`3:2`、`2:3`、`4:3`、`3:4`、`5:4`、`4:5`、`16:9`、`9:16`、`21:9` |
-| `size` | string | 否 | `ratio` 别名。也可传像素尺寸（如 `1024x1024`） |
-| `images` | string[] | 否 | 参考图公网 URL，最多 **16** 张 |
-| `smart_queue` | bool | 否 | 默认 `false`。为 `true` 时，近期成功率过低会先保持 `queued`，恢复后再提交（最长约 2 小时）。详见 [智能排队](/zh/api-reference/common/smart-queue) |
 
 ## 示例
 

@@ -40,14 +40,16 @@ curl --request POST \
 
 </ResponseExample>
 
-Create a **Wan 3.0 Prime** (special-price) video asynchronously. Use `POST /v1/videos` with a billing key: `wan3.0-prime` or `wan3.0-prime`. On success you get a `task_id`. Poll [Query video task](/en/api-reference/common/query) and read `result.video_url` when the task completes.
-
 ## Models
 
 | `model` | Notes | Duration | Resolution |
 | --- | --- | --- | --- |
 | `wan3.0-prime` | Billing key: 720p | **10–30** seconds | `720p` |
 | `wan3.0-prime` | Billing key: 1080p | **8–30** seconds | `1080p` |
+
+## Billing
+
+Create a **Wan 3.0 Prime** (special-price) video asynchronously. Use `POST /v1/videos` with a billing key: `wan3.0-prime` or `wan3.0-prime`. On success you get a `task_id`. Poll [Query video task](/en/api-reference/common/query) and read `result.video_url` when the task completes.
 
 Billing is `per_second`. Cost = unit price for that resolution × requested duration. Live unit prices come from the [model catalog](/en/api-reference/common/model-catalog) and the `cost` field in responses.
 
@@ -71,20 +73,6 @@ This API does **not** support first/last-frame fields.
 | Audios | **5** |
 
 Reference media must be publicly reachable URLs.
-
-## Request fields
-
-| Field | Type | Required | Notes |
-| --- | --- | --- | --- |
-| `model` | string | yes | `wan3.0-prime` / `wan3.0-prime`. `wan3.0-prime` plus `resolution` also works |
-| `prompt` | string | yes | Generation description, 1–5000 characters |
-| `duration` / `seconds` | int \| string | no | 720p: **10–30**; 1080p: **8–30**. Defaults to the tier minimum. Strings like `"15"` are accepted |
-| `aspect_ratio` / `ratio` | string | no | `16:9`, `9:16`, `1:1`; default `16:9` |
-| `resolution` | string | no | `720p` or `1080p`. Must match a resolution-locked billing key when that key is used |
-| `images` / `reference_images` | string[] | no | Up to **10** image URLs |
-| `videos` / `reference_videos` | string[] | no | Up to **5** video URLs |
-| `audios` / `reference_audios` | string[] | no | Up to **5** audio URLs |
-| `smart_queue` | bool | no | Default `false`. When `true`, low recent success rates keep the task `queued` until recovery (up to ~2 hours). See [Smart queue](/en/api-reference/common/smart-queue) |
 
 ## Examples
 

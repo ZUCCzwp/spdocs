@@ -44,16 +44,15 @@ curl --request POST \
 
 <ModelLimitsCard model="magi-2" locale="en" />
 
-
-Create a **Magi 2** video via `POST /v1/videos` with `model` set to `magi-2`. Poll [Query video task](/en/api-reference/common/query) for `result.video_url`.
-
-Billing is `per_second`; cost = unit price × requested duration. Check the live unit price in the [model catalog](/en/api-reference/common/model-catalog) and the `cost` field on create.
-
 ## Models
 
 | `model` | Billing | Duration | Resolution |
 | --- | --- | --- | --- |
 | `magi-2` | `per_second` | **4–30** seconds | `1080p` |
+
+## Billing
+
+Billing is `per_second`; cost = unit price × requested duration. Check the live unit price in the [model catalog](/en/api-reference/common/model-catalog) and the `cost` field on create.
 
 ## Mode selection
 
@@ -73,21 +72,6 @@ Billing is `per_second`; cost = unit price × requested duration. Check the live
 | Audios | **5** |
 
 Reference media must be public `https://` URLs.
-
-## Request fields
-
-| Field | Type | Required | Description |
-| --- | --- | --- | --- |
-| `model` | string | yes | `magi-2` |
-| `prompt` | string | yes | Generation prompt |
-| `duration` / `seconds` | int \| string | no | **4–30** seconds integer; string values such as `"5"` are accepted |
-| `aspect_ratio` / `ratio` | string | no | `21:9` / `16:9` / `4:3` / `1:1` / `3:4` / `9:16` |
-| `resolution` | string | no | `1080p` |
-| `images` / `reference_images` | string[] | no | Reference images, max **10** |
-| `videos` / `reference_videos` | string[] | no | Reference videos, max **5** |
-| `audios` / `reference_audios` | string[] | no | Reference audios, max **5** |
-| `negative_prompt` | string | no | Content to avoid |
-| `smart_queue` | bool | no | Default `false`. When `true`, a very low recent success rate keeps the task `queued` until recovery (up to about 2 hours). See [Smart queue](/en/api-reference/common/smart-queue) |
 
 ## Examples
 

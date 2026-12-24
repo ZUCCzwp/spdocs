@@ -43,11 +43,6 @@ curl --request POST \
 
 <ModelLimitsCard model="muse-video-v2" locale="en" />
 
-
-Create a **Muse Video 2** video via `POST /v1/videos` with `model` set to `muse-video-v2`. Poll [Query video task](/en/api-reference/common/query) for `result.video_url`.
-
-Billing is `per_second`. Use `resolution` to pick the tier (`muse-video-v2-720p` or `muse-video-v2-1080p`); cost = tier unit price × requested duration. Check the live unit price in the [model catalog](/en/api-reference/common/model-catalog) and the `cost` field on create.
-
 ## Models
 
 | `model` | Billing | Duration | Resolution |
@@ -55,6 +50,10 @@ Billing is `per_second`. Use `resolution` to pick the tier (`muse-video-v2-720p`
 | `muse-video-v2` | `per_second` | **5 / 6 / 7 / 8 / 9 / 10 / 15 / 20 / 30 / 40 / 50 / 60** seconds (default **10**) | `720p` (default) / `1080p` |
 
 Aliases such as `muse-video-2`, `muse-videos-2`, `muse-videos-v2` (including underscore forms), or explicit tier names `muse-video-v2-720p` and `muse-video-v2-1080p` are also accepted.
+
+## Billing
+
+Billing is `per_second`. Use `resolution` to pick the tier (`muse-video-v2-720p` or `muse-video-v2-1080p`); cost = tier unit price × requested duration. Check the live unit price in the [model catalog](/en/api-reference/common/model-catalog) and the `cost` field on create.
 
 ## Mode selection
 
@@ -75,25 +74,6 @@ Aliases such as `muse-video-2`, `muse-videos-2`, `muse-videos-v2` (including und
 | Audios | **5** |
 
 Media URLs must be public `https://` links, or links returned by [Upload file](/en/api-reference/common/files-upload).
-
-## Request fields
-
-| Field | Type | Required | Description |
-| --- | --- | --- | --- |
-| `model` | string | yes | `muse-video-v2` (or `muse-video-v2-720p` / `muse-video-v2-1080p`) |
-| `prompt` | string | yes | Generation prompt (non-empty) |
-| `duration` / `seconds` | int \| string | no | Must be one of `5`, `6`, `7`, `8`, `9`, `10`, `15`, `20`, `30`, `40`, `50`, `60`; default **10**; string values such as `"15"` are accepted |
-| `aspect_ratio` / `ratio` | string | no | `16:9` / `9:16` / `1:1` / `4:3` / `3:4` / `21:9` |
-| `orientation` | string | no | `portrait` / `vertical` → `9:16`; `landscape` / `horizontal` → `16:9` |
-| `size` | string | no | A ratio, or `1280x720` / `1920x1080` / `720x1280` / `1080x1920` |
-| `resolution` / `quality` | string | no | `720p` (default, or `720`) or `1080p` (or `1080`); if omitted and `model` ends with `-1080p`, `1080p` is used |
-| `first_image` / `first_image_url` | string | no | First-frame URL; mutually exclusive with references |
-| `last_image` / `last_image_url` | string | no | Last-frame URL; requires `first_image` |
-| `first_last_frame` | boolean | no | When `true`, the first 1–2 `images` are used as first and last frames (same for `generation_type: "frame"`) |
-| `images` / `reference_images` / `image_urls` / `reference_image_urls` | string[] | no | Reference images, max **20** |
-| `videos` / `reference_videos` / `video_urls` | string[] | no | Reference videos, max **5** |
-| `audios` / `reference_audios` | string[] | no | Reference audios, max **5** |
-| `smart_queue` | bool | no | Default `false`. When `true`, a very low recent success rate keeps the task `queued` until recovery (up to about 2 hours). See [Smart queue](/en/api-reference/common/smart-queue) |
 
 ## Examples
 

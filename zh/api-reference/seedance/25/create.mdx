@@ -42,9 +42,6 @@ curl --request POST \
 
 <ModelLimitsCard model="seedance2.5" locale="zh" />
 
-
-异步生成 **Seedance 2.5** 视频。使用统一入口 `POST /v1/videos`，直接传计费键 `seedance2.5` / `seedance2.5` / `seedance2.5`。成功返回 `task_id`，用 [查询视频任务](/zh/api-reference/common/query) 轮询，完成后从 `result.video_url` 取片。
-
 ## 模型
 
 | `model` | 说明 | 时长 | 分辨率 |
@@ -52,6 +49,10 @@ curl --request POST \
 | `seedance2.5` | 计费键：480p | **5–30** 秒 | `480p` |
 | `seedance2.5` | 计费键：720p | **5–30** 秒 | `720p` |
 | `seedance2.5` | 计费键：1080p | **5–30** 秒 | `1080p` |
+
+## 计费方式
+
+使用统一入口 `POST /v1/videos`，直接传计费键 `seedance2.5` / `seedance2.5` / `seedance2.5`。
 
 计费方式为 `per_second`（按秒）。费用 = 该分辨率单价 × 请求时长。实际单价以 [模型目录](/zh/api-reference/common/model-catalog) 与响应中的 `cost` 为准。
 
@@ -73,18 +74,6 @@ curl --request POST \
 | 音频 | **10** |
 
 参考素材须为公网可访问的 URL。
-
-## 请求参数
-
-| 字段 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| `model` | string | 是 | `seedance2.5` / `seedance2.5` / `seedance2.5` |
-| `prompt` | string | 是 | 生成描述 |
-| `duration` / `seconds` | int \| string | 否 | **5–30**；未传时默认 **5**。字符串亦可（如 `"10"`） |
-| `aspect_ratio` / `ratio` | string | 否 | `16:9`、`9:16`、`1:1`、`4:3`、`3:4`；默认 `9:16` |
-| `images` / `reference_images` | string[] | 否 | 参考图 URL，最多 **30** 张 |
-| `audios` / `reference_audios` | string[] | 否 | 参考音频 URL，最多 **10** 段 |
-| `smart_queue` | bool | 否 | 默认 `false`。为 `true` 时，近期成功率过低会先保持 `queued`，恢复后再提交（最长约 2 小时）。详见 [智能排队](/zh/api-reference/common/smart-queue) |
 
 ## 示例
 

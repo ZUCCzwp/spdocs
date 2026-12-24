@@ -44,13 +44,6 @@ curl --request POST \
 
 <ModelLimitsCard model="seedance2.6-ac" locale="en" />
 
-Create a Seedance **2.6 Per-Task** video via `POST /v1/videos` with `model` set to `seedance2.6-ac`. Poll [Query video task](/en/api-reference/common/query) for `result.video_url`.
-
-Billing is `per_second`, priced per `resolution` tier. Check the live unit price in the [model catalog](/en/api-reference/common/model-catalog) and the `cost` field on create.
-
-- Text-to-video, first/last frames, or image/audio-only refs: billed by requested output duration (unit price × `duration`/`seconds`).
-- With reference video(s): create pre-holds a fixed **30** seconds for the reference portion; on completion, settle as output duration + actual reference-video duration (refund or top-up). Query may include a `billing_duration` breakdown.
-
 ## Models
 
 | `model` | Billing | Duration | Resolution |
@@ -58,6 +51,13 @@ Billing is `per_second`, priced per `resolution` tier. Check the live unit price
 | `seedance2.6-ac` | `per_second` | **4–30** seconds | `720p` / `1080p` / `4k` (default `720p`) |
 
 Supports text-to-video, first/last frames (`first_image` / `last_image`), and image / video / audio references. First/last frames and reference media are mutually exclusive.
+
+## Billing
+
+Billing is `per_second`, priced per `resolution` tier. Check the live unit price in the [model catalog](/en/api-reference/common/model-catalog) and the `cost` field on create.
+
+- Text-to-video, first/last frames, or image/audio-only refs: billed by requested output duration (unit price × `duration`/`seconds`).
+- With reference video(s): create pre-holds a fixed **30** seconds for the reference portion; on completion, settle as output duration + actual reference-video duration (refund or top-up). Query may include a `billing_duration` breakdown.
 
 ## Mode selection
 
@@ -69,21 +69,7 @@ Supports text-to-video, first/last frames (`first_image` / `last_image`), and im
 
 Describe each reference's role and index in `prompt` (for example image 1, video 1, audio 1).
 
-## Request fields
-
-| Field | Type | Required | Description |
-| --- | --- | --- | --- |
-| `model` | string | yes | `seedance2.6-ac` |
-| `prompt` | string | yes | Generation prompt, max **15,000** characters |
-| `duration` / `seconds` | int \| string | no | **4–30**; default 5; string values such as `"5"` are accepted |
-| `aspect_ratio` / `ratio` | string | no | `16:9` / `9:16` / `1:1` / `4:3` / `3:4` / `21:9`; default `16:9` |
-| `resolution` | string | no | `720p` / `1080p` / `4k`; default `720p` |
-| `first_image` | string | no | First-frame image URL; mutually exclusive with reference media |
-| `last_image` | string | no | Last-frame image URL; requires `first_image` |
-| `images` / `reference_images` | string[] | no | Reference images, max **30** |
-| `videos` / `reference_videos` | string[] | no | Reference videos, max **10** |
-| `audios` / `reference_audios` | string[] | no | Reference audios, max **10** (combined total ≤ **50**) |
-| `smart_queue` | bool | no | Default `false`. When `true`, a very low recent success rate keeps the task `queued` until recovery (up to about 2 hours). See [Smart queue](/en/api-reference/common/smart-queue) |
+## Notes
 
 Reference media and frame images must be public `https://` URLs.
 

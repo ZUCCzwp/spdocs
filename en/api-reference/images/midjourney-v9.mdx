@@ -47,9 +47,6 @@ curl --request POST \
 
 <ModelLimitsCard model="midjourney-v9" locale="en" />
 
-
-Create an async Midjourney v9 image task. Poll with [Query image task](/en/api-reference/images/query).
-
 When generation finishes, read `data.result.image_url` (first image) and `data.result.image_urls` (all candidates). Follow-up actions also return `data.result.buttons`. For `describe`, read `data.result.descriptions`.
 
 Other image models: [GPT Image 2](/en/api-reference/images/create), [GPT Image 2.6](/en/api-reference/images/gpt-image-2.6), [Nano Banana](/en/api-reference/images/nano-banana), [Seedream 5.5](/en/api-reference/images/seedream-5.5), [Muse Image](/en/api-reference/images/muse-image).
@@ -60,10 +57,12 @@ Other image models: [GPT Image 2](/en/api-reference/images/create), [GPT Image 2
 | --- | --- | --- | --- |
 | `midjourney-v9` | Text-to-image / reference / follow-up actions; `n` is always 1 | `1K` / `2K` / `4K` (also `1k` / `2k` / `4k`) | `midjourney-v9-1k` / `midjourney-v9-2k` / `midjourney-v9-4k` |
 
-Billing is by resolution (`per_task`, one submit per request). If you omit `resolution`, billing uses `1K`. Follow-up actions without a resolution bill as `2K`. You may also pass a billing key as `model`. Check [Model catalog](/en/api-reference/common/model-catalog) and the create response `cost` for live prices.
-
 - `1K` / `2K`: usually up to 4 candidate images.
 - `4K`: auto-upscales and usually returns one final image; do not combine with `hd`.
+
+## Billing
+
+Billing is by resolution (`per_task`, one submit per request). If you omit `resolution`, billing uses `1K`. Follow-up actions without a resolution bill as `2K`. You may also pass a billing key as `model`. Check [Model catalog](/en/api-reference/common/model-catalog) and the create response `cost` for live prices.
 
 ## Request body
 

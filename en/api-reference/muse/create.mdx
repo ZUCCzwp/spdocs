@@ -43,8 +43,7 @@ curl --request POST \
 
 <ModelLimitsCard model="muse-video" locale="en" />
 
-
-Create async **Muse Video** jobs via the shared `POST /v1/videos` endpoint. On success you get a `task_id`; poll with [Query video task](/en/api-reference/common/query) and read `result.video_url` when completed.
+## Billing
 
 Output is native **720p**. Billing is `per_task` (flat per job). Duration does not multiply the price, but it selects the billing model. See the [model catalog](/en/api-reference/common/model-catalog) and the create response `cost` for live prices.
 
@@ -73,25 +72,7 @@ Durations above 60 seconds are rejected. Requesting `muse-video` with `duration`
 
 Frames and reference images can be used together. A last frame requires a first frame. Combined count: up to **10** when the job bills as `muse-video`, and up to **9** on the 20–60 second tiers. Reference videos and reference audios are not supported.
 
-## Request fields
-
-| Field | Type | Required | Description |
-| --- | --- | --- | --- |
-| `model` | string | yes | Any tier in the table. `muse-video-10s` is the same as `muse-video` (1–10 s). Underscore forms such as `muse_video_20s` are accepted |
-| `prompt` | string | yes | Subject, action, and mood for the whole clip, 1–4000 characters |
-| `duration` / `seconds` | int \| string | no | **1–60**. Defaults are in the table. String form is allowed (for example `"25"`) |
-| `aspect_ratio` / `ratio` | string | no | `16:9`, `9:16`, `1:1`, `4:3`, `3:4`; default `16:9` |
-| `orientation` | string | no | `portrait` / `vertical` → `9:16`; `landscape` / `horizontal` → `16:9` |
-| `size` | string | no | A ratio, or `1280x720` / `1920x1080` / `720x1280` / `1080x1920` |
-| `resolution` | string | no | `720p` only; omit it to use the default |
-| `first_image` / `first_image_url` | string | no | First-frame URL |
-| `last_image` / `last_image_url` | string | no | Last-frame URL; requires a first frame |
-| `images` / `reference_images` / `image_urls` / `reference_image_urls` | string[] | no | Reference image URLs. If more than one field is set, the first non-empty list is used, in this order: `reference_images`, `image_urls`, `images`, `reference_image_urls` |
-| `camera_movement` | string | no | Free-text camera move, up to 1000 characters. For example `zoom_in`, `pan_left`, `static` |
-| `style` | string | no | Free-text style, up to 1000 characters. For example `cinematic`, `anime` |
-| `negative_prompt` | string | no | Elements to avoid, separate from `prompt`, up to 1000 characters |
-| `first_last_frame` | boolean | no | When `true`, the first two `images` are the first and last frames |
-| `smart_queue` | bool | no | Default `false`. When `true`, a very low recent success rate keeps the task `queued` until recovery (up to about 2 hours). See [Smart queue](/en/api-reference/common/smart-queue) |
+## Notes
 
 Media URLs must be public `https://` links, or data URLs.
 

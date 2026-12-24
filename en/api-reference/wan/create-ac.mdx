@@ -42,9 +42,6 @@ curl --request POST \
 
 <ModelLimitsCard model="wan3-ac" locale="en" />
 
-
-Create a **Wan 3** per-task video asynchronously. Use `POST /v1/videos` with a billing key: `wan3-ac`, `wan3-ac`, or `wan3-ac`. On success you get a `task_id`. Poll [Query video task](/en/api-reference/common/query) and read `result.video_url` when the task completes.
-
 ## Models
 
 | `model` | Description | Duration | Resolution | Reference limits |
@@ -52,6 +49,10 @@ Create a **Wan 3** per-task video asynchronously. Use `POST /v1/videos` with a b
 | `wan3-ac` | Billing key: 480p | **2–30** seconds | `480p` | 10 images / 5 videos / 5 audios |
 | `wan3-ac` | Billing key: 720p | **2–30** seconds | `720p` | 10 images / 5 videos / 5 audios |
 | `wan3-ac` | Billing key: 1080p | **2–24** seconds | `1080p` | 10 images / 5 videos / 5 audios |
+
+## Billing
+
+Create a **Wan 3** per-task video asynchronously. Use `POST /v1/videos` with a billing key: `wan3-ac`, `wan3-ac`, or `wan3-ac`. On success you get a `task_id`. Poll [Query video task](/en/api-reference/common/query) and read `result.video_url` when the task completes.
 
 Billing mode is `per_task`. You pay the resolution price once. Duration does not multiply the price. Use the [model catalog](/en/api-reference/common/model-catalog) and the `cost` in the response for the live price.
 
@@ -75,20 +76,6 @@ First and last frame fields are not supported.
 | Audios | **5** |
 
 Reference files must be public URLs.
-
-## Request fields
-
-| Field | Type | Required | Description |
-| --- | --- | --- | --- |
-| `model` | string | yes | `wan3-ac` / `wan3-ac` / `wan3-ac`. `wan3-ac` plus `resolution` also works |
-| `prompt` | string | yes | Generation prompt, 1–10000 characters |
-| `duration` / `seconds` | int \| string | no | **2–30** for 480p / 720p, **2–24** for 1080p. Defaults to **5**. A string such as `"5"` is accepted |
-| `aspect_ratio` / `ratio` | string | no | `16:9`, `9:16`, `4:3`, `3:4`, `1:1`. Default `16:9` |
-| `resolution` | string | no | `480p`, `720p`, or `1080p`. When the billing key already includes a resolution, omit this or send the same value |
-| `images` / `reference_images` | string[] | no | Reference image URLs, up to **10** |
-| `videos` / `reference_videos` | string[] | no | Reference video URLs, up to **5** |
-| `audios` / `reference_audios` | string[] | no | Reference audio URLs, up to **5** |
-| `smart_queue` | bool | no | Default `false`. When `true`, a model with a low recent success rate stays `queued` until it recovers (about 2 hours at most). See [Smart queue](/en/api-reference/common/smart-queue) |
 
 ## Examples
 

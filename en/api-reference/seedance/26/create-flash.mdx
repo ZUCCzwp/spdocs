@@ -43,14 +43,6 @@ curl --request POST \
 
 <ModelLimitsCard model="seedance2.6-flash" locale="en" />
 
-
-Create a Seedance **2.6 Flash** video via `POST /v1/videos` with `model` set to `seedance2.6-flash` (aliases: `seedance-2.6-flash`, `sd2.6-flash`, `sdj-2.6-flash`). Poll [Query video task](/en/api-reference/common/query) for `result.video_url`.
-
-Billing is `per_second` (**output seconds only** — reference video duration is not billed, only selects the reference-video price tier per `resolution`):
-
-- Fixed `duration` (4–30): pre-charged by requested seconds (unit price × `duration`).
-- `duration: -1` (with reference video or `edit` mode): pre-holds **30** seconds on submit; settles to **actual output seconds** upon completion (excess refunded; full refund on failure).
-
 ## Models
 
 | `model` | Billing | Duration | Resolution |
@@ -59,22 +51,12 @@ Billing is `per_second` (**output seconds only** — reference video duration is
 
 Supports text-to-video, first/last frames (`first_image` / `last_image`), `reference`, `edit`, and `extend`. First/last frames and reference media are mutually exclusive.
 
-## Request fields
+## Billing
 
-| Field | Type | Required | Description |
-| --- | --- | --- | --- |
-| `model` | string | yes | `seedance2.6-flash` |
-| `prompt` | string | conditional | Generation prompt, max **15,000** chars (`prompt` or media required) |
-| `omni_reference_task_type` | string | no | `auto` / `reference` / `edit` / `extend` |
-| `duration` / `seconds` | int \| string | no | **4–30**; default `5`; `-1` supported with reference video or `edit` |
-| `aspect_ratio` / `ratio` | string | no | `21:9` / `16:9` / `4:3` / `1:1` / `3:4` / `9:16`; default `16:9` (`adaptive` unsupported) |
-| `resolution` | string | no | `720p` / `1080p`; default `720p` |
-| `first_image` | string | no | First-frame image URL; mutually exclusive with reference media |
-| `last_image` | string | no | Last-frame image URL; requires `first_image` |
-| `images` / `reference_images` | string[] | no | Reference images, max **10** |
-| `videos` / `reference_videos` | string[] | no | Reference videos, max **5** (MP4/MOV, ≤ 200 MB each) |
-| `audios` / `reference_audios` | string[] | no | Reference audios, max **5** (combined total ≤ **20**) |
-| `smart_queue` | bool | no | Default `false`. See [Smart queue](/en/api-reference/common/smart-queue) |
+Billing is `per_second` (**output seconds only** — reference video duration is not billed, only selects the reference-video price tier per `resolution`):
+
+- Fixed `duration` (4–30): pre-charged by requested seconds (unit price × `duration`).
+- `duration: -1` (with reference video or `edit` mode): pre-holds **30** seconds on submit; settles to **actual output seconds** upon completion (excess refunded; full refund on failure).
 
 ## Examples
 

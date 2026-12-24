@@ -44,10 +44,6 @@ curl --request POST \
 
 <ModelLimitsCard model="sd2-720p-dl" locale="en" />
 
-Create a Seedance **2.0 DL** video via `POST /v1/videos` with `model` set to `sd2-720p-dl`. Poll [Query video task](/en/api-reference/common/query) for `result.video_url`.
-
-Billed per task (duration is fixed at 15 seconds and does not multiply price).
-
 ## Models
 
 | `model` | Billing | Duration | Resolution |
@@ -55,6 +51,10 @@ Billed per task (duration is fixed at 15 seconds and does not multiply price).
 | `sd2-720p-dl` | `per_task` | Fixed **15** seconds | Fixed **720p** |
 
 First/last frames, reference videos, and reference audios are not supported.
+
+## Billing
+
+Billed per task (duration is fixed at 15 seconds and does not multiply price).
 
 ## Request parameters
 

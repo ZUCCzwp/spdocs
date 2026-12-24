@@ -43,11 +43,6 @@ curl --request POST \
 
 <ModelLimitsCard model="seedance2.5-ac" locale="zh" />
 
-
-创建 Seedance **2.5 720p 按次** 视频任务。路径为统一的 `POST /v1/videos`，`model` 设为 `seedance2.5-ac`。完成后从 [查询视频任务](/zh/api-reference/common/query) 的 `result.video_url` 取片。
-
-固定 720p，按次计费（时长只影响成片秒数，不参与乘价）。
-
 ## 模型
 
 | `model` | 计费 | 时长 | 分辨率 |
@@ -56,20 +51,9 @@ curl --request POST \
 
 不支持首尾帧。人脸不打码。
 
-## 请求参数
+## 计费方式
 
-| 字段 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| `model` | string | 是 | `seedance2.5-ac` |
-| `prompt` | string | 是 | 生成描述 |
-| `duration` / `seconds` | int | 否 | **4–30** |
-| `aspect_ratio` / `ratio` | string | 否 | 仅 `16:9`、`9:16`；默认 `9:16` |
-| `images` / `reference_images` | string[] | 否 | 参考图，最多 **30** 张 |
-| `videos` / `reference_videos` | string[] | 否 | 参考视频，最多 **10** 个 |
-| `audios` / `reference_audios` | string[] | 否 | 参考音频，最多 **10** 段 |
-| `smart_queue` | bool | 否 | 默认 `false`。为 `true` 时，近期成功率过低会先保持 `queued`，恢复后再提交（最长约 2 小时）。详见 [智能排队](/zh/api-reference/common/smart-queue) |
-
-参考素材须为公网 `https://` URL。
+固定 720p，按次计费（时长只影响成片秒数，不参与乘价）。
 
 ## 示例
 

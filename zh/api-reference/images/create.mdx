@@ -43,11 +43,6 @@ curl --request POST \
 
 <ModelLimitsCard models={["gpt-image-2", "gpt-image-2-sync"]} locale="zh" />
 
-
-创建 GPT Image 2 异步生图任务。成功后返回 `task_id`，请用 [查询图片任务](/zh/api-reference/images/query) 轮询，完成后从 `result.image_url` 取图。
-
-GPT Image 2.5 见 [创建 GPT Image 2.5 任务](/zh/api-reference/images/gpt-image-2.5)。GPT Image 2.6 见 [创建 GPT Image 2.6 任务](/zh/api-reference/images/gpt-image-2.6)。Nano Banana 系列见 [创建 Nano Banana 任务](/zh/api-reference/images/nano-banana)。Seedream 5.5 见 [创建 Seedream 5.5 任务](/zh/api-reference/images/seedream-5.5)。Midjourney v9 见 [创建 Midjourney v9 任务](/zh/api-reference/images/midjourney-v9)。Muse Image 见 [创建 Muse Image 任务](/zh/api-reference/images/muse-image)。
-
 ## 模型
 
 | `model` | 说明 | 计费 |
@@ -57,21 +52,9 @@ GPT Image 2.5 见 [创建 GPT Image 2.5 任务](/zh/api-reference/images/gpt-ima
 | `gpt-image-2-medium` | 中档 | `per_task` |
 | `gpt-image-2-high` | 高档 | `per_task` |
 
+## 计费方式
+
 当 `model` 为 `gpt-image-2` 且 `quality` 为 `low` / `medium` / `high` 时，按对应 `gpt-image-2-*` 计费模型扣费。`quality` 默认 `auto`。
-
-## 请求参数
-
-| 字段 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| `model` | string | 是 | 见上表 |
-| `prompt` | string | 是 | 提示词，1–4000 字符 |
-| `quality` | string | 否 | `auto`（默认）、`low`、`medium`、`high` |
-| `n` | int | 否 | 生成张数，1–4，默认 1；费用按张数 × 单价 |
-| `ratio` | string | 否 | 画面比例；也可用 `size` |
-| `size` | string | 否 | `ratio` 别名 |
-| `resolution` | string | 否 | 可选分辨率提示（如 `1k` / `2k`） |
-| `images` | string[] | 否 | 参考图公网 URL，最多 **15** 张 |
-| `smart_queue` | bool | 否 | 默认 `false`。为 `true` 时，近期成功率过低会先保持 `queued`，恢复后再提交（最长约 2 小时）。详见 [智能排队](/zh/api-reference/common/smart-queue) |
 
 ## 示例
 

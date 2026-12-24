@@ -20,7 +20,7 @@
     "/v1/images": {
       "post": {
         "summary": "创建 gpt-image-2.6 图片任务",
-        "description": "仅展示 `gpt-image-2.6` 实际支持的请求参数与线上限制（同步自 `/v1/model/catalog`，时间：2026-12-24 04:22 UTC）。",
+        "description": "仅展示 `gpt-image-2.6` 实际支持的请求参数与线上限制（同步自 `/v1/model/catalog`，时间：2026-12-24 04:41 UTC）。",
         "operationId": "createImage",
         "tags": [
           "Images"
@@ -314,11 +314,15 @@
           "quality": {
             "type": "string",
             "enum": [
+              "auto",
               "low",
               "medium",
-              "high"
+              "high",
+              "xhigh",
+              "max"
             ],
-            "description": "画质档位",
+            "default": "auto",
+            "description": "画质档位，默认 auto",
             "example": "medium"
           },
           "output_format": {
@@ -326,9 +330,15 @@
             "enum": [
               "png",
               "jpeg",
-              "webp"
+              "webp",
+              "svg",
+              "gif"
             ],
-            "description": "输出图片格式"
+            "description": "输出格式（jpg 按 jpeg 处理；svg/gif 不能带参考图，gif 比例仅支持 auto 或省略）"
+          },
+          "size": {
+            "type": "string",
+            "description": "ratio 别名；不接受像素尺寸（如 1024x1024）"
           },
           "images": {
             "type": "array",

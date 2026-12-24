@@ -40,8 +40,6 @@ curl --request POST \
 
 </ResponseExample>
 
-Create a **Wan 3** video asynchronously. Use `POST /v1/videos` with a billing key: `wan3`, `wan3`, or `wan3`. On success you get a `task_id`. Poll [Query video task](/en/api-reference/common/query) and read `result.video_url` when the task completes.
-
 ## Models
 
 | `model` | Notes | Duration | Resolution | References |
@@ -49,6 +47,10 @@ Create a **Wan 3** video asynchronously. Use `POST /v1/videos` with a billing ke
 | `wan3` | Billing key: 480p | **10–30** seconds | `480p` | 10 images / 5 videos / 5 audios |
 | `wan3` | Billing key: 720p | **10–30** seconds | `720p` | 10 images / 5 videos / 5 audios |
 | `wan3` | Billing key: 1080p | **10–30** seconds | `1080p` | 10 images / 5 videos / 5 audios |
+
+## Billing
+
+Create a **Wan 3** video asynchronously. Use `POST /v1/videos` with a billing key: `wan3`, `wan3`, or `wan3`. On success you get a `task_id`. Poll [Query video task](/en/api-reference/common/query) and read `result.video_url` when the task completes.
 
 Billing mode is `per_second`. Cost = the resolution unit price × requested seconds. Live prices come from the [model catalog](/en/api-reference/common/model-catalog) and the `cost` field on the response.
 
@@ -72,20 +74,6 @@ First and last frames are not supported.
 | Audio | **5** |
 
 Reference files must be public URLs.
-
-## Request fields
-
-| Field | Type | Required | Notes |
-| --- | --- | --- | --- |
-| `model` | string | yes | `wan3` / `wan3` / `wan3`. `wan3` plus `resolution` also works |
-| `prompt` | string | yes | 1–10000 characters |
-| `duration` / `seconds` | int \| string | no | **10–30**. Omitted duration defaults to **15**. Strings such as `"15"` are accepted |
-| `aspect_ratio` / `ratio` | string | no | `16:9`, `9:16`, `4:3`, `3:4`, `1:1`. Default `16:9` |
-| `resolution` | string | no | `480p`, `720p`, or `1080p`. When the billing key already includes a resolution, omit this or send the same value |
-| `images` / `reference_images` | string[] | no | Image URLs. Up to **10** |
-| `videos` / `reference_videos` | string[] | no | Video URLs. Up to **5** |
-| `audios` / `reference_audios` | string[] | no | Audio URLs. Up to **5** |
-| `smart_queue` | bool | no | Default `false`. When `true`, a model with a low recent success rate stays `queued` until it recovers (about 2 hours at most). See [Smart queue](/en/api-reference/common/smart-queue) |
 
 ## Examples
 

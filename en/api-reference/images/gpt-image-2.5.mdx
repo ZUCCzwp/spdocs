@@ -43,20 +43,17 @@ curl --request POST \
 
 <ModelLimitsCard model="gpt-image-2.5" locale="en" />
 
-
-Create a GPT Image 2.5 task. Poll with [Query image task](/en/api-reference/images/query) and read `result.image_url` when completed.
-
-For GPT Image 2, see [Create GPT Image 2 task](/en/api-reference/images/create). For GPT Image 2.6, see [Create GPT Image 2.6 task](/en/api-reference/images/gpt-image-2.6).
-
 ## Models
 
 | `model` | Notes | `resolution` | Billing key |
 | --- | --- | --- | --- |
 | `gpt-image-2.5` | Text-to-image; 1 image per task | `1k` / `4k` (also `1K` / `4K`) | `gpt-image-2.5` / `gpt-image-2.5-4k` |
 
-Billing uses the resolution key (`per_task`, 1 image). `quality` changes the look only, not the price. Omitting `resolution` bills `1k`. You can also pass a billing key as `model`. Prices come from the [model catalog](/en/api-reference/common/model-catalog) and the `cost` on the create response.
-
 Reference images are not supported.
+
+## Billing
+
+Billing uses the resolution key (`per_task`, 1 image). `quality` changes the look only, not the price. Omitting `resolution` bills `1k`. You can also pass a billing key as `model`. Prices come from the [model catalog](/en/api-reference/common/model-catalog) and the `cost` on the create response.
 
 ## Request
 

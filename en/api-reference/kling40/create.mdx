@@ -41,8 +41,6 @@ curl --request POST \
 
 </ResponseExample>
 
-Asynchronously generate **Kling 4.0** videos. Use the shared entry `POST /v1/videos` with `model` set to `kling` (or a billing key). On success you get a `task_id`; poll [Query video task](/en/api-reference/common/query) and read `result.video_url` when completed.
-
 ## Models
 
 | `model` | Notes | Duration | Resolution |
@@ -50,6 +48,10 @@ Asynchronously generate **Kling 4.0** videos. Use the shared entry `POST /v1/vid
 | `kling` | Open model name; pair with `resolution` for billing | **15–30** s | `720p` (default) / `1080p` |
 | `kling` | Billing key: 720p | **15–30** s | `720p` |
 | `kling` | Billing key: 1080p | **15–30** s | `1080p` |
+
+## Billing
+
+Asynchronously generate **Kling 4.0** videos. Use the shared entry `POST /v1/videos` with `model` set to `kling` (or a billing key). On success you get a `task_id`; poll [Query video task](/en/api-reference/common/query) and read `result.video_url` when completed.
 
 Billing is `per_second`. **Billable seconds = measured output duration + measured reference video durations** (ceil to whole seconds; server-side probe, not client-supplied; reference audio is **not** billed). Create prepays `duration` + probed reference seconds; on completion the output is re-probed and the charge is settled (refund or top-up). See the [model catalog](/en/api-reference/common/model-catalog) and the `cost` field for live unit prices.
 
