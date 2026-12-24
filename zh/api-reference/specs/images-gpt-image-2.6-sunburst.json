@@ -20,7 +20,7 @@
     "/v1/images": {
       "post": {
         "summary": "创建 gpt-image-2.6-sunburst 图片任务",
-        "description": "仅展示 `gpt-image-2.6-sunburst` 实际支持的请求参数与线上限制（同步自 `/v1/model/catalog`，时间：2026-12-24 09:50 UTC）。",
+        "description": "仅展示 `gpt-image-2.6-sunburst` 实际支持的请求参数与线上限制（同步自 `/v1/model/catalog`，时间：2026-12-24 15:09 UTC）。",
         "operationId": "createImage",
         "tags": [
           "Images"

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 
-export const CATALOG_UPDATED_AT = "2026-12-24 09:50 UTC";
+export const CATALOG_UPDATED_AT = "2026-12-24 15:09 UTC";
 export const CATALOG_MODELS = [
   {
     "id": "muse-video",
@@ -291,7 +291,7 @@ export const CATALOG_MODELS = [
     "kind": "video",
     "docPath": "api-reference/seedance/25/create",
     "priceMode": "per_second",
-    "price": "2–12 积分/s",
+    "price": "2.5–17 积分/s",
     "resolutions": [
       "480p",
       "720p"
@@ -308,7 +308,7 @@ export const CATALOG_MODELS = [
     "refVideos": 10,
     "refAudios": 10,
     "supportsFrames": false,
-    "remark": "按秒；480p；时长 5–30s；满参；不支持首尾帧"
+    "remark": "参考视频不额外收费；"
   },
   {
     "id": "seedance2.5-ac",
@@ -316,7 +316,7 @@ export const CATALOG_MODELS = [
     "kind": "video",
     "docPath": "api-reference/seedance/25/create-720p-ac",
     "priceMode": "per_task",
-    "price": "40 积分/次",
+    "price": "37 积分/次",
     "resolutions": [
       "720p"
     ],
@@ -329,7 +329,7 @@ export const CATALOG_MODELS = [
     "refVideos": 10,
     "refAudios": 10,
     "supportsFrames": false,
-    "remark": "固定 720p；时长 4–30s（按次计费，时长不计价）；支持文生、参考图/视频/音频；不支持首尾帧；人脸不打码"
+    "remark": "满血；参考视频不另外计费；"
   },
   {
     "id": "seedance2.0-mini-ac",
@@ -597,6 +597,31 @@ export const CATALOG_MODELS = [
     "refAudios": 10,
     "supportsFrames": true,
     "remark": "参考视频不加收费用"
+  },
+  {
+    "id": "wan3-ac",
+    "name": "Wan 3 按次",
+    "kind": "video",
+    "docPath": "api-reference/wan/create-ac",
+    "priceMode": "per_task",
+    "price": "34–45 积分/次",
+    "resolutions": [
+      "720p",
+      "1080p"
+    ],
+    "ratios": [
+      "16:9",
+      "9:16",
+      "4:3",
+      "3:4",
+      "1:1"
+    ],
+    "durationText": "5s, 15s, 25s, 30s",
+    "refImages": 10,
+    "refVideos": 5,
+    "refAudios": 5,
+    "supportsFrames": false,
+    "remark": "按次；参考视频不收费；"
   },
   {
     "id": "nano-banana-2",
@@ -956,7 +981,27 @@ export const CATALOG_MODELS = [
     "refVideos": 0,
     "refAudios": 0,
     "supportsFrames": true,
-    "remark": "按秒；480p / 1080p；时长 4–45 秒（默认 5）；文生 / 首帧 / 首尾帧（合计最多 2 张图）；不支持参考视频/音频"
+    "remark": ""
+  },
+  {
+    "id": "video-recast",
+    "name": "Video Recast",
+    "kind": "video",
+    "docPath": "api-reference/common/model-catalog",
+    "priceMode": "per_second",
+    "price": "2.5–28 积分/s",
+    "resolutions": [
+      "480p",
+      "720p",
+      "1080p"
+    ],
+    "ratios": [],
+    "durationText": "—",
+    "refImages": 30,
+    "refVideos": 1,
+    "refAudios": 0,
+    "supportsFrames": false,
+    "remark": "原片复刻（标准版）；按原片实际秒数计费（预扣30s多退少补）；480p/720p/1080p；恰好1段原片视频(4–30s)+1–30张参考图；支持 object_swap / motion_transfer / creative_recast"
   }
 ];
 
