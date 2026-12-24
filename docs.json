@@ -46,12 +46,6 @@
             "tab": "Common APIs",
             "groups": [
               {
-                "group": "Overview",
-                "pages": [
-                  "en/api-reference/introduction"
-                ]
-              },
-              {
                 "group": "Common",
                 "pages": [
                   "en/api-reference/common/model-catalog",
@@ -258,12 +252,6 @@
           {
             "tab": "通用接口",
             "groups": [
-              {
-                "group": "概览",
-                "pages": [
-                  "zh/api-reference/introduction"
-                ]
-              },
               {
                 "group": "通用",
                 "pages": [
