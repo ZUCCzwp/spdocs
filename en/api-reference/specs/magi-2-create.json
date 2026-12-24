@@ -1,14 +1,14 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "AI Platform OpenAPI",
+    "title": "SigrunAI OpenAPI",
     "description": "异步图片与视频生成。创建后轮询 task_id；结果 URL 约保留 3 天。",
     "version": "1.0.0"
   },
   "servers": [
     {
       "url": "https://sigrunai.com",
-      "description": "AI Platform 生产环境"
+      "description": "SigrunAI 生产环境"
     }
   ],
   "security": [

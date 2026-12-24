@@ -1,5 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <linearGradient id="sigrun-grad" x1="15" y1="24" x2="35" y2="35" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#818CF8"/>
+    </linearGradient>
+  </defs>
   <rect x="4" y="4" width="40" height="40" rx="12" fill="#0B1220"/>
-  <path d="M15.2 33.5L24 14.5L32.8 33.5" fill="none" stroke="#F8FAFC" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M18.8 26.2H29.2" stroke="#38BDF8" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M28.5 15H20C16.8 15 15 17 15 19.6C15 22 16.8 23.4 20 23.4H26.5" fill="none" stroke="#F8FAFC" stroke-width="3.8" stroke-linecap="round"/>
+  <path d="M19.5 33H28C31.2 33 33 31 33 28.4C33 26 31.2 24.6 28 24.6H21.5" fill="none" stroke="url(#sigrun-grad)" stroke-width="3.8" stroke-linecap="round"/>
+  <path d="M33.5 11.8L34.3 14.2L36.7 15L34.3 15.8L33.5 18.2L32.7 15.8L30.3 15L32.7 14.2Z" fill="#38BDF8"/>
+  <circle cx="15" cy="33" r="1.9" fill="#F8FAFC"/>
 </svg>

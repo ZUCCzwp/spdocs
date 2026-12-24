@@ -1,7 +1,11 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "maple",
-  "name": "AI Platform",
+  "name": "SigrunAI",
+  "logo": {
+    "dark": "/logo/dark.svg",
+    "light": "/logo/light.svg"
+  },
   "colors": {
     "primary": "#2563EB",
     "light": "#60A5FA",

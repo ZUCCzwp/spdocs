@@ -1,4 +1,4 @@
-# AI Platform OpenAPI
+# SigrunAI OpenAPI
 
 Base URL: https://sigrunai.com
 API prefix: /v1
