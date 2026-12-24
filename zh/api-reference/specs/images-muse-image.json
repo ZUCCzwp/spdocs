@@ -20,7 +20,7 @@
     "/v1/images": {
       "post": {
         "summary": "创建 muse-image 图片任务",
-        "description": "仅展示 `muse-image` 实际支持的请求参数与线上限制（同步自 `/v1/model/catalog`，时间：2026-12-24 04:41 UTC）。",
+        "description": "仅展示 `muse-image` 实际支持的请求参数与线上限制（同步自 `/v1/model/catalog`，时间：2026-12-24 05:09 UTC）。",
         "operationId": "createImage",
         "tags": [
           "Images"
@@ -297,6 +297,20 @@
             "description": "画面比例，支持 1:1 / 16:9 / 9:16 / 4:3 / 3:4 / 3:2 / 2:3",
             "example": "1:1"
           },
+          "size": {
+            "type": "string",
+            "description": "ratio 别名；像素尺寸（如 1024x1024、2048x1152）会折算为对应比例"
+          },
+          "style": {
+            "type": "string",
+            "maxLength": 1000,
+            "description": "风格描述，例如 photorealistic、anime、cinematic，最长 1000 字符"
+          },
+          "negative_prompt": {
+            "type": "string",
+            "maxLength": 1000,
+            "description": "不希望出现的内容，例如 watermark, text，最长 1000 字符"
+          },
           "images": {
             "type": "array",
             "items": {
@@ -309,9 +323,9 @@
           "n": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 4,
+            "maximum": 1,
             "default": 1,
-            "description": "生成数量"
+            "description": "生成数量，仅支持 1"
           },
           "smart_queue": {
             "type": "boolean",

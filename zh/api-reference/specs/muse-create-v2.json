@@ -251,7 +251,7 @@
             "source": "curl --request POST \\\n  --url https://sigrunai.com/v1/videos \\\n  --header 'Authorization: Bearer sk_xxx' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"model\": \"seedance2.5\",\n    \"prompt\": \"一只猫在阳光下走动\",\n    \"duration\": 5,\n    \"aspect_ratio\": \"16:9\",\n    \"resolution\": \"720p\"\n  }'"
           }
         ],
-        "description": "仅展示 `muse-video-v2` 实际支持的请求参数与线上限制（同步自 `/v1/model/catalog`，时间：2026-12-24 04:41 UTC）。"
+        "description": "仅展示 `muse-video-v2` 实际支持的请求参数与线上限制（同步自 `/v1/model/catalog`，时间：2026-12-24 05:09 UTC）。"
       }
     }
   },
@@ -313,6 +313,28 @@
             "description": "画面比例，支持 16:9 / 9:16 / 1:1",
             "example": "16:9"
           },
+          "orientation": {
+            "type": "string",
+            "enum": [
+              "portrait",
+              "vertical",
+              "landscape",
+              "horizontal"
+            ],
+            "description": "可选。portrait/vertical 映射为 9:16，landscape/horizontal 映射为 16:9"
+          },
+          "size": {
+            "type": "string",
+            "description": "可选。比例或像素尺寸（1280x720 / 1920x1080 / 720x1280 / 1080x1920）"
+          },
+          "quality": {
+            "type": "string",
+            "enum": [
+              "720p",
+              "1080p"
+            ],
+            "description": "可选。输出档位：720p（默认）或 1080p（model 以 -1080p 结尾且省略本字段时自动取 1080p）"
+          },
           "resolution": {
             "type": "string",
             "enum": [
@@ -331,6 +353,11 @@
             "type": "string",
             "format": "uri",
             "description": "尾帧图片公网 https:// URL（需同时传入 first_image）"
+          },
+          "first_last_frame": {
+            "type": "boolean",
+            "default": false,
+            "description": "可选。为 true 时将 images 前 1–2 张作为首帧、尾帧"
           },
           "images": {
             "type": "array",
@@ -358,10 +385,6 @@
             },
             "maxItems": 5,
             "description": "参考音频 URL 数组，最多 5 段"
-          },
-          "negative_prompt": {
-            "type": "string",
-            "description": "可选。不希望出现的内容"
           },
           "smart_queue": {
             "type": "boolean",

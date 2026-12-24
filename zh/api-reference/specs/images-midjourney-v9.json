@@ -20,7 +20,7 @@
     "/v1/images": {
       "post": {
         "summary": "创建 midjourney-v9 图片任务",
-        "description": "仅展示 `midjourney-v9` 实际支持的请求参数与线上限制（同步自 `/v1/model/catalog`，时间：2026-12-24 04:41 UTC）。",
+        "description": "仅展示 `midjourney-v9` 实际支持的请求参数与线上限制（同步自 `/v1/model/catalog`，时间：2026-12-24 05:09 UTC）。",
         "operationId": "createImage",
         "tags": [
           "Images"
@@ -267,8 +267,7 @@
       "ImageCreateRequest": {
         "type": "object",
         "required": [
-          "model",
-          "prompt"
+          "model"
         ],
         "properties": {
           "model": {
@@ -281,7 +280,7 @@
           },
           "prompt": {
             "type": "string",
-            "description": "生成提示词",
+            "description": "生成提示词（imagine 等多数动作需要，最长 5000 字符）",
             "example": "极简产品静物，白色背景，柔光"
           },
           "resolution": {
@@ -312,6 +311,10 @@
             "description": "画面比例，支持 auto / 1:1 / 3:2 / 2:3 / 4:3 / 3:4 / 5:4 / 4:5 / 16:9 / 9:16 / 21:9",
             "example": "1:1"
           },
+          "size": {
+            "type": "string",
+            "description": "ratio 别名"
+          },
           "images": {
             "type": "array",
             "items": {
@@ -321,9 +324,23 @@
             "maxItems": 5,
             "description": "参考图 URL 数组，最多 5 张"
           },
+          "image": {
+            "type": "string",
+            "format": "uri",
+            "description": "单张参考图 URL（如 describe）"
+          },
+          "response_format": {
+            "type": "string",
+            "enum": [
+              "url",
+              "b64_json"
+            ],
+            "default": "url",
+            "description": "返回格式：url（默认）或 b64_json"
+          },
           "operation": {
             "type": "string",
-            "description": "Midjourney 动作名，默认 imagine（支持 blend / describe / upscale / variation / reroll / remix 等）",
+            "description": "Midjourney 动作名，默认 imagine（支持 blend / describe / upscale / variation / reroll / change / remix 等）",
             "example": "imagine"
           },
           "stylize": {
@@ -334,20 +351,115 @@
             "type": "integer",
             "description": "多样性参数"
           },
+          "weird": {
+            "type": "integer",
+            "description": "奇异性参数"
+          },
+          "stop": {
+            "type": "integer",
+            "description": "提前停止百分比"
+          },
           "seed": {
             "type": "integer",
             "description": "随机种子"
+          },
+          "raw": {
+            "type": "boolean",
+            "description": "raw 风格开关"
+          },
+          "hd": {
+            "type": "boolean",
+            "description": "高清开关（勿与 4K 同用）"
+          },
+          "tile": {
+            "type": "boolean",
+            "description": "无缝纹样开关"
           },
           "no": {
             "type": "string",
             "description": "排除元素"
           },
-          "n": {
+          "negative_prompt": {
+            "type": "string",
+            "description": "排除元素（no 别名）"
+          },
+          "iw": {
+            "type": "number",
+            "description": "参考图权重"
+          },
+          "sref": {
+            "type": "string",
+            "description": "风格参考"
+          },
+          "sw": {
+            "type": "integer",
+            "description": "风格参考权重"
+          },
+          "dref": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "深度参考数组"
+          },
+          "dw": {
+            "type": "number",
+            "description": "深度参考权重"
+          },
+          "personalize": {
+            "type": "object",
+            "description": "个性化配置，如 {\"profiles\":[\"...\"]}"
+          },
+          "task_id": {
+            "type": "string",
+            "description": "后续动作父任务 ID（本平台 task_id 或 result.mj_task_id）"
+          },
+          "index": {
             "type": "integer",
             "minimum": 1,
             "maximum": 4,
+            "description": "后续动作候选序号 1–4（upscale / variation / 部分 change）"
+          },
+          "custom_id": {
+            "type": "string",
+            "description": "来自查询结果 result.buttons[].custom_id"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "UPSCALE",
+              "VARIATION",
+              "REROLL"
+            ],
+            "description": "change 专用动作"
+          },
+          "content": {
+            "type": "string",
+            "description": "simple_change 专用，如 {mj_task_id} U1"
+          },
+          "zoom_ratio": {
+            "type": "number",
+            "description": "modal 自定义缩放比例"
+          },
+          "mask": {
+            "type": "string",
+            "description": "modal 局部重绘蒙版（同尺寸 PNG Base64 / data URI）"
+          },
+          "mask_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "modal 局部重绘蒙版 URL"
+          },
+          "enable_remix": {
+            "type": "boolean",
+            "description": "remix 时允许改提示词"
+          },
+          "n": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1,
             "default": 1,
-            "description": "生成数量"
+            "description": "生成数量，仅支持 1"
           },
           "smart_queue": {
             "type": "boolean",

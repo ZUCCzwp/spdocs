@@ -46,7 +46,7 @@
               "example": {
                 "model": "seedance2.6-flash",
                 "prompt": "Sunset over the ocean, slow camera push-in, golden light",
-                "duration": 4,
+                "duration": 5,
                 "aspect_ratio": "16:9",
                 "resolution": "720p"
               }
@@ -251,7 +251,7 @@
             "source": "curl --request POST \\\n  --url https://sigrunai.com/v1/videos \\\n  --header 'Authorization: Bearer sk_xxx' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"model\": \"seedance2.5\",\n    \"prompt\": \"A cat walking in sunlight\",\n    \"duration\": 5,\n    \"aspect_ratio\": \"16:9\",\n    \"resolution\": \"720p\"\n  }'"
           }
         ],
-        "description": "Shows only fields and live limits supported by `seedance2.6-flash` (synced from `/v1/model/catalog` at 2026-12-24 04:41 UTC)."
+        "description": "Shows only fields and live limits supported by `seedance2.6-flash` (synced from `/v1/model/catalog` at 2026-12-24 05:09 UTC)."
       }
     }
   },
@@ -286,10 +286,10 @@
           },
           "duration": {
             "type": "integer",
-            "minimum": 4,
+            "minimum": -1,
             "maximum": 30,
-            "description": "Duration in seconds (4–30)",
-            "example": 4
+            "description": "Duration in seconds (4–30, default 5); pass -1 with reference video or edit to match the first video's length",
+            "example": 5
           },
           "aspect_ratio": {
             "type": "string",
@@ -312,6 +312,17 @@
             ],
             "description": "Resolution (720p / 1080p)",
             "example": "720p"
+          },
+          "omni_reference_task_type": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "reference",
+              "edit",
+              "extend"
+            ],
+            "default": "auto",
+            "description": "Optional. Reference task mode: auto / reference / edit / extend"
           },
           "first_image": {
             "type": "string",
@@ -349,10 +360,6 @@
             },
             "maxItems": 5,
             "description": "Reference audio URLs, max 5"
-          },
-          "negative_prompt": {
-            "type": "string",
-            "description": "Optional content to avoid"
           },
           "smart_queue": {
             "type": "boolean",

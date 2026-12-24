@@ -46,7 +46,7 @@
               "example": {
                 "model": "seedance2.6-flash",
                 "prompt": "海边日落，镜头缓慢推进，金色阳光洒在海面上",
-                "duration": 4,
+                "duration": 5,
                 "aspect_ratio": "16:9",
                 "resolution": "720p"
               }
@@ -251,7 +251,7 @@
             "source": "curl --request POST \\\n  --url https://sigrunai.com/v1/videos \\\n  --header 'Authorization: Bearer sk_xxx' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"model\": \"seedance2.5\",\n    \"prompt\": \"一只猫在阳光下走动\",\n    \"duration\": 5,\n    \"aspect_ratio\": \"16:9\",\n    \"resolution\": \"720p\"\n  }'"
           }
         ],
-        "description": "仅展示 `seedance2.6-flash` 实际支持的请求参数与线上限制（同步自 `/v1/model/catalog`，时间：2026-12-24 04:41 UTC）。"
+        "description": "仅展示 `seedance2.6-flash` 实际支持的请求参数与线上限制（同步自 `/v1/model/catalog`，时间：2026-12-24 05:09 UTC）。"
       }
     }
   },
@@ -286,10 +286,10 @@
           },
           "duration": {
             "type": "integer",
-            "minimum": 4,
+            "minimum": -1,
             "maximum": 30,
-            "description": "视频时长（秒），支持 4–30 秒",
-            "example": 4
+            "description": "视频时长（秒），支持 4–30 秒；默认 5；携带参考视频或 edit 时可传 -1（自动对齐首条参考视频时长）",
+            "example": 5
           },
           "aspect_ratio": {
             "type": "string",
@@ -312,6 +312,17 @@
             ],
             "description": "分辨率，支持 720p / 1080p",
             "example": "720p"
+          },
+          "omni_reference_task_type": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "reference",
+              "edit",
+              "extend"
+            ],
+            "default": "auto",
+            "description": "可选。参考任务类型：auto / reference / edit / extend"
           },
           "first_image": {
             "type": "string",
@@ -349,10 +360,6 @@
             },
             "maxItems": 5,
             "description": "参考音频 URL 数组，最多 5 段"
-          },
-          "negative_prompt": {
-            "type": "string",
-            "description": "可选。不希望出现的内容"
           },
           "smart_queue": {
             "type": "boolean",

@@ -20,7 +20,7 @@
     "/v1/images": {
       "post": {
         "summary": "Create muse-image image task",
-        "description": "Shows only fields and live limits supported by `muse-image` (synced from `/v1/model/catalog` at 2026-12-24 04:41 UTC).",
+        "description": "Shows only fields and live limits supported by `muse-image` (synced from `/v1/model/catalog` at 2026-12-24 05:09 UTC).",
         "operationId": "createImage",
         "tags": [
           "Images"
@@ -297,6 +297,20 @@
             "description": "Aspect ratio (1:1 / 16:9 / 9:16 / 4:3 / 3:4 / 3:2 / 2:3)",
             "example": "1:1"
           },
+          "size": {
+            "type": "string",
+            "description": "Alias of ratio; pixel dimensions such as 1024x1024 or 2048x1152 are mapped to the closest ratio"
+          },
+          "style": {
+            "type": "string",
+            "maxLength": 1000,
+            "description": "Style text such as photorealistic, anime, or cinematic (max 1000 chars)"
+          },
+          "negative_prompt": {
+            "type": "string",
+            "maxLength": 1000,
+            "description": "Content to avoid, e.g. watermark, text (max 1000 chars)"
+          },
           "images": {
             "type": "array",
             "items": {
@@ -309,9 +323,9 @@
           "n": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 4,
+            "maximum": 1,
             "default": 1,
-            "description": "Number of images"
+            "description": "Number of images (fixed at 1)"
           },
           "smart_queue": {
             "type": "boolean",

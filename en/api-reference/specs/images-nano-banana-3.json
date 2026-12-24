@@ -20,7 +20,7 @@
     "/v1/images": {
       "post": {
         "summary": "Create nano-banana-3 image task",
-        "description": "Shows only fields and live limits supported by `nano-banana-3` (synced from `/v1/model/catalog` at 2026-12-24 04:41 UTC).",
+        "description": "Shows only fields and live limits supported by `nano-banana-3` (synced from `/v1/model/catalog` at 2026-12-24 05:09 UTC).",
         "operationId": "createImage",
         "tags": [
           "Images"
@@ -267,8 +267,7 @@
       "ImageCreateRequest": {
         "type": "object",
         "required": [
-          "model",
-          "prompt"
+          "model"
         ],
         "properties": {
           "model": {
@@ -281,7 +280,7 @@
           },
           "prompt": {
             "type": "string",
-            "description": "Generation prompt",
+            "description": "Image generation prompt (optional with reference image/video, max 10000 chars)",
             "example": "Minimal product still life, white background, soft light"
           },
           "resolution": {
@@ -313,6 +312,51 @@
             "description": "Aspect ratio (auto / 1:1 / 3:2 / 2:3 / 4:3 / 3:4 / 5:4 / 4:5 / 16:9 / 9:16 / 21:9)",
             "example": "1:1"
           },
+          "size": {
+            "type": "string",
+            "description": "Alias of ratio"
+          },
+          "background": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "opaque",
+              "transparent"
+            ],
+            "default": "auto",
+            "description": "Background mode: auto / opaque / transparent (defaults output_format to png when transparent)"
+          },
+          "output_format": {
+            "type": "string",
+            "enum": [
+              "png",
+              "webp",
+              "jpeg",
+              "svg"
+            ],
+            "description": "Output format: png / webp / jpeg / svg (svg outputs editable vector art and cannot be combined with layer=true)"
+          },
+          "layer": {
+            "type": "boolean",
+            "default": false,
+            "description": "When true, delivers stacked layers and settles by actual returned image count"
+          },
+          "layer_max_count": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6,
+            "default": 4,
+            "description": "Only applies when layer=true. Layer limit 1–6, default 4"
+          },
+          "videos": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 1,
+            "description": "Reference video public URL, max 1; mutually exclusive with images and outputs 1 image"
+          },
           "images": {
             "type": "array",
             "items": {
@@ -320,14 +364,14 @@
               "format": "uri"
             },
             "maxItems": 14,
-            "description": "Reference image URLs, max 14"
+            "description": "Reference image public URLs, max 14; for mask edits pass [source, mask]; mutually exclusive with videos"
           },
           "n": {
             "type": "integer",
             "minimum": 1,
             "maximum": 4,
             "default": 1,
-            "description": "Number of images"
+            "description": "Number of images (must be 1 when layer=true)"
           },
           "smart_queue": {
             "type": "boolean",

@@ -451,13 +451,35 @@ def _build_tailored_request_schema(
 
     prompt_desc = "生成提示词" if zh else "Generation prompt"
     required = ["model"]
+    conditional_prompt = (
+        (is_video and supports_frames)
+        or any(mid in ("nano-banana-3", "seedream-5.5", "midjourney-v9") for mid in model_ids)
+    )
     if is_video and supports_frames:
         prompt_desc = (
             "生成提示词（纯文生视频必填，仅首帧时可省略）"
             if zh
             else "Generation prompt (required for text-to-video; optional with first_image)"
         )
-    else:
+    elif any(mid == "nano-banana-3" for mid in model_ids):
+        prompt_desc = (
+            "图像生成提示词（有参考图或参考视频时可省略，最长 10000 字符）"
+            if zh
+            else "Image generation prompt (optional with reference image/video, max 10000 chars)"
+        )
+    elif any(mid == "seedream-5.5" for mid in model_ids):
+        prompt_desc = (
+            "图像生成提示词（文生图必填；有参考图时可省略，最长 4000 字符）"
+            if zh
+            else "Image generation prompt (required for text-to-image; optional with reference image, max 4000 chars)"
+        )
+    elif any(mid == "midjourney-v9" for mid in model_ids):
+        prompt_desc = (
+            "生成提示词（imagine 等多数动作需要，最长 5000 字符）"
+            if zh
+            else "Generation prompt (required for imagine and most actions, max 5000 chars)"
+        )
+    if not conditional_prompt:
         required.append("prompt")
     props["prompt"] = {
         "type": "string",
@@ -474,17 +496,28 @@ def _build_tailored_request_schema(
     }
 
     if is_video:
+        is_sd26_per_second = any(mid in ("seedance2.6", "seedance2.6-flash") for mid in model_ids)
+        is_muse_v1 = any(mid == "muse-video" for mid in model_ids)
+        is_muse_v2 = any(mid == "muse-video-v2" for mid in model_ids)
+        supports_neg_prompt = any(mid in ("muse-video", "happywan", "seedance2.0-fast-ac") for mid in model_ids)
         if durations:
             is_contiguous = durations == list(range(durations[0], durations[-1] + 1))
             dur_schema: dict = {"type": "integer"}
             if is_contiguous and len(durations) > 2:
-                dur_schema["minimum"] = durations[0]
+                dur_schema["minimum"] = -1 if is_sd26_per_second else durations[0]
                 dur_schema["maximum"] = durations[-1]
-                dur_schema["description"] = (
-                    f"视频时长（秒），支持 {durations[0]}–{durations[-1]} 秒"
-                    if zh
-                    else f"Duration in seconds ({durations[0]}–{durations[-1]})"
-                )
+                if is_sd26_per_second:
+                    dur_schema["description"] = (
+                        f"视频时长（秒），支持 {durations[0]}–{durations[-1]} 秒；默认 5；携带参考视频或 edit 时可传 -1（自动对齐首条参考视频时长）"
+                        if zh
+                        else f"Duration in seconds ({durations[0]}–{durations[-1]}, default 5); pass -1 with reference video or edit to match the first video's length"
+                    )
+                else:
+                    dur_schema["description"] = (
+                        f"视频时长（秒），支持 {durations[0]}–{durations[-1]} 秒"
+                        if zh
+                        else f"Duration in seconds ({durations[0]}–{durations[-1]})"
+                    )
             else:
                 dur_schema["enum"] = durations
                 dur_schema["description"] = (
@@ -492,7 +525,7 @@ def _build_tailored_request_schema(
                     if zh
                     else f"Duration in seconds ({', '.join(str(x) for x in durations)})"
                 )
-            dur_schema["example"] = durations[0]
+            dur_schema["example"] = 5 if is_sd26_per_second else durations[0]
             props["duration"] = dur_schema
         if ratios:
             props["aspect_ratio"] = {
@@ -505,6 +538,34 @@ def _build_tailored_request_schema(
                 ),
                 "example": "16:9" if "16:9" in ratios else ratios[0],
             }
+        if is_muse_v1 or is_muse_v2:
+            props["orientation"] = {
+                "type": "string",
+                "enum": ["portrait", "vertical", "landscape", "horizontal"],
+                "description": (
+                    "可选。portrait/vertical 映射为 9:16，landscape/horizontal 映射为 16:9"
+                    if zh
+                    else "Optional. portrait/vertical maps to 9:16; landscape/horizontal maps to 16:9"
+                ),
+            }
+            props["size"] = {
+                "type": "string",
+                "description": (
+                    "可选。比例或像素尺寸（1280x720 / 1920x1080 / 720x1280 / 1080x1920）"
+                    if zh
+                    else "Optional. Aspect ratio or pixel size (1280x720 / 1920x1080 / 720x1280 / 1080x1920)"
+                ),
+            }
+        if is_muse_v2:
+            props["quality"] = {
+                "type": "string",
+                "enum": ["720p", "1080p"],
+                "description": (
+                    "可选。输出档位：720p（默认）或 1080p（model 以 -1080p 结尾且省略本字段时自动取 1080p）"
+                    if zh
+                    else "Optional. Output tier: 720p (default) or 1080p (auto-selected when model ends with -1080p)"
+                ),
+            }
         if resolutions:
             props["resolution"] = {
                 "type": "string",
@@ -515,6 +576,17 @@ def _build_tailored_request_schema(
                     else f"Resolution ({' / '.join(resolutions)})"
                 ),
                 "example": resolutions[0],
+            }
+        if is_sd26_per_second:
+            props["omni_reference_task_type"] = {
+                "type": "string",
+                "enum": ["auto", "reference", "edit", "extend"],
+                "default": "auto",
+                "description": (
+                    "可选。参考任务类型：auto / reference / edit / extend"
+                    if zh
+                    else "Optional. Reference task mode: auto / reference / edit / extend"
+                ),
             }
         if supports_frames:
             props["first_image"] = {
@@ -529,6 +601,16 @@ def _build_tailored_request_schema(
                     "尾帧图片公网 https:// URL（需同时传入 first_image）"
                     if zh
                     else "Last-frame public https:// URL (requires first_image)"
+                ),
+            }
+        if is_muse_v1 or is_muse_v2:
+            props["first_last_frame"] = {
+                "type": "boolean",
+                "default": False,
+                "description": (
+                    "可选。为 true 时将 images 前 1–2 张作为首帧、尾帧"
+                    if zh
+                    else "Optional. When true, treats the first 1–2 entries of images as first/last frames"
                 ),
             }
         if max_img > 0:
@@ -564,10 +646,30 @@ def _build_tailored_request_schema(
                     else f"Reference audio URLs, max {max_aud}"
                 ),
             }
-        props["negative_prompt"] = {
-            "type": "string",
-            "description": "可选。不希望出现的内容" if zh else "Optional content to avoid",
-        }
+        if is_muse_v1:
+            props["camera_movement"] = {
+                "type": "string",
+                "maxLength": 1000,
+                "description": (
+                    "可选。运镜描述，最长 1000 字符（如 zoom_in、pan_left、static）"
+                    if zh
+                    else "Optional. Camera movement text, max 1000 chars (e.g. zoom_in, pan_left, static)"
+                ),
+            }
+            props["style"] = {
+                "type": "string",
+                "maxLength": 1000,
+                "description": (
+                    "可选。风格描述，最长 1000 字符（如 cinematic、anime）"
+                    if zh
+                    else "Optional. Style text, max 1000 chars (e.g. cinematic, anime)"
+                ),
+            }
+        if supports_neg_prompt:
+            props["negative_prompt"] = {
+                "type": "string",
+                "description": "可选。不希望出现的内容" if zh else "Optional content to avoid",
+            }
         props["smart_queue"] = {
             "type": "boolean",
             "default": False,
@@ -588,6 +690,14 @@ def _build_tailored_request_schema(
         if "resolution" in props:
             example["resolution"] = props["resolution"]["example"]
     else:
+        is_gpt26 = any(mid.startswith("gpt-image-2.6") for mid in model_ids)
+        is_gpt25 = any(mid == "gpt-image-2.5" for mid in model_ids)
+        is_gpt2 = any(mid.startswith("gpt-image-2") for mid in model_ids) and not is_gpt26 and not is_gpt25
+        is_nb3 = any(mid == "nano-banana-3" for mid in model_ids)
+        is_seedream55 = any(mid == "seedream-5.5" for mid in model_ids)
+        is_muse_img = any(mid == "muse-image" for mid in model_ids)
+        is_mj = "midjourney-v9" in model_ids
+
         if resolutions:
             props["resolution"] = {
                 "type": "string",
@@ -610,7 +720,26 @@ def _build_tailored_request_schema(
                 ),
                 "example": "1:1" if "1:1" in ratios else ratios[0],
             }
-        if any(mid.startswith("gpt-image-2.6") for mid in model_ids):
+        size_desc_zh = "ratio 别名"
+        size_desc_en = "Alias of ratio"
+        if is_gpt26:
+            size_desc_zh = "ratio 别名；不接受像素尺寸（如 1024x1024）"
+            size_desc_en = "Alias of ratio; pixel dimensions such as 1024x1024 are not accepted"
+        elif is_gpt25:
+            size_desc_zh = "ratio 别名；也可直接传像素尺寸（如 1024x1024），不要与 ratio 传成不同值"
+            size_desc_en = "Alias of ratio; pixel dimensions such as 1024x1024 are also accepted (must match ratio if both are set)"
+        elif is_muse_img:
+            size_desc_zh = "ratio 别名；像素尺寸（如 1024x1024、2048x1152）会折算为对应比例"
+            size_desc_en = "Alias of ratio; pixel dimensions such as 1024x1024 or 2048x1152 are mapped to the closest ratio"
+        elif is_seedream55:
+            size_desc_zh = "ratio 别名；图层拆分（layer=true）时不可传"
+            size_desc_en = "Alias of ratio; not allowed when layer=true"
+        props["size"] = {
+            "type": "string",
+            "description": size_desc_zh if zh else size_desc_en,
+        }
+
+        if is_gpt26:
             props["quality"] = {
                 "type": "string",
                 "enum": ["auto", "low", "medium", "high", "xhigh", "max"],
@@ -627,57 +756,273 @@ def _build_tailored_request_schema(
                     else "Output format (svg/gif do not accept reference images; gif ratio must be omitted or auto)"
                 ),
             }
-            props["size"] = {
-                "type": "string",
-                "description": (
-                    "ratio 别名；不接受像素尺寸（如 1024x1024）"
-                    if zh
-                    else "Alias of ratio; pixel dimensions such as 1024x1024 are not accepted"
-                ),
-            }
-        elif any(mid.startswith("gpt-image-2") for mid in model_ids):
+        elif is_gpt2 or is_gpt25:
             props["quality"] = {
                 "type": "string",
-                "enum": ["low", "medium", "high"],
-                "description": "画质档位" if zh else "Quality tier",
+                "enum": ["auto", "low", "medium", "high"],
+                "default": "auto",
+                "description": (
+                    "画质档位，默认 auto（gpt-image-2.5 下不改变单价）"
+                    if (is_gpt25 and zh)
+                    else "Quality tier, default auto (does not change unit price for gpt-image-2.5)"
+                    if is_gpt25
+                    else "画质档位，默认 auto"
+                    if zh
+                    else "Quality tier, default auto"
+                ),
                 "example": "medium",
+            }
+
+        if is_nb3:
+            props["background"] = {
+                "type": "string",
+                "enum": ["auto", "opaque", "transparent"],
+                "default": "auto",
+                "description": (
+                    "背景模式：auto / opaque / transparent（transparent 未传格式时默认按 png）"
+                    if zh
+                    else "Background mode: auto / opaque / transparent (defaults output_format to png when transparent)"
+                ),
             }
             props["output_format"] = {
                 "type": "string",
-                "enum": ["png", "jpeg", "webp"],
-                "description": "输出图片格式" if zh else "Output image format",
+                "enum": ["png", "webp", "jpeg", "svg"],
+                "description": (
+                    "输出格式：png / webp / jpeg / svg（svg 输出可编辑矢量稿，不能与 layer=true 同用）"
+                    if zh
+                    else "Output format: png / webp / jpeg / svg (svg outputs editable vector art and cannot be combined with layer=true)"
+                ),
             }
+            props["layer"] = {
+                "type": "boolean",
+                "default": False,
+                "description": (
+                    "为 true 时按图层拆分交付，按实际返回张数结算"
+                    if zh
+                    else "When true, delivers stacked layers and settles by actual returned image count"
+                ),
+            }
+            props["layer_max_count"] = {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 6,
+                "default": 4,
+                "description": (
+                    "仅 layer=true 时生效。图层上限 1–6，默认 4"
+                    if zh
+                    else "Only applies when layer=true. Layer limit 1–6, default 4"
+                ),
+            }
+            props["videos"] = {
+                "type": "array",
+                "items": {"type": "string", "format": "uri"},
+                "maxItems": 1,
+                "description": (
+                    "参考视频公网 URL，仅支持 1 个；与 images 互斥，传入后生成 1 张图"
+                    if zh
+                    else "Reference video public URL, max 1; mutually exclusive with images and outputs 1 image"
+                ),
+            }
+
+        if is_seedream55:
+            props["layer"] = {
+                "type": "boolean",
+                "default": False,
+                "description": (
+                    "默认 false。为 true 时按图层拆分交付（须恰好传 1 张参考图，且不可传 ratio/size）"
+                    if zh
+                    else "Default false. When true, splits the single reference image into layers (ratio/size disallowed)"
+                ),
+            }
+            props["layer_max_count"] = {
+                "type": "integer",
+                "minimum": 2,
+                "maximum": 30,
+                "description": (
+                    "仅 layer=true 时生效。图层上限 2–30；传了按该值预扣，不传默认 8 层并先预扣 1 张单价"
+                    if zh
+                    else "Only applies when layer=true. Layer limit 2–30; pre-holds this count when set, otherwise defaults to 8 layers with 1-image pre-hold"
+                ),
+            }
+
+        if is_muse_img:
+            props["style"] = {
+                "type": "string",
+                "maxLength": 1000,
+                "description": (
+                    "风格描述，例如 photorealistic、anime、cinematic，最长 1000 字符"
+                    if zh
+                    else "Style text such as photorealistic, anime, or cinematic (max 1000 chars)"
+                ),
+            }
+            props["negative_prompt"] = {
+                "type": "string",
+                "maxLength": 1000,
+                "description": (
+                    "不希望出现的内容，例如 watermark, text，最长 1000 字符"
+                    if zh
+                    else "Content to avoid, e.g. watermark, text (max 1000 chars)"
+                ),
+            }
+
         if max_img > 0:
+            img_desc = (
+                f"参考图 URL 数组，最多 {max_img} 张"
+                if zh
+                else f"Reference image URLs, max {max_img}"
+            )
+            if is_nb3:
+                img_desc = (
+                    f"参考图公网 URL，最多 {max_img} 张；蒙版编辑时第 1 张原图、第 2 张同尺寸黑白蒙版；与 videos 互斥"
+                    if zh
+                    else f"Reference image public URLs, max {max_img}; for mask edits pass [source, mask]; mutually exclusive with videos"
+                )
+            elif is_seedream55:
+                img_desc = (
+                    f"参考图公网 URL，最多 {max_img} 张；layer=true 时须恰好 1 张"
+                    if zh
+                    else f"Reference image public URLs, max {max_img}; exactly 1 required when layer=true"
+                )
             props["images"] = {
                 "type": "array",
                 "items": {"type": "string", "format": "uri"},
                 "maxItems": max_img,
+                "description": img_desc,
+            }
+
+        if is_mj:
+            props["image"] = {
+                "type": "string",
+                "format": "uri",
                 "description": (
-                    f"参考图 URL 数组，最多 {max_img} 张"
+                    "单张参考图 URL（如 describe）"
                     if zh
-                    else f"Reference image URLs, max {max_img}"
+                    else "Single reference image URL (e.g. describe)"
                 ),
             }
-        if "midjourney-v9" in model_ids:
+            props["response_format"] = {
+                "type": "string",
+                "enum": ["url", "b64_json"],
+                "default": "url",
+                "description": (
+                    "返回格式：url（默认）或 b64_json"
+                    if zh
+                    else "Response format: url (default) or b64_json"
+                ),
+            }
             props["operation"] = {
                 "type": "string",
                 "description": (
-                    "Midjourney 动作名，默认 imagine（支持 blend / describe / upscale / variation / reroll / remix 等）"
+                    "Midjourney 动作名，默认 imagine（支持 blend / describe / upscale / variation / reroll / change / remix 等）"
                     if zh
-                    else "Midjourney action, default imagine"
+                    else "Midjourney action, default imagine (blend / describe / upscale / variation / reroll / change / remix, etc.)"
                 ),
                 "example": "imagine",
             }
             props["stylize"] = {"type": "integer", "description": "风格化强度" if zh else "Stylize value"}
             props["chaos"] = {"type": "integer", "description": "多样性参数" if zh else "Chaos value"}
+            props["weird"] = {"type": "integer", "description": "奇异性参数" if zh else "Weirdness value"}
+            props["stop"] = {"type": "integer", "description": "提前停止百分比" if zh else "Stop percentage"}
             props["seed"] = {"type": "integer", "description": "随机种子" if zh else "Random seed"}
+            props["raw"] = {"type": "boolean", "description": "raw 风格开关" if zh else "Raw mode flag"}
+            props["hd"] = {
+                "type": "boolean",
+                "description": "高清开关（勿与 4K 同用）" if zh else "HD flag (do not combine with 4K)",
+            }
+            props["tile"] = {"type": "boolean", "description": "无缝纹样开关" if zh else "Tile pattern flag"}
             props["no"] = {"type": "string", "description": "排除元素" if zh else "Negative terms"}
+            props["negative_prompt"] = {
+                "type": "string",
+                "description": "排除元素（no 别名）" if zh else "Negative terms (alias of no)",
+            }
+            props["iw"] = {"type": "number", "description": "参考图权重" if zh else "Image weight"}
+            props["sref"] = {"type": "string", "description": "风格参考" if zh else "Style reference"}
+            props["sw"] = {"type": "integer", "description": "风格参考权重" if zh else "Style weight"}
+            props["dref"] = {
+                "type": "array",
+                "items": {"type": "string"},
+                "description": "深度参考数组" if zh else "Depth reference list",
+            }
+            props["dw"] = {"type": "number", "description": "深度参考权重" if zh else "Depth weight"}
+            props["personalize"] = {
+                "type": "object",
+                "description": (
+                    '个性化配置，如 {"profiles":["..."]}'
+                    if zh
+                    else 'Personalization config, e.g. {"profiles":["..."]}'
+                ),
+            }
+            props["task_id"] = {
+                "type": "string",
+                "description": (
+                    "后续动作父任务 ID（本平台 task_id 或 result.mj_task_id）"
+                    if zh
+                    else "Parent task ID for follow-up actions (platform task_id or result.mj_task_id)"
+                ),
+            }
+            props["index"] = {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 4,
+                "description": (
+                    "后续动作候选序号 1–4（upscale / variation / 部分 change）"
+                    if zh
+                    else "Candidate index 1–4 for upscale / variation / change"
+                ),
+            }
+            props["custom_id"] = {
+                "type": "string",
+                "description": (
+                    "来自查询结果 result.buttons[].custom_id"
+                    if zh
+                    else "Button custom_id from result.buttons[].custom_id"
+                ),
+            }
+            props["action"] = {
+                "type": "string",
+                "enum": ["UPSCALE", "VARIATION", "REROLL"],
+                "description": "change 专用动作" if zh else "Action for change operation",
+            }
+            props["content"] = {
+                "type": "string",
+                "description": (
+                    "simple_change 专用，如 {mj_task_id} U1"
+                    if zh
+                    else "For simple_change, e.g. {mj_task_id} U1"
+                ),
+            }
+            props["zoom_ratio"] = {
+                "type": "number",
+                "description": "modal 自定义缩放比例" if zh else "Custom zoom ratio for modal",
+            }
+            props["mask"] = {
+                "type": "string",
+                "description": (
+                    "modal 局部重绘蒙版（同尺寸 PNG Base64 / data URI）"
+                    if zh
+                    else "Inpainting mask for modal (PNG Base64 / data URI)"
+                ),
+            }
+            props["mask_url"] = {
+                "type": "string",
+                "format": "uri",
+                "description": "modal 局部重绘蒙版 URL" if zh else "Inpainting mask URL for modal",
+            }
+            props["enable_remix"] = {
+                "type": "boolean",
+                "description": "remix 时允许改提示词" if zh else "Allow prompt editing during remix",
+            }
+
+        fixed_n_one = is_gpt25 or is_gpt26 or is_seedream55 or is_muse_img or is_mj
+        n_desc = "生成数量，仅支持 1" if (fixed_n_one and zh) else "Number of images (fixed at 1)" if fixed_n_one else "生成数量" if zh else "Number of images"
+        if is_nb3:
+            n_desc = "生成数量（图层拆分必须为 1）" if zh else "Number of images (must be 1 when layer=true)"
         props["n"] = {
             "type": "integer",
             "minimum": 1,
-            "maximum": 4,
+            "maximum": 1 if fixed_n_one else 4,
             "default": 1,
-            "description": "生成数量" if zh else "Number of images",
+            "description": n_desc,
         }
         props["smart_queue"] = {
             "type": "boolean",

@@ -20,7 +20,7 @@
     "/v1/images": {
       "post": {
         "summary": "Create gpt-image-2.6 image task",
-        "description": "Shows only fields and live limits supported by `gpt-image-2.6` (synced from `/v1/model/catalog` at 2026-12-24 04:41 UTC).",
+        "description": "Shows only fields and live limits supported by `gpt-image-2.6` (synced from `/v1/model/catalog` at 2026-12-24 05:09 UTC).",
         "operationId": "createImage",
         "tags": [
           "Images"
@@ -311,6 +311,10 @@
             "description": "Aspect ratio (5:4 / 1:1 / 16:9 / 9:16 / 3:4 / 3:2 / 21:9 / 4:5 / 4:3 / 2:3)",
             "example": "1:1"
           },
+          "size": {
+            "type": "string",
+            "description": "Alias of ratio; pixel dimensions such as 1024x1024 are not accepted"
+          },
           "quality": {
             "type": "string",
             "enum": [
@@ -336,10 +340,6 @@
             ],
             "description": "Output format (svg/gif do not accept reference images; gif ratio must be omitted or auto)"
           },
-          "size": {
-            "type": "string",
-            "description": "Alias of ratio; pixel dimensions such as 1024x1024 are not accepted"
-          },
           "images": {
             "type": "array",
             "items": {
@@ -352,9 +352,9 @@
           "n": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 4,
+            "maximum": 1,
             "default": 1,
-            "description": "Number of images"
+            "description": "Number of images (fixed at 1)"
           },
           "smart_queue": {
             "type": "boolean",

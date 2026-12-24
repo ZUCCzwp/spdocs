@@ -20,7 +20,7 @@
     "/v1/images": {
       "post": {
         "summary": "Create midjourney-v9 image task",
-        "description": "Shows only fields and live limits supported by `midjourney-v9` (synced from `/v1/model/catalog` at 2026-12-24 04:41 UTC).",
+        "description": "Shows only fields and live limits supported by `midjourney-v9` (synced from `/v1/model/catalog` at 2026-12-24 05:09 UTC).",
         "operationId": "createImage",
         "tags": [
           "Images"
@@ -267,8 +267,7 @@
       "ImageCreateRequest": {
         "type": "object",
         "required": [
-          "model",
-          "prompt"
+          "model"
         ],
         "properties": {
           "model": {
@@ -281,7 +280,7 @@
           },
           "prompt": {
             "type": "string",
-            "description": "Generation prompt",
+            "description": "Generation prompt (required for imagine and most actions, max 5000 chars)",
             "example": "Minimal product still life, white background, soft light"
           },
           "resolution": {
@@ -312,6 +311,10 @@
             "description": "Aspect ratio (auto / 1:1 / 3:2 / 2:3 / 4:3 / 3:4 / 5:4 / 4:5 / 16:9 / 9:16 / 21:9)",
             "example": "1:1"
           },
+          "size": {
+            "type": "string",
+            "description": "Alias of ratio"
+          },
           "images": {
             "type": "array",
             "items": {
@@ -321,9 +324,23 @@
             "maxItems": 5,
             "description": "Reference image URLs, max 5"
           },
+          "image": {
+            "type": "string",
+            "format": "uri",
+            "description": "Single reference image URL (e.g. describe)"
+          },
+          "response_format": {
+            "type": "string",
+            "enum": [
+              "url",
+              "b64_json"
+            ],
+            "default": "url",
+            "description": "Response format: url (default) or b64_json"
+          },
           "operation": {
             "type": "string",
-            "description": "Midjourney action, default imagine",
+            "description": "Midjourney action, default imagine (blend / describe / upscale / variation / reroll / change / remix, etc.)",
             "example": "imagine"
           },
           "stylize": {
@@ -334,20 +351,115 @@
             "type": "integer",
             "description": "Chaos value"
           },
+          "weird": {
+            "type": "integer",
+            "description": "Weirdness value"
+          },
+          "stop": {
+            "type": "integer",
+            "description": "Stop percentage"
+          },
           "seed": {
             "type": "integer",
             "description": "Random seed"
+          },
+          "raw": {
+            "type": "boolean",
+            "description": "Raw mode flag"
+          },
+          "hd": {
+            "type": "boolean",
+            "description": "HD flag (do not combine with 4K)"
+          },
+          "tile": {
+            "type": "boolean",
+            "description": "Tile pattern flag"
           },
           "no": {
             "type": "string",
             "description": "Negative terms"
           },
-          "n": {
+          "negative_prompt": {
+            "type": "string",
+            "description": "Negative terms (alias of no)"
+          },
+          "iw": {
+            "type": "number",
+            "description": "Image weight"
+          },
+          "sref": {
+            "type": "string",
+            "description": "Style reference"
+          },
+          "sw": {
+            "type": "integer",
+            "description": "Style weight"
+          },
+          "dref": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Depth reference list"
+          },
+          "dw": {
+            "type": "number",
+            "description": "Depth weight"
+          },
+          "personalize": {
+            "type": "object",
+            "description": "Personalization config, e.g. {\"profiles\":[\"...\"]}"
+          },
+          "task_id": {
+            "type": "string",
+            "description": "Parent task ID for follow-up actions (platform task_id or result.mj_task_id)"
+          },
+          "index": {
             "type": "integer",
             "minimum": 1,
             "maximum": 4,
+            "description": "Candidate index 1–4 for upscale / variation / change"
+          },
+          "custom_id": {
+            "type": "string",
+            "description": "Button custom_id from result.buttons[].custom_id"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "UPSCALE",
+              "VARIATION",
+              "REROLL"
+            ],
+            "description": "Action for change operation"
+          },
+          "content": {
+            "type": "string",
+            "description": "For simple_change, e.g. {mj_task_id} U1"
+          },
+          "zoom_ratio": {
+            "type": "number",
+            "description": "Custom zoom ratio for modal"
+          },
+          "mask": {
+            "type": "string",
+            "description": "Inpainting mask for modal (PNG Base64 / data URI)"
+          },
+          "mask_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Inpainting mask URL for modal"
+          },
+          "enable_remix": {
+            "type": "boolean",
+            "description": "Allow prompt editing during remix"
+          },
+          "n": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1,
             "default": 1,
-            "description": "Number of images"
+            "description": "Number of images (fixed at 1)"
           },
           "smart_queue": {
             "type": "boolean",

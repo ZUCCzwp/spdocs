@@ -251,7 +251,7 @@
             "source": "curl --request POST \\\n  --url https://sigrunai.com/v1/videos \\\n  --header 'Authorization: Bearer sk_xxx' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"model\": \"seedance2.5\",\n    \"prompt\": \"一只猫在阳光下走动\",\n    \"duration\": 5,\n    \"aspect_ratio\": \"16:9\",\n    \"resolution\": \"720p\"\n  }'"
           }
         ],
-        "description": "仅展示 `muse-video` 实际支持的请求参数与线上限制（同步自 `/v1/model/catalog`，时间：2026-12-24 04:41 UTC）。"
+        "description": "仅展示 `muse-video` 实际支持的请求参数与线上限制（同步自 `/v1/model/catalog`，时间：2026-12-24 05:09 UTC）。"
       }
     }
   },
@@ -303,6 +303,20 @@
             "description": "画面比例，支持 16:9 / 9:16 / 1:1 / 4:3 / 3:4",
             "example": "16:9"
           },
+          "orientation": {
+            "type": "string",
+            "enum": [
+              "portrait",
+              "vertical",
+              "landscape",
+              "horizontal"
+            ],
+            "description": "可选。portrait/vertical 映射为 9:16，landscape/horizontal 映射为 16:9"
+          },
+          "size": {
+            "type": "string",
+            "description": "可选。比例或像素尺寸（1280x720 / 1920x1080 / 720x1280 / 1080x1920）"
+          },
           "resolution": {
             "type": "string",
             "enum": [
@@ -321,6 +335,11 @@
             "format": "uri",
             "description": "尾帧图片公网 https:// URL（需同时传入 first_image）"
           },
+          "first_last_frame": {
+            "type": "boolean",
+            "default": false,
+            "description": "可选。为 true 时将 images 前 1–2 张作为首帧、尾帧"
+          },
           "images": {
             "type": "array",
             "items": {
@@ -329,6 +348,16 @@
             },
             "maxItems": 10,
             "description": "参考图 URL 数组，最多 10 张"
+          },
+          "camera_movement": {
+            "type": "string",
+            "maxLength": 1000,
+            "description": "可选。运镜描述，最长 1000 字符（如 zoom_in、pan_left、static）"
+          },
+          "style": {
+            "type": "string",
+            "maxLength": 1000,
+            "description": "可选。风格描述，最长 1000 字符（如 cinematic、anime）"
           },
           "negative_prompt": {
             "type": "string",
