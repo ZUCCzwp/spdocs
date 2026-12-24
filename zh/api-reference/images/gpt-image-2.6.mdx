@@ -6,7 +6,7 @@ description: '创建 GPT Image 2.6 异步生图任务。'
 import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
-```bash curl
+```bash 文生图（1K）
 curl --request POST \
   --url https://sigrunai.com/v1/images \
   --header 'Authorization: Bearer sk_xxx' \
@@ -17,6 +17,20 @@ curl --request POST \
     "n": 1,
     "ratio": "1:1",
     "resolution": "1k"
+  }'
+```
+
+```bash 参考图编辑
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "gpt-image-2.6",
+    "prompt": "保持产品外观，换成摄影棚柔光背景",
+    "resolution": "1k",
+    "size": "16:9",
+    "images": ["https://example.com/product.jpg"]
   }'
 ```
 
@@ -56,54 +70,3 @@ curl --request POST \
 按分辨率对应的计费模型扣费（`per_task`，每次 1 张）。省略 `resolution` 时按 `1k` 计费。也可以直接把计费键当作 `model`。可用档位与单价以 [模型目录](/zh/api-reference/common/model-catalog) 和创建响应里的 `cost` 为准。
 
 Flare / Sunburst 是同系列的其他公开模型，按模型名计费、不按 `resolution` 分档，见对应文档。
-
-## 示例
-
-### 文生图（1K）
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "gpt-image-2.6",
-    "prompt": "极简产品静物，白色背景，柔光",
-    "n": 1,
-    "ratio": "1:1",
-    "resolution": "1k"
-  }'
-```
-
-### 参考图编辑
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "gpt-image-2.6",
-    "prompt": "保持产品外观，换成摄影棚柔光背景",
-    "resolution": "1k",
-    "size": "16:9",
-    "images": ["https://example.com/product.jpg"]
-  }'
-```
-
-成功响应示例：
-
-```json
-{
-  "code": 20000,
-  "msg": "提交成功",
-  "data": {
-    "task_id": "img_xxxxxxxx",
-    "status": "queued",
-    "progress": 0,
-    "model": "gpt-image-2.6-1k",
-    "cost": 0.4,
-    "result": {}
-  }
-}
-```

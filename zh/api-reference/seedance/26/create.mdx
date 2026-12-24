@@ -20,6 +20,38 @@ curl --request POST \
   }'
 ```
 
+```bash 视频编辑（`edit`，时长自动对齐 `-1`）
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "seedance2.6",
+    "omni_reference_task_type": "edit",
+    "prompt": "保持原视频主体动作与镜头运动，将晴天背景替换为雨夜赛博霓虹街头",
+    "videos": ["https://example.com/source.mp4"],
+    "duration": -1,
+    "aspect_ratio": "16:9",
+    "resolution": "720p"
+  }'
+```
+
+```bash 视频延长（`extend`）
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "seedance2.6",
+    "omni_reference_task_type": "extend",
+    "prompt": "纸飞机保持原来的速度向前滑翔，镜头跟随它穿过云层",
+    "videos": ["https://example.com/flight.mp4"],
+    "duration": 4,
+    "aspect_ratio": "16:9",
+    "resolution": "720p"
+  }'
+```
+
 </RequestExample>
 
 <ResponseExample>
@@ -67,41 +99,3 @@ curl --request POST \
 | 视频参考 | `"reference"`（省略亦可自动触发） | 至少传入 1 份 `images` / `videos` / `audios`；多条视频在提示词中用 `@video1`、`@video2` 指代 |
 | 视频编辑 | `"edit"` | 至少传入 1 条 `videos`（可搭配参考图/音频）；`duration` 可传 `4–30` 或 `-1` 自动对齐源视频时长 |
 | 视频延长 | `"extend"` | 把要续写的源视频放在 `videos` 第一条；`duration` 填写**新增续写秒数**（`4–30`，不支持 `-1`），返回新生成的续写片段并按续写秒数计费 |
-
-## 示例
-
-### 视频编辑（`edit`，时长自动对齐 `-1`）
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "seedance2.6",
-    "omni_reference_task_type": "edit",
-    "prompt": "保持原视频主体动作与镜头运动，将晴天背景替换为雨夜赛博霓虹街头",
-    "videos": ["https://example.com/source.mp4"],
-    "duration": -1,
-    "aspect_ratio": "16:9",
-    "resolution": "720p"
-  }'
-```
-
-### 视频延长（`extend`）
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "seedance2.6",
-    "omni_reference_task_type": "extend",
-    "prompt": "纸飞机保持原来的速度向前滑翔，镜头跟随它穿过云层",
-    "videos": ["https://example.com/flight.mp4"],
-    "duration": 4,
-    "aspect_ratio": "16:9",
-    "resolution": "720p"
-  }'
-```

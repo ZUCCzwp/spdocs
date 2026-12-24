@@ -7,7 +7,7 @@ import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 
 <RequestExample>
 
-```bash curl
+```bash Text-to-video
 curl --request POST \
   --url https://sigrunai.com/v1/videos \
   --header 'Authorization: Bearer sk_xxx' \
@@ -18,6 +18,22 @@ curl --request POST \
     "duration": 5,
     "aspect_ratio": "16:9",
     "resolution": "720p"
+  }'
+```
+
+```bash Reference video
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "seedance2.6-flash-ac",
+    "prompt": "The character in image 1 performs the motion from video 1 on a neon street",
+    "duration": 10,
+    "aspect_ratio": "9:16",
+    "resolution": "1080p",
+    "images": ["https://example.com/character.jpg"],
+    "videos": ["https://example.com/dance.mp4"]
   }'
 ```
 
@@ -72,39 +88,3 @@ Describe each reference's role and index in `prompt` (for example image 1, video
 ## Notes
 
 Reference media and frame images must be public `https://` URLs.
-
-## Examples
-
-### Text-to-video
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "seedance2.6-flash-ac",
-    "prompt": "Sunset over the ocean, slow push-in, golden light on the water",
-    "duration": 5,
-    "aspect_ratio": "16:9",
-    "resolution": "720p"
-  }'
-```
-
-### Reference video
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "seedance2.6-flash-ac",
-    "prompt": "The character in image 1 performs the motion from video 1 on a neon street",
-    "duration": 10,
-    "aspect_ratio": "9:16",
-    "resolution": "1080p",
-    "images": ["https://example.com/character.jpg"],
-    "videos": ["https://example.com/dance.mp4"]
-  }'
-```

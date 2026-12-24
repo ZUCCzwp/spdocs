@@ -20,6 +20,38 @@ curl --request POST \
   }'
 ```
 
+```bash Video edit (`edit` with `duration: -1`)
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "seedance2.6",
+    "omni_reference_task_type": "edit",
+    "prompt": "Keep subject motion and camera movement, replace sunny background with rainy cyberpunk neon street",
+    "videos": ["https://example.com/source.mp4"],
+    "duration": -1,
+    "aspect_ratio": "16:9",
+    "resolution": "720p"
+  }'
+```
+
+```bash Video extend (`extend`)
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "seedance2.6",
+    "omni_reference_task_type": "extend",
+    "prompt": "The paper plane keeps gliding forward as the camera follows it through clouds",
+    "videos": ["https://example.com/flight.mp4"],
+    "duration": 4,
+    "aspect_ratio": "16:9",
+    "resolution": "720p"
+  }'
+```
+
 </RequestExample>
 
 <ResponseExample>
@@ -67,41 +99,3 @@ Billing is `per_second` (**output seconds only** — reference video duration is
 | Reference | `"reference"` (auto-triggered if omitted) | Pass at least 1 item in `images` / `videos` / `audios`; reference videos as `@video1`, `@video2` in `prompt` |
 | Video edit | `"edit"` | Pass at least 1 `videos` item; `duration` can be `4–30` or `-1` to match source duration |
 | Video extend | `"extend"` | Place source video first in `videos`; `duration` is **extension seconds** (`4–30`, `-1` not supported) |
-
-## Examples
-
-### Video edit (`edit` with `duration: -1`)
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "seedance2.6",
-    "omni_reference_task_type": "edit",
-    "prompt": "Keep subject motion and camera movement, replace sunny background with rainy cyberpunk neon street",
-    "videos": ["https://example.com/source.mp4"],
-    "duration": -1,
-    "aspect_ratio": "16:9",
-    "resolution": "720p"
-  }'
-```
-
-### Video extend (`extend`)
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "seedance2.6",
-    "omni_reference_task_type": "extend",
-    "prompt": "The paper plane keeps gliding forward as the camera follows it through clouds",
-    "videos": ["https://example.com/flight.mp4"],
-    "duration": 4,
-    "aspect_ratio": "16:9",
-    "resolution": "720p"
-  }'
-```

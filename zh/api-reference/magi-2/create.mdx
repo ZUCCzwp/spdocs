@@ -7,7 +7,7 @@ import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 
 <RequestExample>
 
-```bash curl
+```bash 文生视频（5 秒，1080p）
 curl --request POST \
   --url https://sigrunai.com/v1/videos \
   --header 'Authorization: Bearer sk_xxx' \
@@ -18,6 +18,23 @@ curl --request POST \
     "duration": 5,
     "aspect_ratio": "16:9",
     "resolution": "1080p"
+  }'
+```
+
+```bash 参考图生成（10 秒，9:16）
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "magi-2",
+    "prompt": "参考图 1 的人物造型在霓虹雨夜街头行走，镜头平稳跟拍",
+    "duration": 10,
+    "aspect_ratio": "9:16",
+    "resolution": "1080p",
+    "images": [
+      "https://example.com/character.jpg"
+    ]
   }'
 ```
 
@@ -72,40 +89,3 @@ curl --request POST \
 | 音频 | **5** |
 
 参考素材须为公网 `https://` URL。
-
-## 示例
-
-### 文生视频（5 秒，1080p）
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "magi-2",
-    "prompt": "电影级航拍海滨日落，镜头缓慢推进，细腻光影",
-    "duration": 5,
-    "aspect_ratio": "16:9",
-    "resolution": "1080p"
-  }'
-```
-
-### 参考图生成（10 秒，9:16）
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "magi-2",
-    "prompt": "参考图 1 的人物造型在霓虹雨夜街头行走，镜头平稳跟拍",
-    "duration": 10,
-    "aspect_ratio": "9:16",
-    "resolution": "1080p",
-    "images": [
-      "https://example.com/character.jpg"
-    ]
-  }'
-```

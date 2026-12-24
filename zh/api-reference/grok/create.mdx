@@ -6,7 +6,7 @@ description: '异步生成 Grok Imagine Video 1.5 系列视频。'
 
 <RequestExample>
 
-```bash curl
+```bash 文生视频
 curl --request POST \
   --url https://sigrunai.com/v1/videos \
   --header 'Authorization: Bearer sk_xxx' \
@@ -17,6 +17,41 @@ curl --request POST \
     "aspect_ratio": "16:9",
     "resolution": "720p",
     "duration": 9
+  }'
+```
+
+```bash 标准版首尾帧
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "grok",
+    "prompt": "让两个画面之间自然、连贯地过渡",
+    "aspect_ratio": "21:9",
+    "resolution": "720p",
+    "duration": 9,
+    "first_image": "https://example.com/first.webp",
+    "last_image": "https://example.com/last.webp",
+    "first_last_frame": true
+  }'
+```
+
+```bash Fast 多图参考
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "grok",
+    "prompt": "综合参考图中的产品和场景生成广告",
+    "aspect_ratio": "16:9",
+    "resolution": "720p",
+    "duration": 10,
+    "images": [
+      "https://example.com/product.png",
+      "https://example.com/scene.png"
+    ]
   }'
 ```
 
@@ -62,80 +97,6 @@ curl --request POST \
 | 参考模式 | 传 `images` / `reference_images`，且不传 `first_last_frame` 或传 `false` |
 
 首尾帧与参考图**互斥**。Lite 不支持多图参考与尾帧；Fast 不支持尾帧。
-
-## 示例
-
-### 文生视频
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "grok",
-    "prompt": "一支具有电影质感的未来科技产品广告",
-    "aspect_ratio": "16:9",
-    "resolution": "720p",
-    "duration": 9
-  }'
-```
-
-### 标准版首尾帧
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "grok",
-    "prompt": "让两个画面之间自然、连贯地过渡",
-    "aspect_ratio": "21:9",
-    "resolution": "720p",
-    "duration": 9,
-    "first_image": "https://example.com/first.webp",
-    "last_image": "https://example.com/last.webp",
-    "first_last_frame": true
-  }'
-```
-
-### Fast 多图参考
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "grok",
-    "prompt": "综合参考图中的产品和场景生成广告",
-    "aspect_ratio": "16:9",
-    "resolution": "720p",
-    "duration": 10,
-    "images": [
-      "https://example.com/product.png",
-      "https://example.com/scene.png"
-    ]
-  }'
-```
-
-成功响应示例：
-
-```json
-{
-  "code": 20000,
-  "msg": "提交成功",
-  "data": {
-    "task_id": "vid_xxxxxxxx",
-    "status": "queued",
-    "progress": 0,
-    "model": "grok",
-    "cost": 0,
-    "result": {}
-  }
-}
-```
 
 ## 轮询
 

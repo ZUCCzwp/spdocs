@@ -6,7 +6,7 @@ description: '创建 HappyWan 视频任务。'
 import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
-```bash curl
+```bash 文生视频（20 秒，480p）
 curl --request POST \
   --url https://sigrunai.com/v1/videos \
   --header 'Authorization: Bearer sk_xxx' \
@@ -17,6 +17,38 @@ curl --request POST \
     "duration": 20,
     "aspect_ratio": "16:9",
     "resolution": "480p"
+  }'
+```
+
+```bash 720p 首尾帧
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "happywan",
+    "prompt": "从首帧平滑过渡到尾帧，保持主体一致，镜头缓慢推进",
+    "duration": 25,
+    "aspect_ratio": "16:9",
+    "resolution": "720p",
+    "first_image": "https://example.com/first.jpg",
+    "last_image": "https://example.com/last.jpg"
+  }'
+```
+
+```bash 参考图 + 参考音频（1080p）
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "happywan",
+    "prompt": "参考图片 1 的构图与色调，配合音频 1 的节奏生成短片",
+    "duration": 30,
+    "aspect_ratio": "9:16",
+    "resolution": "1080p",
+    "images": ["https://example.com/ref.jpg"],
+    "audios": ["https://example.com/bgm.mp3"]
   }'
 ```
 
@@ -72,60 +104,6 @@ curl --request POST \
 | 音频 | **10** |
 
 参考素材须为公网 `https://` URL。
-
-## 示例
-
-### 文生视频（20 秒，480p）
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "happywan",
-    "prompt": "湖面薄雾缓缓散开，远山轮廓逐渐清晰，镜头缓慢推进",
-    "duration": 20,
-    "aspect_ratio": "16:9",
-    "resolution": "480p"
-  }'
-```
-
-### 720p 首尾帧
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "happywan",
-    "prompt": "从首帧平滑过渡到尾帧，保持主体一致，镜头缓慢推进",
-    "duration": 25,
-    "aspect_ratio": "16:9",
-    "resolution": "720p",
-    "first_image": "https://example.com/first.jpg",
-    "last_image": "https://example.com/last.jpg"
-  }'
-```
-
-### 参考图 + 参考音频（1080p）
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "happywan",
-    "prompt": "参考图片 1 的构图与色调，配合音频 1 的节奏生成短片",
-    "duration": 30,
-    "aspect_ratio": "9:16",
-    "resolution": "1080p",
-    "images": ["https://example.com/ref.jpg"],
-    "audios": ["https://example.com/bgm.mp3"]
-  }'
-```
 
 ## 响应
 

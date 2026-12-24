@@ -6,7 +6,7 @@ description: 'Create a GPT Image 2.5 task.'
 import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
-```bash curl
+```bash Text to image (1K)
 curl --request POST \
   --url https://sigrunai.com/v1/images \
   --header 'Authorization: Bearer sk_xxx' \
@@ -17,6 +17,19 @@ curl --request POST \
     "ratio": "1:1",
     "resolution": "1k",
     "quality": "medium"
+  }'
+```
+
+```bash Text to image (4K)
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "gpt-image-2.5",
+    "prompt": "minimal product still life, white background, soft light",
+    "ratio": "16:9",
+    "resolution": "4k"
   }'
 ```
 
@@ -67,53 +80,3 @@ Billing uses the resolution key (`per_task`, 1 image). `quality` changes the loo
 | `ratio` | string | no | `1:1`, `16:9`, `9:16`, `4:3`, `3:4`, `3:2`, `2:3`, `21:9`, `5:4`, `4:5`. Square becomes `1024x1024`, landscape `1536x1024`, portrait `1024x1536`. Omit to leave size unset |
 | `size` | string | no | Alias of `ratio`. A pixel size such as `1024x1024` is also accepted. Do not send a different `ratio` at the same time |
 | `smart_queue` | bool | no | Default `false`. When `true`, a model with a low recent success rate stays `queued` until it recovers (about 2 hours max). See [Smart queue](/en/api-reference/common/smart-queue) |
-
-## Examples
-
-### Text to image (1K)
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "gpt-image-2.5",
-    "prompt": "a blue cup on a wooden table, soft daylight",
-    "ratio": "1:1",
-    "resolution": "1k",
-    "quality": "medium"
-  }'
-```
-
-### Text to image (4K)
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "gpt-image-2.5",
-    "prompt": "minimal product still life, white background, soft light",
-    "ratio": "16:9",
-    "resolution": "4k"
-  }'
-```
-
-Success response:
-
-```json
-{
-  "code": 20000,
-  "msg": "提交成功",
-  "data": {
-    "task_id": "img_xxxxxxxx",
-    "status": "queued",
-    "progress": 0,
-    "model": "gpt-image-2.5",
-    "cost": 0.1,
-    "result": {}
-  }
-}
-```

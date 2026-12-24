@@ -6,7 +6,7 @@ description: 'Create async Muse Video jobs via the shared POST /v1/videos endpoi
 import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
-```bash curl
+```bash Text-to-video (8 seconds, billed as `muse-video`)
 curl --request POST \
   --url https://sigrunai.com/v1/videos \
   --header 'Authorization: Bearer sk_xxx' \
@@ -17,6 +17,35 @@ curl --request POST \
     "duration": 8,
     "aspect_ratio": "16:9",
     "camera_movement": "zoom_in"
+  }'
+```
+
+```bash 25 seconds (billed as `muse-video`)
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "muse-video",
+    "prompt": "A person walking the whole coastline at dusk, coat moving in the wind",
+    "duration": 25,
+    "aspect_ratio": "9:16",
+    "style": "cinematic"
+  }'
+```
+
+```bash Frames and a reference image
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "muse-video",
+    "prompt": "The person in frame turns and smiles",
+    "first_image": "https://example.com/first.png",
+    "last_image": "https://example.com/last.png",
+    "images": ["https://example.com/ref.png"],
+    "negative_prompt": "blurry, watermark, text"
   }'
 ```
 
@@ -78,73 +107,9 @@ Media URLs must be public `https://` links, or data URLs.
 
 ## Examples
 
-### Text-to-video (8 seconds, billed as `muse-video`)
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "muse-video",
-    "prompt": "A hot-air balloon rising out of morning fog in a valley",
-    "duration": 8,
-    "aspect_ratio": "16:9",
-    "camera_movement": "zoom_in"
-  }'
-```
-
-### 25 seconds (billed as `muse-video`)
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "muse-video",
-    "prompt": "A person walking the whole coastline at dusk, coat moving in the wind",
-    "duration": 25,
-    "aspect_ratio": "9:16",
-    "style": "cinematic"
-  }'
-```
-
-### Frames and a reference image
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "muse-video",
-    "prompt": "The person in frame turns and smiles",
-    "first_image": "https://example.com/first.png",
-    "last_image": "https://example.com/last.png",
-    "images": ["https://example.com/ref.png"],
-    "negative_prompt": "blurry, watermark, text"
-  }'
-```
-
 Omitting `duration` on `muse-video` bills a 20-second job.
 
 Example success body:
-
-```json
-{
-  "code": 20000,
-  "msg": "提交成功",
-  "data": {
-    "task_id": "vid_xxxxxxxx",
-    "status": "queued",
-    "progress": 0,
-    "model": "muse-video",
-    "cost": 0,
-    "result": {}
-  }
-}
-```
 
 `data.model` is the billing tier selected from the duration.
 

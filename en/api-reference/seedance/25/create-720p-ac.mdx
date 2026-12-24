@@ -58,19 +58,3 @@ First/last frames are not supported. Faces are not blurred.
 ## Notes
 
 Media URLs must be public `https://` links.
-
-## Example
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "seedance2.5-ac",
-    "prompt": "A cat running on grass, tracking shot",
-    "duration": 8,
-    "aspect_ratio": "9:16",
-    "images": ["https://example.com/cat.png"]
-  }'
-```

@@ -6,7 +6,7 @@ description: '创建 Muse Video 2 视频任务。'
 import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
-```bash curl
+```bash 文生视频（10 秒，720p）
 curl --request POST \
   --url https://sigrunai.com/v1/videos \
   --header 'Authorization: Bearer sk_xxx' \
@@ -17,6 +17,39 @@ curl --request POST \
     "duration": 10,
     "aspect_ratio": "16:9",
     "resolution": "720p"
+  }'
+```
+
+```bash 首尾帧（15 秒，1080p）
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "muse-video-v2",
+    "prompt": "从首帧平滑过渡到尾帧，保持主体动作自然连贯，镜头缓慢推进",
+    "duration": 15,
+    "aspect_ratio": "16:9",
+    "resolution": "1080p",
+    "first_image": "https://example.com/first.jpg",
+    "last_image": "https://example.com/last.jpg"
+  }'
+```
+
+```bash 多模态参考（参考图 + 参考视频 + 参考音频）
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "muse-video-v2",
+    "prompt": "保持参考图角色造型与色调，延续参考视频运镜节奏并配合参考音频氛围",
+    "duration": 20,
+    "aspect_ratio": "9:16",
+    "resolution": "720p",
+    "images": ["https://example.com/ref.jpg"],
+    "videos": ["https://example.com/ref.mp4"],
+    "audios": ["https://example.com/ref.mp3"]
   }'
 ```
 
@@ -74,61 +107,6 @@ curl --request POST \
 | 音频 | **5** |
 
 参考素材与首尾帧须为公网 `https://` URL，也可先通过 [上传文件](/zh/api-reference/common/files-upload) 获取可用链接。
-
-## 示例
-
-### 文生视频（10 秒，720p）
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "muse-video-v2",
-    "prompt": "清晨的海岸线薄雾缓缓散开，海浪轻拍礁石，镜头缓缓推近",
-    "duration": 10,
-    "aspect_ratio": "16:9",
-    "resolution": "720p"
-  }'
-```
-
-### 首尾帧（15 秒，1080p）
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "muse-video-v2",
-    "prompt": "从首帧平滑过渡到尾帧，保持主体动作自然连贯，镜头缓慢推进",
-    "duration": 15,
-    "aspect_ratio": "16:9",
-    "resolution": "1080p",
-    "first_image": "https://example.com/first.jpg",
-    "last_image": "https://example.com/last.jpg"
-  }'
-```
-
-### 多模态参考（参考图 + 参考视频 + 参考音频）
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "muse-video-v2",
-    "prompt": "保持参考图角色造型与色调，延续参考视频运镜节奏并配合参考音频氛围",
-    "duration": 20,
-    "aspect_ratio": "9:16",
-    "resolution": "720p",
-    "images": ["https://example.com/ref.jpg"],
-    "videos": ["https://example.com/ref.mp4"],
-    "audios": ["https://example.com/ref.mp3"]
-  }'
-```
 
 ## 响应
 

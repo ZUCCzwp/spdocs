@@ -53,19 +53,3 @@ First/last frames are not supported.
 ## Billing
 
 Billed per task (duration only controls clip length, not price).
-
-## Example
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "sd2-720p-ac",
-    "prompt": "A cat running on grass, tracking shot",
-    "duration": 8,
-    "aspect_ratio": "9:16",
-    "images": ["https://example.com/cat.png"]
-  }'
-```

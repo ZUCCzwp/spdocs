@@ -6,7 +6,7 @@ description: '创建 Nano Banana 3 异步生图任务，最高支持 8K 分辨�
 import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
-```bash curl
+```bash 文生图（4K）
 curl --request POST \
   --url https://sigrunai.com/v1/images \
   --header 'Authorization: Bearer sk_xxx' \
@@ -16,6 +16,154 @@ curl --request POST \
     "prompt": "极简建筑摄影，清晨斜射阳光与玻璃幕墙倒影，超清细节",
     "ratio": "16:9",
     "resolution": "4k"
+  }'
+```
+
+```bash 多参考图编辑（8K）
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "nano-banana-3",
+    "prompt": "保持产品主体外观与材质，融合背景风格，商业广告级布光",
+    "ratio": "1:1",
+    "resolution": "8k",
+    "images": [
+      "https://example.com/product.jpg",
+      "https://example.com/style-ref.jpg"
+    ]
+  }'
+```
+
+```bash SVG 输出
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "nano-banana-3",
+    "prompt": "做一张咖啡店海报，画一个咖啡杯，写上今日拿铁和 18 元。把杯子、标题和价格分组，标题和价格保留成能直接改的文字。",
+    "ratio": "1:1",
+    "resolution": "1k",
+    "output_format": "svg"
+  }'
+```
+
+```bash 视频参考生图
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "nano-banana-3",
+    "prompt": "参考视频里小狗跳起来接飞盘的动作和毛色，画一张它刚咬住飞盘的照片。让小狗和飞盘都完整入镜，背景换成傍晚的海滩，只出一张图。",
+    "ratio": "16:9",
+    "resolution": "1k",
+    "videos": ["https://example.com/videos/dog.mp4"]
+  }'
+```
+
+```bash 蒙版局部编辑
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "nano-banana-3",
+    "prompt": "第一张是原图，第二张是蒙版。只把白色区域里的杯子改成浅蓝色，保留原来的花纹、桌面和背景。只给我改好的照片。",
+    "ratio": "1:1",
+    "resolution": "1k",
+    "images": [
+      "https://example.com/cup.jpg",
+      "https://example.com/cup-mask.png"
+    ]
+  }'
+```
+
+```bash 单张透明图
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "nano-banana-3",
+    "prompt": "提取参考图中的产品主体，保留完整轮廓与自然边缘，输出透明背景素材。",
+    "images": ["https://example.com/product.png"],
+    "ratio": "1:1",
+    "resolution": "2k",
+    "background": "transparent",
+    "output_format": "png"
+  }'
+```
+
+```bash 对象抠图（多张分别输出）
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "nano-banana-3",
+    "prompt": "第一张只留火车，第二张只留帆船。去掉背景和阴影，保留玩具原来的颜色、大小和位置。按顺序给我两张独立的透明 PNG 图片。",
+    "ratio": "1:1",
+    "resolution": "1k",
+    "background": "transparent",
+    "output_format": "png",
+    "images": [
+      "https://example.com/train.png",
+      "https://example.com/sailboat.png"
+    ]
+  }'
+```
+
+```bash 透明贴纸（两图合成一张）
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "nano-banana-3",
+    "prompt": "把火车放在左边，帆船放在右边，两件玩具都要看得全。各加一圈细白边，白边外面透明。最后只给我一张合好的 PNG 贴纸。",
+    "ratio": "1:1",
+    "resolution": "1k",
+    "background": "transparent",
+    "output_format": "png",
+    "images": [
+      "https://example.com/train.png",
+      "https://example.com/sailboat.png"
+    ]
+  }'
+```
+
+```bash 图层拆分
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "nano-banana-3",
+    "prompt": "把海报拆成三张图层。第1层是完整背景；第2层只保留产品；第3层只保留标题和装饰。三层画布尺寸和元素位置保持一致。",
+    "ratio": "4:5",
+    "resolution": "2k",
+    "n": 1,
+    "layer": true,
+    "layer_max_count": 3,
+    "background": "auto",
+    "output_format": "png"
+  }'
+```
+
+```bash 深度图、法线图、分割图
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "nano-banana-3",
+    "prompt": "用这张球的照片分别做 3 张图。第一张是近亮远暗的深度图，第二张是用颜色表示表面朝向的法线图，第三张是球为红色、背景为黑色的分割图。球的位置和大小都别动，分开给我。",
+    "ratio": "1:1",
+    "resolution": "1k",
+    "images": ["https://example.com/sphere.png"]
   }'
 ```
 
@@ -140,189 +288,6 @@ curl --request POST \
 - 创建响应中的 `cost` 为预扣金额；查询结果中的 `cost` 为结算后的金额。
 - 每个任务只结算一次，重复查询不会重复扣费或退款。
 - 单价以 [模型目录](/zh/api-reference/common/model-catalog) 为准。
-
-## 示例
-
-### 文生图（4K）
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "nano-banana-3",
-    "prompt": "极简建筑摄影，清晨斜射阳光与玻璃幕墙倒影，超清细节",
-    "ratio": "16:9",
-    "resolution": "4k"
-  }'
-```
-
-### 多参考图编辑（8K）
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "nano-banana-3",
-    "prompt": "保持产品主体外观与材质，融合背景风格，商业广告级布光",
-    "ratio": "1:1",
-    "resolution": "8k",
-    "images": [
-      "https://example.com/product.jpg",
-      "https://example.com/style-ref.jpg"
-    ]
-  }'
-```
-
-### SVG 输出
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "nano-banana-3",
-    "prompt": "做一张咖啡店海报，画一个咖啡杯，写上今日拿铁和 18 元。把杯子、标题和价格分组，标题和价格保留成能直接改的文字。",
-    "ratio": "1:1",
-    "resolution": "1k",
-    "output_format": "svg"
-  }'
-```
-
-### 视频参考生图
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "nano-banana-3",
-    "prompt": "参考视频里小狗跳起来接飞盘的动作和毛色，画一张它刚咬住飞盘的照片。让小狗和飞盘都完整入镜，背景换成傍晚的海滩，只出一张图。",
-    "ratio": "16:9",
-    "resolution": "1k",
-    "videos": ["https://example.com/videos/dog.mp4"]
-  }'
-```
-
-### 蒙版局部编辑
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "nano-banana-3",
-    "prompt": "第一张是原图，第二张是蒙版。只把白色区域里的杯子改成浅蓝色，保留原来的花纹、桌面和背景。只给我改好的照片。",
-    "ratio": "1:1",
-    "resolution": "1k",
-    "images": [
-      "https://example.com/cup.jpg",
-      "https://example.com/cup-mask.png"
-    ]
-  }'
-```
-
-### 单张透明图
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "nano-banana-3",
-    "prompt": "提取参考图中的产品主体，保留完整轮廓与自然边缘，输出透明背景素材。",
-    "images": ["https://example.com/product.png"],
-    "ratio": "1:1",
-    "resolution": "2k",
-    "background": "transparent",
-    "output_format": "png"
-  }'
-```
-
-### 对象抠图（多张分别输出）
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "nano-banana-3",
-    "prompt": "第一张只留火车，第二张只留帆船。去掉背景和阴影，保留玩具原来的颜色、大小和位置。按顺序给我两张独立的透明 PNG 图片。",
-    "ratio": "1:1",
-    "resolution": "1k",
-    "background": "transparent",
-    "output_format": "png",
-    "images": [
-      "https://example.com/train.png",
-      "https://example.com/sailboat.png"
-    ]
-  }'
-```
-
-### 透明贴纸（两图合成一张）
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "nano-banana-3",
-    "prompt": "把火车放在左边，帆船放在右边，两件玩具都要看得全。各加一圈细白边，白边外面透明。最后只给我一张合好的 PNG 贴纸。",
-    "ratio": "1:1",
-    "resolution": "1k",
-    "background": "transparent",
-    "output_format": "png",
-    "images": [
-      "https://example.com/train.png",
-      "https://example.com/sailboat.png"
-    ]
-  }'
-```
-
-### 图层拆分
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "nano-banana-3",
-    "prompt": "把海报拆成三张图层。第1层是完整背景；第2层只保留产品；第3层只保留标题和装饰。三层画布尺寸和元素位置保持一致。",
-    "ratio": "4:5",
-    "resolution": "2k",
-    "n": 1,
-    "layer": true,
-    "layer_max_count": 3,
-    "background": "auto",
-    "output_format": "png"
-  }'
-```
-
-### 深度图、法线图、分割图
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "nano-banana-3",
-    "prompt": "用这张球的照片分别做 3 张图。第一张是近亮远暗的深度图，第二张是用颜色表示表面朝向的法线图，第三张是球为红色、背景为黑色的分割图。球的位置和大小都别动，分开给我。",
-    "ratio": "1:1",
-    "resolution": "1k",
-    "images": ["https://example.com/sphere.png"]
-  }'
-```
 
 ## 查询结果
 

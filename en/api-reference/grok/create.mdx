@@ -6,7 +6,7 @@ description: 'Create async Grok Imagine Video 1.5 jobs via the shared POST /v1/v
 
 <RequestExample>
 
-```bash curl
+```bash Text-to-video
 curl --request POST \
   --url https://sigrunai.com/v1/videos \
   --header 'Authorization: Bearer sk_xxx' \
@@ -17,6 +17,41 @@ curl --request POST \
     "aspect_ratio": "16:9",
     "resolution": "720p",
     "duration": 9
+  }'
+```
+
+```bash Standard first-last frames
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "grok",
+    "prompt": "Smooth, continuous transition between the two shots",
+    "aspect_ratio": "21:9",
+    "resolution": "720p",
+    "duration": 9,
+    "first_image": "https://example.com/first.webp",
+    "last_image": "https://example.com/last.webp",
+    "first_last_frame": true
+  }'
+```
+
+```bash Fast multi-reference
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "grok",
+    "prompt": "Combine product and scene references into an ad",
+    "aspect_ratio": "16:9",
+    "resolution": "720p",
+    "duration": 10,
+    "images": [
+      "https://example.com/product.png",
+      "https://example.com/scene.png"
+    ]
   }'
 ```
 
@@ -66,80 +101,6 @@ Frames and reference images are **mutually exclusive**. Lite has no multi-ref or
 ## Notes
 
 Media URLs must be public `https://` direct links.
-
-## Examples
-
-### Text-to-video
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "grok",
-    "prompt": "A cinematic ad for a futuristic tech product",
-    "aspect_ratio": "16:9",
-    "resolution": "720p",
-    "duration": 9
-  }'
-```
-
-### Standard first-last frames
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "grok",
-    "prompt": "Smooth, continuous transition between the two shots",
-    "aspect_ratio": "21:9",
-    "resolution": "720p",
-    "duration": 9,
-    "first_image": "https://example.com/first.webp",
-    "last_image": "https://example.com/last.webp",
-    "first_last_frame": true
-  }'
-```
-
-### Fast multi-reference
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "grok",
-    "prompt": "Combine product and scene references into an ad",
-    "aspect_ratio": "16:9",
-    "resolution": "720p",
-    "duration": 10,
-    "images": [
-      "https://example.com/product.png",
-      "https://example.com/scene.png"
-    ]
-  }'
-```
-
-Success response example:
-
-```json
-{
-  "code": 20000,
-  "msg": "submitted",
-  "data": {
-    "task_id": "vid_xxxxxxxx",
-    "status": "queued",
-    "progress": 0,
-    "model": "grok",
-    "cost": 0,
-    "result": {}
-  }
-}
-```
 
 ## Polling
 

@@ -6,7 +6,7 @@ description: 'Create a PixVerse V7 video via POST /v1/videos with model set to p
 import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
-```bash curl
+```bash Text-to-video (5s, 720p)
 curl --request POST \
   --url https://sigrunai.com/v1/videos \
   --header 'Authorization: Bearer sk_xxx' \
@@ -17,6 +17,38 @@ curl --request POST \
     "duration": 5,
     "aspect_ratio": "16:9",
     "resolution": "720p"
+  }'
+```
+
+```bash First and last frame
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "pixverse-v7",
+    "prompt": "Smooth transition from the first frame to the last, keep the subject consistent, slow push-in",
+    "duration": 8,
+    "aspect_ratio": "16:9",
+    "resolution": "720p",
+    "first_image": "https://example.com/first.jpg",
+    "last_image": "https://example.com/last.jpg"
+  }'
+```
+
+```bash Reference image + video
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "pixverse-v7",
+    "prompt": "Follow the composition and palette of image 1, keep the camera rhythm of video 1",
+    "duration": 10,
+    "aspect_ratio": "9:16",
+    "resolution": "720p",
+    "images": ["https://example.com/ref.jpg"],
+    "videos": ["https://example.com/ref.mp4"]
   }'
 ```
 
@@ -72,60 +104,6 @@ Billing is `per_task`. Duration controls output length only and does not multipl
 | Audios | **5** |
 
 Reference media must be public `https://` URLs.
-
-## Examples
-
-### Text-to-video (5s, 720p)
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "pixverse-v7",
-    "prompt": "A cat walks along a windowsill as afternoon light falls on the wood floor, camera following slowly",
-    "duration": 5,
-    "aspect_ratio": "16:9",
-    "resolution": "720p"
-  }'
-```
-
-### First and last frame
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "pixverse-v7",
-    "prompt": "Smooth transition from the first frame to the last, keep the subject consistent, slow push-in",
-    "duration": 8,
-    "aspect_ratio": "16:9",
-    "resolution": "720p",
-    "first_image": "https://example.com/first.jpg",
-    "last_image": "https://example.com/last.jpg"
-  }'
-```
-
-### Reference image + video
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "pixverse-v7",
-    "prompt": "Follow the composition and palette of image 1, keep the camera rhythm of video 1",
-    "duration": 10,
-    "aspect_ratio": "9:16",
-    "resolution": "720p",
-    "images": ["https://example.com/ref.jpg"],
-    "videos": ["https://example.com/ref.mp4"]
-  }'
-```
 
 ## Response
 

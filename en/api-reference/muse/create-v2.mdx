@@ -6,7 +6,7 @@ description: 'Create a Muse Video 2 video via POST /v1/videos with model set to 
 import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
-```bash curl
+```bash Text-to-video (10s, 720p)
 curl --request POST \
   --url https://sigrunai.com/v1/videos \
   --header 'Authorization: Bearer sk_xxx' \
@@ -17,6 +17,39 @@ curl --request POST \
     "duration": 10,
     "aspect_ratio": "16:9",
     "resolution": "720p"
+  }'
+```
+
+```bash First and last frame (15s, 1080p)
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "muse-video-v2",
+    "prompt": "Smooth transition from the first frame to the last frame, natural continuous motion, slow push-in",
+    "duration": 15,
+    "aspect_ratio": "16:9",
+    "resolution": "1080p",
+    "first_image": "https://example.com/first.jpg",
+    "last_image": "https://example.com/last.jpg"
+  }'
+```
+
+```bash Multimodal reference (image + video + audio)
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "muse-video-v2",
+    "prompt": "Keep the character styling and color palette of image 1, follow the camera rhythm of video 1 with the mood of audio 1",
+    "duration": 20,
+    "aspect_ratio": "9:16",
+    "resolution": "720p",
+    "images": ["https://example.com/ref.jpg"],
+    "videos": ["https://example.com/ref.mp4"],
+    "audios": ["https://example.com/ref.mp3"]
   }'
 ```
 
@@ -74,61 +107,6 @@ Billing is `per_second`. Use `resolution` to pick the tier (`muse-video-v2-720p`
 | Audios | **5** |
 
 Media URLs must be public `https://` links, or links returned by [Upload file](/en/api-reference/common/files-upload).
-
-## Examples
-
-### Text-to-video (10s, 720p)
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "muse-video-v2",
-    "prompt": "Morning mist clearing along a coastline, gentle waves hitting rocks, slow push-in camera",
-    "duration": 10,
-    "aspect_ratio": "16:9",
-    "resolution": "720p"
-  }'
-```
-
-### First and last frame (15s, 1080p)
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "muse-video-v2",
-    "prompt": "Smooth transition from the first frame to the last frame, natural continuous motion, slow push-in",
-    "duration": 15,
-    "aspect_ratio": "16:9",
-    "resolution": "1080p",
-    "first_image": "https://example.com/first.jpg",
-    "last_image": "https://example.com/last.jpg"
-  }'
-```
-
-### Multimodal reference (image + video + audio)
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "muse-video-v2",
-    "prompt": "Keep the character styling and color palette of image 1, follow the camera rhythm of video 1 with the mood of audio 1",
-    "duration": 20,
-    "aspect_ratio": "9:16",
-    "resolution": "720p",
-    "images": ["https://example.com/ref.jpg"],
-    "videos": ["https://example.com/ref.mp4"],
-    "audios": ["https://example.com/ref.mp3"]
-  }'
-```
 
 ## Response
 

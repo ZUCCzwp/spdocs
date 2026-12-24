@@ -6,7 +6,7 @@ description: 'Create a Wan 3 video asynchronously.'
 
 <RequestExample>
 
-```bash curl
+```bash Text to video
 curl --request POST \
   --url https://sigrunai.com/v1/videos \
   --header 'Authorization: Bearer sk_xxx' \
@@ -16,6 +16,33 @@ curl --request POST \
     "prompt": "A rainy neon street, camera pushing slowly forward",
     "aspect_ratio": "16:9",
     "duration": 15
+  }'
+```
+
+```bash 480p
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "wan3",
+    "prompt": "A cat running across grass, tracking shot",
+    "aspect_ratio": "16:9",
+    "duration": 15
+  }'
+```
+
+```bash 1080p with a reference image
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "wan3",
+    "prompt": "The person in the reference image walks down a rainy street",
+    "aspect_ratio": "9:16",
+    "duration": 15,
+    "images": ["https://example.com/person.jpg"]
   }'
 ```
 
@@ -74,54 +101,6 @@ First and last frames are not supported.
 | Audio | **5** |
 
 Reference files must be public URLs.
-
-## Examples
-
-### Text to video
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "wan3",
-    "prompt": "A rainy neon street, camera pushing slowly forward",
-    "aspect_ratio": "16:9",
-    "duration": 15
-  }'
-```
-
-### 480p
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "wan3",
-    "prompt": "A cat running across grass, tracking shot",
-    "aspect_ratio": "16:9",
-    "duration": 15
-  }'
-```
-
-### 1080p with a reference image
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "wan3",
-    "prompt": "The person in the reference image walks down a rainy street",
-    "aspect_ratio": "9:16",
-    "duration": 15,
-    "images": ["https://example.com/person.jpg"]
-  }'
-```
 
 ## Response
 

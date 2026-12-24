@@ -54,19 +54,3 @@ Reference videos and first/last frames are not supported.
 ## Billing
 
 Billed per task (duration only controls clip length, not the price).
-
-## Example
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "seedance2.0-mini-ac",
-    "prompt": "A cat running across a lawn, tracking shot",
-    "duration": 8,
-    "aspect_ratio": "16:9",
-    "images": ["https://example.com/cat.png"]
-  }'
-```

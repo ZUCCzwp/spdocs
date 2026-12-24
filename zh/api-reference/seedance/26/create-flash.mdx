@@ -20,6 +20,24 @@ curl --request POST \
   }'
 ```
 
+```bash 视频参考（`reference`）
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "seedance2.6-flash",
+    "omni_reference_task_type": "reference",
+    "prompt": "沿用图片中的角色造型，参考 @video1 的运镜节奏，配合音乐剪辑",
+    "images": ["https://example.com/ref.jpg"],
+    "videos": ["https://example.com/motion.mp4"],
+    "audios": ["https://example.com/bgm.mp3"],
+    "duration": 10,
+    "aspect_ratio": "16:9",
+    "resolution": "720p"
+  }'
+```
+
 </RequestExample>
 
 <ResponseExample>
@@ -57,25 +75,3 @@ curl --request POST \
 
 - 指定 `duration`（4–30）：按请求秒数预扣（费用 = 对应档位单价 × `duration`）。
 - 携带参考视频或 `edit` 模式传 `duration: -1`：提交时按最大 **30** 秒预扣；成片后仅按**实际输出秒数**结算，多退少补，失败全额退还。
-
-## 示例
-
-### 视频参考（`reference`）
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "seedance2.6-flash",
-    "omni_reference_task_type": "reference",
-    "prompt": "沿用图片中的角色造型，参考 @video1 的运镜节奏，配合音乐剪辑",
-    "images": ["https://example.com/ref.jpg"],
-    "videos": ["https://example.com/motion.mp4"],
-    "audios": ["https://example.com/bgm.mp3"],
-    "duration": 10,
-    "aspect_ratio": "16:9",
-    "resolution": "720p"
-  }'
-```

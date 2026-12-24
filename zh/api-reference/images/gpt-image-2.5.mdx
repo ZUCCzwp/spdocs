@@ -6,7 +6,7 @@ description: '创建 GPT Image 2.5 生图任务。'
 import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
-```bash curl
+```bash 文生图（1K）
 curl --request POST \
   --url https://sigrunai.com/v1/images \
   --header 'Authorization: Bearer sk_xxx' \
@@ -17,6 +17,19 @@ curl --request POST \
     "ratio": "1:1",
     "resolution": "1k",
     "quality": "medium"
+  }'
+```
+
+```bash 文生图（4K）
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "gpt-image-2.5",
+    "prompt": "极简产品静物，白色背景，柔光",
+    "ratio": "16:9",
+    "resolution": "4k"
   }'
 ```
 
@@ -54,53 +67,3 @@ curl --request POST \
 ## 计费方式
 
 按分辨率对应的计费模型扣费（`per_task`，每次 1 张）。`quality` 只影响生成效果，不改变单价。省略 `resolution` 时按 `1k` 计费。也可以直接把计费键当作 `model`。实际单价以 [模型目录](/zh/api-reference/common/model-catalog) 和创建响应里的 `cost` 为准。
-
-## 示例
-
-### 文生图（1K）
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "gpt-image-2.5",
-    "prompt": "一只蓝色杯子放在木桌上，柔和的自然光",
-    "ratio": "1:1",
-    "resolution": "1k",
-    "quality": "medium"
-  }'
-```
-
-### 文生图（4K）
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "gpt-image-2.5",
-    "prompt": "极简产品静物，白色背景，柔光",
-    "ratio": "16:9",
-    "resolution": "4k"
-  }'
-```
-
-成功响应示例：
-
-```json
-{
-  "code": 20000,
-  "msg": "提交成功",
-  "data": {
-    "task_id": "img_xxxxxxxx",
-    "status": "queued",
-    "progress": 0,
-    "model": "gpt-image-2.5",
-    "cost": 0.1,
-    "result": {}
-  }
-}
-```

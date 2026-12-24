@@ -6,7 +6,7 @@ description: 'Create an async Seedream 5.5 image task, for regular generation or
 import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
-```bash curl
+```bash Text-to-image (1K)
 curl --request POST \
   --url https://sigrunai.com/v1/images \
   --header 'Authorization: Bearer sk_xxx' \
@@ -16,6 +16,35 @@ curl --request POST \
     "prompt": "A blue cup on a wooden table, soft natural light",
     "ratio": "1:1",
     "resolution": "1K"
+  }'
+```
+
+```bash Reference image (2K)
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "seedream-5.5",
+    "prompt": "Keep the product look, soft studio lighting background",
+    "ratio": "16:9",
+    "resolution": "2K",
+    "images": ["https://example.com/reference.jpg"]
+  }'
+```
+
+```bash Layer decomposition (2K)
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "seedream-5.5",
+    "prompt": "Split the reference poster into a foreground product layer and a background layer with the same canvas size",
+    "resolution": "2K",
+    "images": ["https://example.com/poster.png"],
+    "layer": true,
+    "layer_max_count": 3
   }'
 ```
 
@@ -90,70 +119,3 @@ Layer tasks use the same billing model as regular tasks at the same resolution (
 ### Query result
 
 After a layer task completes, `data.result.image_url` is the first layer, and `data.result.image_urls` contains all layers in order. Download or copy the generated images promptly.
-
-## Examples
-
-### Text-to-image (1K)
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "seedream-5.5",
-    "prompt": "A blue cup on a wooden table, soft natural light",
-    "ratio": "1:1",
-    "resolution": "1K"
-  }'
-```
-
-### Reference image (2K)
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "seedream-5.5",
-    "prompt": "Keep the product look, soft studio lighting background",
-    "ratio": "16:9",
-    "resolution": "2K",
-    "images": ["https://example.com/reference.jpg"]
-  }'
-```
-
-### Layer decomposition (2K)
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "seedream-5.5",
-    "prompt": "Split the reference poster into a foreground product layer and a background layer with the same canvas size",
-    "resolution": "2K",
-    "images": ["https://example.com/poster.png"],
-    "layer": true,
-    "layer_max_count": 3
-  }'
-```
-
-Success response example:
-
-```json
-{
-  "code": 20000,
-  "msg": "提交成功",
-  "data": {
-    "task_id": "img_xxxxxxxx",
-    "status": "queued",
-    "progress": 0,
-    "model": "seedream-5.5",
-    "cost": 0.05,
-    "result": {}
-  }
-}
-```

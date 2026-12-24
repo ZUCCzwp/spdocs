@@ -6,7 +6,7 @@ description: '创建 Seedream 5.5 异步生图任务，支持普通生图和图�
 import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
-```bash curl
+```bash 文生图（1K）
 curl --request POST \
   --url https://sigrunai.com/v1/images \
   --header 'Authorization: Bearer sk_xxx' \
@@ -16,6 +16,35 @@ curl --request POST \
     "prompt": "一只蓝色杯子放在木桌上，柔和的自然光",
     "ratio": "1:1",
     "resolution": "1K"
+  }'
+```
+
+```bash 参考图（2K）
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "seedream-5.5",
+    "prompt": "保持产品外观，换成摄影棚柔光背景",
+    "ratio": "16:9",
+    "resolution": "2K",
+    "images": ["https://example.com/reference.jpg"]
+  }'
+```
+
+```bash 图层拆分（2K）
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "seedream-5.5",
+    "prompt": "把参考海报拆成前景产品层和背景层，两层画布尺寸一致",
+    "resolution": "2K",
+    "images": ["https://example.com/poster.png"],
+    "layer": true,
+    "layer_max_count": 3
   }'
 ```
 
@@ -75,70 +104,3 @@ curl --request POST \
 ### 查询结果
 
 图层任务完成后，`data.result.image_url` 为第一张图层，`data.result.image_urls` 按返回顺序包含全部图层。请及时下载或转存生成的图片。
-
-## 示例
-
-### 文生图（1K）
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "seedream-5.5",
-    "prompt": "一只蓝色杯子放在木桌上，柔和的自然光",
-    "ratio": "1:1",
-    "resolution": "1K"
-  }'
-```
-
-### 参考图（2K）
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "seedream-5.5",
-    "prompt": "保持产品外观，换成摄影棚柔光背景",
-    "ratio": "16:9",
-    "resolution": "2K",
-    "images": ["https://example.com/reference.jpg"]
-  }'
-```
-
-### 图层拆分（2K）
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "seedream-5.5",
-    "prompt": "把参考海报拆成前景产品层和背景层，两层画布尺寸一致",
-    "resolution": "2K",
-    "images": ["https://example.com/poster.png"],
-    "layer": true,
-    "layer_max_count": 3
-  }'
-```
-
-成功响应示例：
-
-```json
-{
-  "code": 20000,
-  "msg": "提交成功",
-  "data": {
-    "task_id": "img_xxxxxxxx",
-    "status": "queued",
-    "progress": 0,
-    "model": "seedream-5.5",
-    "cost": 0.05,
-    "result": {}
-  }
-}
-```

@@ -6,7 +6,7 @@ description: 'Create an async Omni 1.2 (omni-1.2) video task via the unified ent
 import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
-```bash curl
+```bash Text-to-video (10s)
 curl --request POST \
   --url https://sigrunai.com/v1/videos \
   --header 'Authorization: Bearer sk_xxx' \
@@ -16,6 +16,47 @@ curl --request POST \
     "prompt": "A golden retriever running across a sunny meadow, cinematic tracking shot",
     "duration": 10,
     "aspect_ratio": "16:9"
+  }'
+```
+
+```bash Text-to-video (15s)
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "omni-1.2",
+    "prompt": "Aerial coastline shot, waves gently hitting rocks in warm evening light",
+    "duration": 15,
+    "aspect_ratio": "16:9"
+  }'
+```
+
+```bash Reference images
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "omni-1.2",
+    "prompt": "Character walking down the street, tracking shot with natural light",
+    "duration": 10,
+    "aspect_ratio": "9:16",
+    "images": ["https://example.com/ref.jpg"]
+  }'
+```
+
+```bash Reference video (≤ 15s)
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "omni-1.2",
+    "prompt": "Keep the character motion, restyle as a neon night street",
+    "duration": 15,
+    "aspect_ratio": "16:9",
+    "videos": ["https://example.com/clip.mp4"]
   }'
 ```
 
@@ -75,89 +116,6 @@ Reference media must be public `https://` URLs.
 | `images` / `reference_images` | string[] | no | Reference images, max **7** |
 | `videos` / `reference_videos` | string[] | no | Reference video, **1** only; ≤ **15** seconds |
 | `smart_queue` | bool | no | Default `false`. When `true`, a very low recent success rate keeps the task `queued` until recovery (up to about 2 hours). See [Smart queue](/en/api-reference/common/smart-queue) |
-
-## Examples
-
-### Text-to-video (10s)
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "omni-1.2",
-    "prompt": "A golden retriever running across a sunny meadow, cinematic tracking shot",
-    "duration": 10,
-    "aspect_ratio": "16:9"
-  }'
-```
-
-### Text-to-video (15s)
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "omni-1.2",
-    "prompt": "Aerial coastline shot, waves gently hitting rocks in warm evening light",
-    "duration": 15,
-    "aspect_ratio": "16:9"
-  }'
-```
-
-### Reference images
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "omni-1.2",
-    "prompt": "Character walking down the street, tracking shot with natural light",
-    "duration": 10,
-    "aspect_ratio": "9:16",
-    "images": ["https://example.com/ref.jpg"]
-  }'
-```
-
-### Reference video (≤ 15s)
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "omni-1.2",
-    "prompt": "Keep the character motion, restyle as a neon night street",
-    "duration": 15,
-    "aspect_ratio": "16:9",
-    "videos": ["https://example.com/clip.mp4"]
-  }'
-```
-
-Success response:
-
-```json
-{
-  "code": 20000,
-  "msg": "提交成功",
-  "data": {
-    "task_id": "vid_xxxxxxxx",
-    "status": "queued",
-    "progress": 0,
-    "model": "omni-1.2",
-    "cost": 0,
-    "result": {}
-  }
-}
-```
-
-`cost` is the charge for this task in credits; use the live response value.
 
 ## Polling
 

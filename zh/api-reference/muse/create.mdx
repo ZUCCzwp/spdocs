@@ -6,7 +6,7 @@ description: '异步生成 Muse Video。'
 import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
-```bash curl
+```bash 文生视频（8 秒，计费 `muse-video`）
 curl --request POST \
   --url https://sigrunai.com/v1/videos \
   --header 'Authorization: Bearer sk_xxx' \
@@ -17,6 +17,35 @@ curl --request POST \
     "duration": 8,
     "aspect_ratio": "16:9",
     "camera_movement": "zoom_in"
+  }'
+```
+
+```bash 25 秒（计费 `muse-video`）
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "muse-video",
+    "prompt": "一个人沿海岸走完整个黄昏，海风吹动衣角",
+    "duration": 25,
+    "aspect_ratio": "9:16",
+    "style": "cinematic"
+  }'
+```
+
+```bash 首尾帧与参考图
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "muse-video",
+    "prompt": "让画面中的人物转身微笑",
+    "first_image": "https://example.com/first.png",
+    "last_image": "https://example.com/last.png",
+    "images": ["https://example.com/ref.png"],
+    "negative_prompt": "blurry, watermark, text"
   }'
 ```
 
@@ -75,78 +104,6 @@ curl --request POST \
 ## 说明
 
 参考素材须为公网 `https://` 直链，或 data URL。
-
-## 示例
-
-### 文生视频（8 秒，计费 `muse-video`）
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "muse-video",
-    "prompt": "热气球从山谷的晨雾中缓缓升起",
-    "duration": 8,
-    "aspect_ratio": "16:9",
-    "camera_movement": "zoom_in"
-  }'
-```
-
-### 25 秒（计费 `muse-video`）
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "muse-video",
-    "prompt": "一个人沿海岸走完整个黄昏，海风吹动衣角",
-    "duration": 25,
-    "aspect_ratio": "9:16",
-    "style": "cinematic"
-  }'
-```
-
-### 首尾帧与参考图
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "muse-video",
-    "prompt": "让画面中的人物转身微笑",
-    "first_image": "https://example.com/first.png",
-    "last_image": "https://example.com/last.png",
-    "images": ["https://example.com/ref.png"],
-    "negative_prompt": "blurry, watermark, text"
-  }'
-```
-
-未传 `duration` 时，`muse-video` 按 20 秒计费。
-
-成功响应示例：
-
-```json
-{
-  "code": 20000,
-  "msg": "提交成功",
-  "data": {
-    "task_id": "vid_xxxxxxxx",
-    "status": "queued",
-    "progress": 0,
-    "model": "muse-video",
-    "cost": 0,
-    "result": {}
-  }
-}
-```
-
-`data.model` 是按时长落到的计费档。
 
 ## 轮询
 

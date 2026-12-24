@@ -20,6 +20,24 @@ curl --request POST \
   }'
 ```
 
+```bash Reference (`reference`)
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "seedance2.6-flash",
+    "omni_reference_task_type": "reference",
+    "prompt": "Keep character from image 1, follow camera rhythm from @video1, synced with audio",
+    "images": ["https://example.com/ref.jpg"],
+    "videos": ["https://example.com/motion.mp4"],
+    "audios": ["https://example.com/bgm.mp3"],
+    "duration": 10,
+    "aspect_ratio": "16:9",
+    "resolution": "720p"
+  }'
+```
+
 </RequestExample>
 
 <ResponseExample>
@@ -57,25 +75,3 @@ Billing is `per_second` (**output seconds only** — reference video duration is
 
 - Fixed `duration` (4–30): pre-charged by requested seconds (unit price × `duration`).
 - `duration: -1` (with reference video or `edit` mode): pre-holds **30** seconds on submit; settles to **actual output seconds** upon completion (excess refunded; full refund on failure).
-
-## Examples
-
-### Reference (`reference`)
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "seedance2.6-flash",
-    "omni_reference_task_type": "reference",
-    "prompt": "Keep character from image 1, follow camera rhythm from @video1, synced with audio",
-    "images": ["https://example.com/ref.jpg"],
-    "videos": ["https://example.com/motion.mp4"],
-    "audios": ["https://example.com/bgm.mp3"],
-    "duration": 10,
-    "aspect_ratio": "16:9",
-    "resolution": "720p"
-  }'
-```

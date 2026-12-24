@@ -7,7 +7,7 @@ import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 
 <RequestExample>
 
-```bash curl
+```bash Text-to-video
 curl --request POST \
   --url https://sigrunai.com/v1/videos \
   --header 'Authorization: Bearer sk_xxx' \
@@ -18,6 +18,21 @@ curl --request POST \
     "duration": 4,
     "aspect_ratio": "16:9",
     "resolution": "720p"
+  }'
+```
+
+```bash Reference video
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "seedance2.0-fast-ac",
+    "prompt": "Follow the camera rhythm and framing of video 1 to create a sunset ocean clip",
+    "duration": 4,
+    "aspect_ratio": "16:9",
+    "resolution": "720p",
+    "videos": ["https://example.com/reference.mp4"]
   }'
 ```
 
@@ -64,38 +79,3 @@ Billing is `per_task`. Every request between 4 and 15 seconds (with or without r
 | Reference-guided | Pass at least one image, video, or audio reference |
 
 Describe each reference’s role and index in `prompt` (for example image 1, video 1, audio 1).
-
-## Examples
-
-### Text-to-video
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "seedance2.0-fast-ac",
-    "prompt": "Sunset over the ocean, slow push-in, golden light on the water",
-    "duration": 4,
-    "aspect_ratio": "16:9",
-    "resolution": "720p"
-  }'
-```
-
-### Reference video
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "seedance2.0-fast-ac",
-    "prompt": "Follow the camera rhythm and framing of video 1 to create a sunset ocean clip",
-    "duration": 4,
-    "aspect_ratio": "16:9",
-    "resolution": "720p",
-    "videos": ["https://example.com/reference.mp4"]
-  }'
-```

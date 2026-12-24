@@ -6,7 +6,7 @@ description: '创建 Nano Banana 异步生图任务。'
 import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
-```bash curl
+```bash 文生图（Nano Banana 2）
 curl --request POST \
   --url https://sigrunai.com/v1/images \
   --header 'Authorization: Bearer sk_xxx' \
@@ -16,6 +16,33 @@ curl --request POST \
     "prompt": "电影感日落湖面，金色光线洒在远山",
     "ratio": "16:9",
     "resolution": "2k"
+  }'
+```
+
+```bash 图生图（Nano Banana Pro）
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "nano-banana-pro",
+    "prompt": "保持产品外观，换成摄影棚柔光背景",
+    "ratio": "1:1",
+    "resolution": "4k",
+    "images": ["https://example.com/product.jpg"]
+  }'
+```
+
+```bash Nano Banana 2.1
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "nano-banana-2.1",
+    "prompt": "产品海报，清晰中文标题，干净背景",
+    "ratio": "1:1",
+    "resolution": "1k"
   }'
 ```
 
@@ -53,68 +80,3 @@ curl --request POST \
 ## 计费方式
 
 按分辨率对应的计费模型扣费（`per_task`，每次 1 张）。实际单价以 [模型目录](/zh/api-reference/common/model-catalog) 与创建响应中的 `cost` 为准。
-
-## 示例
-
-### 文生图（Nano Banana 2）
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "nano-banana-2",
-    "prompt": "电影感日落湖面，金色光线洒在远山",
-    "ratio": "16:9",
-    "resolution": "2k"
-  }'
-```
-
-### 图生图（Nano Banana Pro）
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "nano-banana-pro",
-    "prompt": "保持产品外观，换成摄影棚柔光背景",
-    "ratio": "1:1",
-    "resolution": "4k",
-    "images": ["https://example.com/product.jpg"]
-  }'
-```
-
-### Nano Banana 2.1
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "nano-banana-2.1",
-    "prompt": "产品海报，清晰中文标题，干净背景",
-    "ratio": "1:1",
-    "resolution": "1k"
-  }'
-```
-
-成功响应示例：
-
-```json
-{
-  "code": 20000,
-  "msg": "提交成功",
-  "data": {
-    "task_id": "img_xxxxxxxx",
-    "status": "queued",
-    "progress": 0,
-    "model": "nano-banana-2",
-    "cost": 0.05,
-    "result": {}
-  }
-}
-```

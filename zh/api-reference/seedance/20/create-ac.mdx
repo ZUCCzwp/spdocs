@@ -53,19 +53,3 @@ curl --request POST \
 ## 计费方式
 
 按次计费（时长只影响成片秒数，不参与乘价）。
-
-## 示例
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "sd2-720p-ac",
-    "prompt": "一只猫在草地上奔跑，跟拍镜头",
-    "duration": 8,
-    "aspect_ratio": "9:16",
-    "images": ["https://example.com/cat.png"]
-  }'
-```

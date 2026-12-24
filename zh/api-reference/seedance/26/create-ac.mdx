@@ -7,7 +7,7 @@ import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 
 <RequestExample>
 
-```bash curl
+```bash 文生视频
 curl --request POST \
   --url https://sigrunai.com/v1/videos \
   --header 'Authorization: Bearer sk_xxx' \
@@ -18,6 +18,22 @@ curl --request POST \
     "duration": 5,
     "aspect_ratio": "16:9",
     "resolution": "720p"
+  }'
+```
+
+```bash 参考视频生视频
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "seedance2.6-ac",
+    "prompt": "图片 1 中的角色按照视频 1 的动作在霓虹街头起舞",
+    "duration": 10,
+    "aspect_ratio": "9:16",
+    "resolution": "1080p",
+    "images": ["https://example.com/character.jpg"],
+    "videos": ["https://example.com/dance.mp4"]
   }'
 ```
 
@@ -72,39 +88,3 @@ curl --request POST \
 ## 说明
 
 参考素材与首尾帧图片须为公网 `https://` URL。
-
-## 示例
-
-### 文生视频
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "seedance2.6-ac",
-    "prompt": "海边日落，镜头缓慢推进，金色阳光洒在海面上",
-    "duration": 5,
-    "aspect_ratio": "16:9",
-    "resolution": "720p"
-  }'
-```
-
-### 参考视频生视频
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "seedance2.6-ac",
-    "prompt": "图片 1 中的角色按照视频 1 的动作在霓虹街头起舞",
-    "duration": 10,
-    "aspect_ratio": "9:16",
-    "resolution": "1080p",
-    "images": ["https://example.com/character.jpg"],
-    "videos": ["https://example.com/dance.mp4"]
-  }'
-```

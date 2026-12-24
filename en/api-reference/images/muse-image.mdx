@@ -6,7 +6,7 @@ description: 'Create a Muse Image task.'
 import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
-```bash curl
+```bash Text to image
 curl --request POST \
   --url https://sigrunai.com/v1/images \
   --header 'Authorization: Bearer sk_xxx' \
@@ -17,6 +17,18 @@ curl --request POST \
     "ratio": "16:9",
     "style": "photorealistic",
     "negative_prompt": "watermark, text"
+  }'
+```
+
+```bash Reference image
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "muse-image",
+    "prompt": "Replace the background with a seaside sunset and keep the person",
+    "images": ["https://example.com/photo.png"]
   }'
 ```
 
@@ -58,52 +70,3 @@ Billed once per request, one image. The live price is the [model catalog](/en/ap
 ## Notes
 
 If both `ratio` and `size` are set, they must describe the same ratio.
-
-## Examples
-
-### Text to image
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "muse-image",
-    "prompt": "A misty forest at dawn, photorealistic",
-    "ratio": "16:9",
-    "style": "photorealistic",
-    "negative_prompt": "watermark, text"
-  }'
-```
-
-### Reference image
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "muse-image",
-    "prompt": "Replace the background with a seaside sunset and keep the person",
-    "images": ["https://example.com/photo.png"]
-  }'
-```
-
-Example success response:
-
-```json
-{
-  "code": 20000,
-  "msg": "提交成功",
-  "data": {
-    "task_id": "img_xxxxxxxx",
-    "status": "queued",
-    "progress": 0,
-    "model": "muse-image",
-    "cost": 0.05,
-    "result": {}
-  }
-}
-```

@@ -6,7 +6,7 @@ description: 'Create a Seedance 2.5 video asynchronously.'
 import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
-```bash curl
+```bash Text to video
 curl --request POST \
   --url https://sigrunai.com/v1/videos \
   --header 'Authorization: Bearer sk_xxx' \
@@ -16,6 +16,21 @@ curl --request POST \
     "prompt": "A cat walking through a garden, cinematic",
     "aspect_ratio": "16:9",
     "duration": 8
+  }'
+```
+
+```bash Reference image and audio
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "seedance2.5",
+    "prompt": "Use the person in the image and the rhythm of the audio for a new garden shot",
+    "aspect_ratio": "9:16",
+    "duration": 5,
+    "images": ["https://example.com/person.jpg"],
+    "audios": ["https://example.com/bgm.mp3"]
   }'
 ```
 
@@ -74,40 +89,6 @@ Reference videos and first/last frames are not supported.
 | Audio | **10** |
 
 Reference files must be publicly readable URLs.
-
-## Examples
-
-### Text to video
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "seedance2.5",
-    "prompt": "A cat walking through a garden, cinematic",
-    "aspect_ratio": "16:9",
-    "duration": 8
-  }'
-```
-
-### Reference image and audio
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "seedance2.5",
-    "prompt": "Use the person in the image and the rhythm of the audio for a new garden shot",
-    "aspect_ratio": "9:16",
-    "duration": 5,
-    "images": ["https://example.com/person.jpg"],
-    "audios": ["https://example.com/bgm.mp3"]
-  }'
-```
 
 ## Response
 

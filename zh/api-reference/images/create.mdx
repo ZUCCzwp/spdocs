@@ -55,36 +55,3 @@ curl --request POST \
 ## 计费方式
 
 当 `model` 为 `gpt-image-2` 且 `quality` 为 `low` / `medium` / `high` 时，按对应 `gpt-image-2-*` 计费模型扣费。`quality` 默认 `auto`。
-
-## 示例
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "gpt-image-2",
-    "prompt": "极简产品静物，白色背景，柔光",
-    "quality": "medium",
-    "n": 1,
-    "ratio": "1:1"
-  }'
-```
-
-成功响应示例：
-
-```json
-{
-  "code": 20000,
-  "msg": "提交成功",
-  "data": {
-    "task_id": "img_xxxxxxxx",
-    "status": "queued",
-    "progress": 0,
-    "model": "gpt-image-2",
-    "cost": 0.2,
-    "result": {}
-  }
-}
-```

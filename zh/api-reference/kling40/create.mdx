@@ -6,7 +6,7 @@ description: '异步生成 Kling 4.0 视频。'
 
 <RequestExample>
 
-```bash curl
+```bash 文生视频
 curl --request POST \
   --url https://sigrunai.com/v1/videos \
   --header 'Authorization: Bearer sk_xxx' \
@@ -17,6 +17,24 @@ curl --request POST \
     "aspect_ratio": "16:9",
     "resolution": "720p",
     "duration": 15
+  }'
+```
+
+```bash 图片 + 视频 + 音频参考
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "kling",
+    "prompt": "图片 1 提供产品外观，视频 1 提供镜头运动，音频 1 控制节奏",
+    "aspect_ratio": "16:9",
+    "resolution": "720p",
+    "duration": 15,
+    "images": ["https://example.com/ref.png"],
+    "videos": ["https://example.com/ref.mp4"],
+    "audios": ["https://example.com/ref.mp3"],
+    "reference_audio_durations": [8]
   }'
 ```
 
@@ -75,42 +93,6 @@ curl --request POST \
 参考素材须为公网 `https://` 直链。体积限制由上传端校验；参考视频时长由服务端实测，参考音频时长由 `reference_audio_durations` 校验。
 
 ## 示例
-
-### 文生视频
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "kling",
-    "prompt": "未来城市的夜晚，无人驾驶跑车穿过雨后的霓虹街道，电影质感",
-    "aspect_ratio": "16:9",
-    "resolution": "720p",
-    "duration": 15
-  }'
-```
-
-### 图片 + 视频 + 音频参考
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "kling",
-    "prompt": "图片 1 提供产品外观，视频 1 提供镜头运动，音频 1 控制节奏",
-    "aspect_ratio": "16:9",
-    "resolution": "720p",
-    "duration": 15,
-    "images": ["https://example.com/ref.png"],
-    "videos": ["https://example.com/ref.mp4"],
-    "audios": ["https://example.com/ref.mp3"],
-    "reference_audio_durations": [8]
-  }'
-```
 
 上例创建预扣秒数 ≈ `15 + 参考视频实测秒`；完成后若成片实测输出为 14 秒，则按 `14 + 参考实测` 结算（音频不累加）。
 

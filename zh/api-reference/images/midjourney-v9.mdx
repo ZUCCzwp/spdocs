@@ -6,7 +6,7 @@ description: '创建 Midjourney v9 异步图片任务。'
 import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
-```bash curl
+```bash 文生图（2K，带风格参数）
 curl --request POST \
   --url https://sigrunai.com/v1/images \
   --header 'Authorization: Bearer sk_xxx' \
@@ -21,6 +21,176 @@ curl --request POST \
     "chaos": 10,
     "seed": 42,
     "no": "文字, 水印, 边框"
+  }'
+```
+
+```bash 4K 成图
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "midjourney-v9",
+    "prompt": "极简建筑外立面，清晨斜射光与玻璃幕墙倒影，超清细节",
+    "ratio": "16:9",
+    "resolution": "4K",
+    "raw": true
+  }'
+```
+
+```bash 参考图编辑
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "midjourney-v9",
+    "prompt": "保留产品主体轮廓与商标位置，材质改成磨砂玻璃，摄影棚柔光",
+    "resolution": "2K",
+    "size": "1:1",
+    "images": [
+      "https://example.com/product.jpg",
+      "https://example.com/style-ref.jpg"
+    ],
+    "iw": 1.5,
+    "sw": 80
+  }'
+```
+
+```bash 混图（blend）
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "midjourney-v9",
+    "operation": "blend",
+    "prompt": "混合两张参考图的构图与色调",
+    "resolution": "2K",
+    "images": [
+      "https://example.com/a.jpg",
+      "https://example.com/b.jpg",
+      "https://example.com/c.jpg"
+    ]
+  }'
+```
+
+```bash 反推提示词（describe）
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "midjourney-v9",
+    "operation": "describe",
+    "prompt": "反推提示词",
+    "image": "https://example.com/photo.jpg",
+    "resolution": "1K"
+  }'
+```
+
+```bash 查询父任务结果
+curl --request GET \
+  --url https://sigrunai.com/v1/images/img_xxxxxxxx \
+  --header 'Authorization: Bearer sk_xxx'
+```
+
+```bash 放大第二张候选（upscale）
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "midjourney-v9",
+    "operation": "upscale",
+    "prompt": "放大第二张",
+    "task_id": "img_xxxxxxxx",
+    "index": 2,
+    "resolution": "2K"
+  }'
+```
+
+```bash 变体与重roll
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "midjourney-v9",
+    "operation": "variation",
+    "prompt": "对第三张做变体",
+    "task_id": "img_xxxxxxxx",
+    "index": 3
+  }'
+```
+
+```bash 变体与重roll
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "midjourney-v9",
+    "operation": "reroll",
+    "prompt": "重新生成候选",
+    "task_id": "img_xxxxxxxx"
+  }'
+```
+
+```bash 用按钮 custom_id 执行动作
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "midjourney-v9",
+    "operation": "high_variation",
+    "prompt": "高幅度变体",
+    "task_id": "img_xxxxxxxx",
+    "custom_id": "MJ::JOB::high_variation::1::xxx"
+  }'
+```
+
+```bash 用按钮 custom_id 执行动作
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "midjourney-v9",
+    "operation": "remix",
+    "prompt": "换成雨夜霓虹街景，保留人物姿势",
+    "task_id": "img_xxxxxxxx",
+    "custom_id": "MJ::JOB::remix::1::xxx",
+    "enable_remix": true
+  }'
+```
+
+```bash change / simple_change
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "midjourney-v9",
+    "operation": "change",
+    "prompt": "放大第一张",
+    "task_id": "img_xxxxxxxx",
+    "action": "UPSCALE",
+    "index": 1
+  }'
+```
+
+```bash change / simple_change
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "midjourney-v9",
+    "operation": "simple_change",
+    "prompt": "放大第一张",
+    "content": "mj_task_xxx U1"
   }'
 ```
 
@@ -109,269 +279,8 @@ curl --request POST \
 
 ## 示例
 
-### 文生图（2K，带风格参数）
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "midjourney-v9",
-    "operation": "imagine",
-    "prompt": "一盏青瓷台灯放在亚麻桌布上，清晨侧光，浅景深，静物摄影",
-    "size": "3:4",
-    "resolution": "2K",
-    "stylize": 150,
-    "chaos": 10,
-    "seed": 42,
-    "no": "文字, 水印, 边框"
-  }'
-```
-
-创建成功响应：
-
-```json
-{
-  "code": 20000,
-  "msg": "提交成功",
-  "data": {
-    "task_id": "img_xxxxxxxx",
-    "status": "queued",
-    "progress": 0,
-    "model": "midjourney-v9-2k",
-    "cost": 0.2,
-    "result": {}
-  }
-}
-```
-
-### 4K 成图
-
-`4K` 会自动放大，通常只返回 1 张；不要叠加 `hd`。
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "midjourney-v9",
-    "prompt": "极简建筑外立面，清晨斜射光与玻璃幕墙倒影，超清细节",
-    "ratio": "16:9",
-    "resolution": "4K",
-    "raw": true
-  }'
-```
-
-### 参考图编辑
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "midjourney-v9",
-    "prompt": "保留产品主体轮廓与商标位置，材质改成磨砂玻璃，摄影棚柔光",
-    "resolution": "2K",
-    "size": "1:1",
-    "images": [
-      "https://example.com/product.jpg",
-      "https://example.com/style-ref.jpg"
-    ],
-    "iw": 1.5,
-    "sw": 80
-  }'
-```
-
-### 混图（blend）
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "midjourney-v9",
-    "operation": "blend",
-    "prompt": "混合两张参考图的构图与色调",
-    "resolution": "2K",
-    "images": [
-      "https://example.com/a.jpg",
-      "https://example.com/b.jpg",
-      "https://example.com/c.jpg"
-    ]
-  }'
-```
-
-### 反推提示词（describe）
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "midjourney-v9",
-    "operation": "describe",
-    "prompt": "反推提示词",
-    "image": "https://example.com/photo.jpg",
-    "resolution": "1K"
-  }'
-```
-
-### 查询父任务结果
-
 生成完成后轮询，读取候选图与后续按钮：
-
-```bash
-curl --request GET \
-  --url https://sigrunai.com/v1/images/img_xxxxxxxx \
-  --header 'Authorization: Bearer sk_xxx'
-```
-
-```json
-{
-  "code": 20000,
-  "msg": "ok",
-  "data": {
-    "task_id": "img_xxxxxxxx",
-    "status": "completed",
-    "progress": 100,
-    "model": "midjourney-v9-2k",
-    "cost": 0.2,
-    "result": {
-      "image_url": "https://example.com/out/1.png",
-      "image_urls": [
-        "https://example.com/out/1.png",
-        "https://example.com/out/2.png",
-        "https://example.com/out/3.png",
-        "https://example.com/out/4.png"
-      ],
-      "mj_task_id": "mj_task_xxx",
-      "buttons": [
-        { "custom_id": "MJ::JOB::upsample::1::xxx", "label": "U1" },
-        { "custom_id": "MJ::JOB::upsample::2::xxx", "label": "U2" },
-        { "custom_id": "MJ::JOB::variation::1::xxx", "label": "V1" },
-        { "custom_id": "MJ::JOB::reroll::0::xxx", "label": "🔄" }
-      ]
-    }
-  }
-}
-```
 
 `describe` 完成后读 `result.descriptions`（字符串数组），不一定有 `image_urls`。
 
-### 放大第二张候选（upscale）
-
-可直接传本平台父任务 `task_id`：
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "midjourney-v9",
-    "operation": "upscale",
-    "prompt": "放大第二张",
-    "task_id": "img_xxxxxxxx",
-    "index": 2,
-    "resolution": "2K"
-  }'
-```
-
-### 变体与重roll
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "midjourney-v9",
-    "operation": "variation",
-    "prompt": "对第三张做变体",
-    "task_id": "img_xxxxxxxx",
-    "index": 3
-  }'
-```
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "midjourney-v9",
-    "operation": "reroll",
-    "prompt": "重新生成候选",
-    "task_id": "img_xxxxxxxx"
-  }'
-```
-
-### 用按钮 custom_id 执行动作
-
-从查询结果的 `buttons` 取 `custom_id`：
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "midjourney-v9",
-    "operation": "high_variation",
-    "prompt": "高幅度变体",
-    "task_id": "img_xxxxxxxx",
-    "custom_id": "MJ::JOB::high_variation::1::xxx"
-  }'
-```
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "midjourney-v9",
-    "operation": "remix",
-    "prompt": "换成雨夜霓虹街景，保留人物姿势",
-    "task_id": "img_xxxxxxxx",
-    "custom_id": "MJ::JOB::remix::1::xxx",
-    "enable_remix": true
-  }'
-```
-
-### change / simple_change
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "midjourney-v9",
-    "operation": "change",
-    "prompt": "放大第一张",
-    "task_id": "img_xxxxxxxx",
-    "action": "UPSCALE",
-    "index": 1
-  }'
-```
-
 `content` 也可写成 `{mj_task_id} U1` / `V2` / `R`：
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "midjourney-v9",
-    "operation": "simple_change",
-    "prompt": "放大第一张",
-    "content": "mj_task_xxx U1"
-  }'
-```

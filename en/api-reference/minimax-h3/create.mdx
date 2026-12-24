@@ -6,7 +6,7 @@ description: 'Asynchronously generate MiniMax H3 videos.'
 import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
-```bash curl
+```bash Text-to-video
 curl --request POST \
   --url https://sigrunai.com/v1/videos \
   --header 'Authorization: Bearer sk_xxx' \
@@ -17,6 +17,38 @@ curl --request POST \
     "aspect_ratio": "16:9",
     "resolution": "768p",
     "duration": 10
+  }'
+```
+
+```bash Single image reference
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "minimax-h3",
+    "prompt": "Use image 1 as the product hero for a clean spin showcase ad",
+    "aspect_ratio": "16:9",
+    "resolution": "768p",
+    "duration": 8,
+    "images": ["https://example.com/product.png"]
+  }'
+```
+
+```bash Image + video + audio
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "minimax-h3-max",
+    "prompt": "Image 1 for product look, video 1 for camera motion, audio 1 for edit rhythm",
+    "aspect_ratio": "16:9",
+    "resolution": "768p",
+    "duration": 12,
+    "images": ["https://example.com/ref.png"],
+    "videos": ["https://example.com/ref.mp4"],
+    "audios": ["https://example.com/ref.mp3"]
   }'
 ```
 
@@ -66,60 +98,6 @@ Describe each asset’s role and index in `prompt` (e.g. image 1, video 1, audio
 ## Notes
 
 Images, videos, and audios combined may total at most **9**. References must be public `https://` direct links.
-
-## Examples
-
-### Text-to-video
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "minimax-h3",
-    "prompt": "A cinematic night drive through neon rain in a future city",
-    "aspect_ratio": "16:9",
-    "resolution": "768p",
-    "duration": 10
-  }'
-```
-
-### Single image reference
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "minimax-h3",
-    "prompt": "Use image 1 as the product hero for a clean spin showcase ad",
-    "aspect_ratio": "16:9",
-    "resolution": "768p",
-    "duration": 8,
-    "images": ["https://example.com/product.png"]
-  }'
-```
-
-### Image + video + audio
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "minimax-h3-max",
-    "prompt": "Image 1 for product look, video 1 for camera motion, audio 1 for edit rhythm",
-    "aspect_ratio": "16:9",
-    "resolution": "768p",
-    "duration": 12,
-    "images": ["https://example.com/ref.png"],
-    "videos": ["https://example.com/ref.mp4"],
-    "audios": ["https://example.com/ref.mp3"]
-  }'
-```
 
 ## Response
 

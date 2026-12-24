@@ -6,7 +6,7 @@ description: 'Create an async Omni 10s (omni) video task via the unified entry P
 import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
-```bash curl
+```bash Text-to-video
 curl --request POST \
   --url https://sigrunai.com/v1/videos \
   --header 'Authorization: Bearer sk_xxx' \
@@ -15,6 +15,20 @@ curl --request POST \
     "model": "omni",
     "prompt": "A golden retriever running across a sunny meadow, cinematic tracking shot",
     "aspect_ratio": "16:9"
+  }'
+```
+
+```bash First and last frames
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "omni",
+    "prompt": "Smooth push from close-up to wide shot with natural lighting",
+    "aspect_ratio": "9:16",
+    "first_image": "https://example.com/first.jpg",
+    "last_image": "https://example.com/last.jpg"
   }'
 ```
 
@@ -76,57 +90,6 @@ Reference media must be public `https://` URLs.
 | `first_image` | string | conditional | First-frame URL for frame mode; required when using a last frame |
 | `last_image` | string | no | Last-frame URL; use together with `first_image` |
 | `smart_queue` | bool | no | Default `false`. When `true`, a very low recent success rate keeps the task `queued` until recovery (up to about 2 hours). See [Smart queue](/en/api-reference/common/smart-queue) |
-
-## Examples
-
-### Text-to-video
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "omni",
-    "prompt": "A golden retriever running across a sunny meadow, cinematic tracking shot",
-    "aspect_ratio": "16:9"
-  }'
-```
-
-### First and last frames
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "omni",
-    "prompt": "Smooth push from close-up to wide shot with natural lighting",
-    "aspect_ratio": "9:16",
-    "first_image": "https://example.com/first.jpg",
-    "last_image": "https://example.com/last.jpg"
-  }'
-```
-
-Success response:
-
-```json
-{
-  "code": 20000,
-  "msg": "提交成功",
-  "data": {
-    "task_id": "vid_xxxxxxxx",
-    "status": "queued",
-    "progress": 0,
-    "model": "omni",
-    "cost": 0,
-    "result": {}
-  }
-}
-```
-
-`cost` is the charge for this task in credits; use the live response value.
 
 ## Polling
 

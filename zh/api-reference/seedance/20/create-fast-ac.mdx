@@ -7,7 +7,7 @@ import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 
 <RequestExample>
 
-```bash curl
+```bash 文生视频
 curl --request POST \
   --url https://sigrunai.com/v1/videos \
   --header 'Authorization: Bearer sk_xxx' \
@@ -18,6 +18,21 @@ curl --request POST \
     "duration": 4,
     "aspect_ratio": "16:9",
     "resolution": "720p"
+  }'
+```
+
+```bash 参考视频
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "seedance2.0-fast-ac",
+    "prompt": "参考视频 1 的镜头节奏与构图，生成海边日落的短片",
+    "duration": 4,
+    "aspect_ratio": "16:9",
+    "resolution": "720p",
+    "videos": ["https://example.com/reference.mp4"]
   }'
 ```
 
@@ -64,38 +79,3 @@ curl --request POST \
 | 参考内容生成 | 至少传入一项图片、视频或音频参考 |
 
 参考素材建议在 `prompt` 中说明作用与编号（如图片 1、视频 1、音频 1）。
-
-## 示例
-
-### 文生视频
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "seedance2.0-fast-ac",
-    "prompt": "海边日落，镜头缓慢推进，金色阳光洒在海面上",
-    "duration": 4,
-    "aspect_ratio": "16:9",
-    "resolution": "720p"
-  }'
-```
-
-### 参考视频
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "seedance2.0-fast-ac",
-    "prompt": "参考视频 1 的镜头节奏与构图，生成海边日落的短片",
-    "duration": 4,
-    "aspect_ratio": "16:9",
-    "resolution": "720p",
-    "videos": ["https://example.com/reference.mp4"]
-  }'
-```

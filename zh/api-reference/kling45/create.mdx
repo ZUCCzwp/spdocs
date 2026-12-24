@@ -6,7 +6,7 @@ description: '创建 Kling 4.5 视频任务。'
 import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
-```bash curl
+```bash 文生视频
 curl --request POST \
   --url https://sigrunai.com/v1/videos \
   --header 'Authorization: Bearer sk_xxx' \
@@ -17,6 +17,37 @@ curl --request POST \
     "duration": 10,
     "aspect_ratio": "16:9",
     "resolution": "480p"
+  }'
+```
+
+```bash 首帧
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "kling-4.5",
+    "prompt": "镜头从近处缓缓升高",
+    "duration": 10,
+    "aspect_ratio": "16:9",
+    "resolution": "480p",
+    "first_image": "https://example.com/first.jpg"
+  }'
+```
+
+```bash 首尾帧（1080p）
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "kling-4.5",
+    "prompt": "镜头从海边逐渐移向远处的灯塔",
+    "duration": 10,
+    "aspect_ratio": "16:9",
+    "resolution": "1080p",
+    "first_image": "https://example.com/first.jpg",
+    "last_image": "https://example.com/last.jpg"
   }'
 ```
 
@@ -66,59 +97,6 @@ curl --request POST \
 <Note>
 传入首帧图（`first_image`）时，成片画幅默认跟随首帧图片自身的宽高比，传入的 `aspect_ratio` 仅在纯文生视频时生效。如需指定横竖屏或 `21:9` 等画幅，请先将首帧图裁剪为目标比例后再传入。
 </Note>
-
-## 示例
-
-### 文生视频
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "kling-4.5",
-    "prompt": "清晨的海面泛起金光，镜头缓缓推近",
-    "duration": 10,
-    "aspect_ratio": "16:9",
-    "resolution": "480p"
-  }'
-```
-
-### 首帧
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "kling-4.5",
-    "prompt": "镜头从近处缓缓升高",
-    "duration": 10,
-    "aspect_ratio": "16:9",
-    "resolution": "480p",
-    "first_image": "https://example.com/first.jpg"
-  }'
-```
-
-### 首尾帧（1080p）
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "kling-4.5",
-    "prompt": "镜头从海边逐渐移向远处的灯塔",
-    "duration": 10,
-    "aspect_ratio": "16:9",
-    "resolution": "1080p",
-    "first_image": "https://example.com/first.jpg",
-    "last_image": "https://example.com/last.jpg"
-  }'
-```
 
 ## 响应
 

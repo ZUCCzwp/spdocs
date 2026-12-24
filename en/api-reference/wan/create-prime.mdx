@@ -6,7 +6,7 @@ description: 'Create a Wan 3.0 Prime (special-price) video asynchronously.'
 
 <RequestExample>
 
-```bash curl
+```bash Text-to-video
 curl --request POST \
   --url https://sigrunai.com/v1/videos \
   --header 'Authorization: Bearer sk_xxx' \
@@ -16,6 +16,20 @@ curl --request POST \
     "prompt": "Neon street after rain, slow camera push-in",
     "aspect_ratio": "16:9",
     "duration": 10
+  }'
+```
+
+```bash 1080p with a reference image
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "wan3.0-prime",
+    "prompt": "The person from the reference walks through a rainy street",
+    "aspect_ratio": "9:16",
+    "duration": 12,
+    "images": ["https://example.com/person.jpg"]
   }'
 ```
 
@@ -73,39 +87,6 @@ This API does **not** support first/last-frame fields.
 | Audios | **5** |
 
 Reference media must be publicly reachable URLs.
-
-## Examples
-
-### Text-to-video
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "wan3.0-prime",
-    "prompt": "Neon street after rain, slow camera push-in",
-    "aspect_ratio": "16:9",
-    "duration": 10
-  }'
-```
-
-### 1080p with a reference image
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "wan3.0-prime",
-    "prompt": "The person from the reference walks through a rainy street",
-    "aspect_ratio": "9:16",
-    "duration": 12,
-    "images": ["https://example.com/person.jpg"]
-  }'
-```
 
 ## Response
 

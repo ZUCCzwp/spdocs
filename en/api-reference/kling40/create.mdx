@@ -6,7 +6,7 @@ description: 'Asynchronously generate Kling 4.0 videos.'
 
 <RequestExample>
 
-```bash curl
+```bash Text-to-video
 curl --request POST \
   --url https://sigrunai.com/v1/videos \
   --header 'Authorization: Bearer sk_xxx' \
@@ -17,6 +17,24 @@ curl --request POST \
     "aspect_ratio": "16:9",
     "resolution": "720p",
     "duration": 15
+  }'
+```
+
+```bash Image + video + audio reference
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "kling",
+    "prompt": "Image 1 for product look; video 1 for camera motion; audio 1 for pacing",
+    "aspect_ratio": "16:9",
+    "resolution": "720p",
+    "duration": 15,
+    "images": ["https://example.com/ref.png"],
+    "videos": ["https://example.com/ref.mp4"],
+    "audios": ["https://example.com/ref.mp3"],
+    "reference_audio_durations": [8]
   }'
 ```
 
@@ -90,42 +108,6 @@ Reference media must be public `https://` URLs. File size is enforced on upload;
 | `smart_queue` | bool | no | Default `false`. When `true`, a very low recent success rate keeps the task `queued` until recovery (up to about 2 hours). See [Smart queue](/en/api-reference/common/smart-queue) |
 
 ## Examples
-
-### Text-to-video
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "kling",
-    "prompt": "A night drive through a neon city, cinematic tracking shot",
-    "aspect_ratio": "16:9",
-    "resolution": "720p",
-    "duration": 15
-  }'
-```
-
-### Image + video + audio reference
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "kling",
-    "prompt": "Image 1 for product look; video 1 for camera motion; audio 1 for pacing",
-    "aspect_ratio": "16:9",
-    "resolution": "720p",
-    "duration": 15,
-    "images": ["https://example.com/ref.png"],
-    "videos": ["https://example.com/ref.mp4"],
-    "audios": ["https://example.com/ref.mp3"],
-    "reference_audio_durations": [8]
-  }'
-```
 
 Create prepays roughly `15 + measured reference seconds`; after completion, if the output probes to 14s, settlement uses `14 + measured reference` (audio is not added).
 

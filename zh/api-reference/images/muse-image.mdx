@@ -6,7 +6,7 @@ description: '创建 Muse Image 生图任务。'
 import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
-```bash curl
+```bash 文生图
 curl --request POST \
   --url https://sigrunai.com/v1/images \
   --header 'Authorization: Bearer sk_xxx' \
@@ -17,6 +17,18 @@ curl --request POST \
     "ratio": "16:9",
     "style": "photorealistic",
     "negative_prompt": "watermark, text"
+  }'
+```
+
+```bash 参考图
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "muse-image",
+    "prompt": "把背景换成海边日落，人物保持不变",
+    "images": ["https://example.com/photo.png"]
   }'
 ```
 
@@ -58,52 +70,3 @@ curl --request POST \
 ## 说明
 
 `ratio` 与 `size` 同时传入时必须表示同一比例。
-
-## 示例
-
-### 文生图
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "muse-image",
-    "prompt": "清晨的森林，阳光穿过薄雾，写实摄影",
-    "ratio": "16:9",
-    "style": "photorealistic",
-    "negative_prompt": "watermark, text"
-  }'
-```
-
-### 参考图
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "muse-image",
-    "prompt": "把背景换成海边日落，人物保持不变",
-    "images": ["https://example.com/photo.png"]
-  }'
-```
-
-成功响应示例：
-
-```json
-{
-  "code": 20000,
-  "msg": "提交成功",
-  "data": {
-    "task_id": "img_xxxxxxxx",
-    "status": "queued",
-    "progress": 0,
-    "model": "muse-image",
-    "cost": 0.05,
-    "result": {}
-  }
-}
-```

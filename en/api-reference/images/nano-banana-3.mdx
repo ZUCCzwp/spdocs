@@ -6,7 +6,7 @@ description: 'Create an async Nano Banana 3 image task with up to 8K resolution,
 import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
-```bash curl
+```bash Text-to-image (4K)
 curl --request POST \
   --url https://sigrunai.com/v1/images \
   --header 'Authorization: Bearer sk_xxx' \
@@ -16,6 +16,154 @@ curl --request POST \
     "prompt": "Minimalist architectural photography, morning sunlight on glass facade, crisp detail",
     "ratio": "16:9",
     "resolution": "4k"
+  }'
+```
+
+```bash Multi-reference editing (8K)
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "nano-banana-3",
+    "prompt": "Keep the product silhouette and material, blend with the reference lighting for a commercial shoot",
+    "ratio": "1:1",
+    "resolution": "8k",
+    "images": [
+      "https://example.com/product.jpg",
+      "https://example.com/style-ref.jpg"
+    ]
+  }'
+```
+
+```bash SVG output
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "nano-banana-3",
+    "prompt": "Make a coffee-shop poster with a cup, the title Today Latte, and the price 18. Keep the cup, title, and price as separate editable groups.",
+    "ratio": "1:1",
+    "resolution": "1k",
+    "output_format": "svg"
+  }'
+```
+
+```bash Video-to-image
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "nano-banana-3",
+    "prompt": "From the video of a dog jumping to catch a frisbee, make one photo of the moment it bites the disc. Keep the dog and frisbee fully in frame, change the background to an evening beach, and return only one image.",
+    "ratio": "16:9",
+    "resolution": "1k",
+    "videos": ["https://example.com/videos/dog.mp4"]
+  }'
+```
+
+```bash Masked local edit
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "nano-banana-3",
+    "prompt": "The first image is the source and the second is the mask. Recolor only the cup inside the white region to light blue. Keep the pattern, table, and background outside the mask.",
+    "ratio": "1:1",
+    "resolution": "1k",
+    "images": [
+      "https://example.com/cup.jpg",
+      "https://example.com/cup-mask.png"
+    ]
+  }'
+```
+
+```bash Standalone transparent image
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "nano-banana-3",
+    "prompt": "Extract the product subject with clean edges on a transparent background.",
+    "images": ["https://example.com/product.png"],
+    "ratio": "1:1",
+    "resolution": "2k",
+    "background": "transparent",
+    "output_format": "png"
+  }'
+```
+
+```bash Object cutouts (separate outputs)
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "nano-banana-3",
+    "prompt": "Keep only the train in the first image and only the sailboat in the second. Remove backgrounds and shadows. Return two independent transparent PNG images in input order.",
+    "ratio": "1:1",
+    "resolution": "1k",
+    "background": "transparent",
+    "output_format": "png",
+    "images": [
+      "https://example.com/train.png",
+      "https://example.com/sailboat.png"
+    ]
+  }'
+```
+
+```bash Transparent sticker (compose into one)
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "nano-banana-3",
+    "prompt": "Place the train on the left and the sailboat on the right so both toys are fully visible. Add a thin white outline around each, keep everything outside transparent, and return one combined PNG sticker.",
+    "ratio": "1:1",
+    "resolution": "1k",
+    "background": "transparent",
+    "output_format": "png",
+    "images": [
+      "https://example.com/train.png",
+      "https://example.com/sailboat.png"
+    ]
+  }'
+```
+
+```bash Layer decomposition
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "nano-banana-3",
+    "prompt": "Split the poster into 3 layers: layer 1 is the full background; layer 2 is the product only; layer 3 is the title and decorations. Keep canvas size and alignment identical.",
+    "ratio": "4:5",
+    "resolution": "2k",
+    "n": 1,
+    "layer": true,
+    "layer_max_count": 3,
+    "background": "auto",
+    "output_format": "png"
+  }'
+```
+
+```bash Depth, normal, and segmentation maps
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "nano-banana-3",
+    "prompt": "From this ball photo, return 3 separate images: a near-bright far-dark depth map, a color-coded normal map, and a red-ball black-background segmentation map. Keep the ball position and size fixed.",
+    "ratio": "1:1",
+    "resolution": "1k",
+    "images": ["https://example.com/sphere.png"]
   }'
 ```
 
@@ -158,189 +306,6 @@ Layer example: if `nanobanana3-2k` has unit price `U` and you send `layer_max_co
 - `cost` in the create response is the pre-authorized amount. `cost` in query results is the settled amount.
 - Each task settles once. Repeated queries do not charge or refund again.
 - See [Model catalog](/en/api-reference/common/model-catalog) for unit prices.
-
-## Examples
-
-### Text-to-image (4K)
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "nano-banana-3",
-    "prompt": "Minimalist architectural photography, morning sunlight on glass facade, crisp detail",
-    "ratio": "16:9",
-    "resolution": "4k"
-  }'
-```
-
-### Multi-reference editing (8K)
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "nano-banana-3",
-    "prompt": "Keep the product silhouette and material, blend with the reference lighting for a commercial shoot",
-    "ratio": "1:1",
-    "resolution": "8k",
-    "images": [
-      "https://example.com/product.jpg",
-      "https://example.com/style-ref.jpg"
-    ]
-  }'
-```
-
-### SVG output
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "nano-banana-3",
-    "prompt": "Make a coffee-shop poster with a cup, the title Today Latte, and the price 18. Keep the cup, title, and price as separate editable groups.",
-    "ratio": "1:1",
-    "resolution": "1k",
-    "output_format": "svg"
-  }'
-```
-
-### Video-to-image
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "nano-banana-3",
-    "prompt": "From the video of a dog jumping to catch a frisbee, make one photo of the moment it bites the disc. Keep the dog and frisbee fully in frame, change the background to an evening beach, and return only one image.",
-    "ratio": "16:9",
-    "resolution": "1k",
-    "videos": ["https://example.com/videos/dog.mp4"]
-  }'
-```
-
-### Masked local edit
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "nano-banana-3",
-    "prompt": "The first image is the source and the second is the mask. Recolor only the cup inside the white region to light blue. Keep the pattern, table, and background outside the mask.",
-    "ratio": "1:1",
-    "resolution": "1k",
-    "images": [
-      "https://example.com/cup.jpg",
-      "https://example.com/cup-mask.png"
-    ]
-  }'
-```
-
-### Standalone transparent image
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "nano-banana-3",
-    "prompt": "Extract the product subject with clean edges on a transparent background.",
-    "images": ["https://example.com/product.png"],
-    "ratio": "1:1",
-    "resolution": "2k",
-    "background": "transparent",
-    "output_format": "png"
-  }'
-```
-
-### Object cutouts (separate outputs)
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "nano-banana-3",
-    "prompt": "Keep only the train in the first image and only the sailboat in the second. Remove backgrounds and shadows. Return two independent transparent PNG images in input order.",
-    "ratio": "1:1",
-    "resolution": "1k",
-    "background": "transparent",
-    "output_format": "png",
-    "images": [
-      "https://example.com/train.png",
-      "https://example.com/sailboat.png"
-    ]
-  }'
-```
-
-### Transparent sticker (compose into one)
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "nano-banana-3",
-    "prompt": "Place the train on the left and the sailboat on the right so both toys are fully visible. Add a thin white outline around each, keep everything outside transparent, and return one combined PNG sticker.",
-    "ratio": "1:1",
-    "resolution": "1k",
-    "background": "transparent",
-    "output_format": "png",
-    "images": [
-      "https://example.com/train.png",
-      "https://example.com/sailboat.png"
-    ]
-  }'
-```
-
-### Layer decomposition
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "nano-banana-3",
-    "prompt": "Split the poster into 3 layers: layer 1 is the full background; layer 2 is the product only; layer 3 is the title and decorations. Keep canvas size and alignment identical.",
-    "ratio": "4:5",
-    "resolution": "2k",
-    "n": 1,
-    "layer": true,
-    "layer_max_count": 3,
-    "background": "auto",
-    "output_format": "png"
-  }'
-```
-
-### Depth, normal, and segmentation maps
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "nano-banana-3",
-    "prompt": "From this ball photo, return 3 separate images: a near-bright far-dark depth map, a color-coded normal map, and a red-ball black-background segmentation map. Keep the ball position and size fixed.",
-    "ratio": "1:1",
-    "resolution": "1k",
-    "images": ["https://example.com/sphere.png"]
-  }'
-```
 
 ## Query result
 

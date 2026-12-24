@@ -6,7 +6,7 @@ description: 'Create an async Nano Banana image task.'
 import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
-```bash curl
+```bash Text-to-image (Nano Banana 2)
 curl --request POST \
   --url https://sigrunai.com/v1/images \
   --header 'Authorization: Bearer sk_xxx' \
@@ -16,6 +16,33 @@ curl --request POST \
     "prompt": "Cinematic sunset over a lake, golden light on distant mountains",
     "ratio": "16:9",
     "resolution": "2k"
+  }'
+```
+
+```bash Image-to-image (Nano Banana Pro)
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "nano-banana-pro",
+    "prompt": "Keep the product look, switch to soft studio lighting",
+    "ratio": "1:1",
+    "resolution": "4k",
+    "images": ["https://example.com/product.jpg"]
+  }'
+```
+
+```bash Nano Banana 2.1
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "nano-banana-2.1",
+    "prompt": "Product poster with clear Chinese title, clean background",
+    "ratio": "1:1",
+    "resolution": "1k"
   }'
 ```
 
@@ -66,68 +93,3 @@ Billing is by resolution (`per_task`, 1 image per request). Check [Model catalog
 | `resolution` | string | no | Resolution tier, default `1k` (see table) |
 | `images` | string[] | no | Public reference image URLs, max **5** |
 | `smart_queue` | bool | no | Default `false`. When `true`, a very low recent success rate keeps the task `queued` until recovery (up to about 2 hours). See [Smart queue](/en/api-reference/common/smart-queue) |
-
-## Examples
-
-### Text-to-image (Nano Banana 2)
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "nano-banana-2",
-    "prompt": "Cinematic sunset over a lake, golden light on distant mountains",
-    "ratio": "16:9",
-    "resolution": "2k"
-  }'
-```
-
-### Image-to-image (Nano Banana Pro)
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "nano-banana-pro",
-    "prompt": "Keep the product look, switch to soft studio lighting",
-    "ratio": "1:1",
-    "resolution": "4k",
-    "images": ["https://example.com/product.jpg"]
-  }'
-```
-
-### Nano Banana 2.1
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "nano-banana-2.1",
-    "prompt": "Product poster with clear Chinese title, clean background",
-    "ratio": "1:1",
-    "resolution": "1k"
-  }'
-```
-
-Success response:
-
-```json
-{
-  "code": 20000,
-  "msg": "提交成功",
-  "data": {
-    "task_id": "img_xxxxxxxx",
-    "status": "queued",
-    "progress": 0,
-    "model": "nano-banana-2",
-    "cost": 0.05,
-    "result": {}
-  }
-}
-```

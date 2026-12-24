@@ -6,7 +6,7 @@ description: '异步生成 MiniMax H3 系列视频。'
 import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
-```bash curl
+```bash 文生视频
 curl --request POST \
   --url https://sigrunai.com/v1/videos \
   --header 'Authorization: Bearer sk_xxx' \
@@ -17,6 +17,38 @@ curl --request POST \
     "aspect_ratio": "16:9",
     "resolution": "768p",
     "duration": 10
+  }'
+```
+
+```bash 单图参考
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "minimax-h3",
+    "prompt": "以图片 1 中的产品为主体，生成一支简洁的旋转展示广告",
+    "aspect_ratio": "16:9",
+    "resolution": "768p",
+    "duration": 8,
+    "images": ["https://example.com/product.png"]
+  }'
+```
+
+```bash 图片、视频和音频组合参考
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "minimax-h3-max",
+    "prompt": "图片 1 提供产品外观，视频 1 提供镜头运动，音频 1 控制剪辑节奏",
+    "aspect_ratio": "16:9",
+    "resolution": "768p",
+    "duration": 12,
+    "images": ["https://example.com/ref.png"],
+    "videos": ["https://example.com/ref.mp4"],
+    "audios": ["https://example.com/ref.mp3"]
   }'
 ```
 
@@ -66,60 +98,6 @@ curl --request POST \
 ## 说明
 
 图片、视频、音频合计最多 **9** 项。参考素材须为公网 `https://` 直链。
-
-## 示例
-
-### 文生视频
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "minimax-h3",
-    "prompt": "未来城市的夜晚，无人驾驶跑车穿过雨后的霓虹街道，电影质感",
-    "aspect_ratio": "16:9",
-    "resolution": "768p",
-    "duration": 10
-  }'
-```
-
-### 单图参考
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "minimax-h3",
-    "prompt": "以图片 1 中的产品为主体，生成一支简洁的旋转展示广告",
-    "aspect_ratio": "16:9",
-    "resolution": "768p",
-    "duration": 8,
-    "images": ["https://example.com/product.png"]
-  }'
-```
-
-### 图片、视频和音频组合参考
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "minimax-h3-max",
-    "prompt": "图片 1 提供产品外观，视频 1 提供镜头运动，音频 1 控制剪辑节奏",
-    "aspect_ratio": "16:9",
-    "resolution": "768p",
-    "duration": 12,
-    "images": ["https://example.com/ref.png"],
-    "videos": ["https://example.com/ref.mp4"],
-    "audios": ["https://example.com/ref.mp3"]
-  }'
-```
 
 ## 响应
 

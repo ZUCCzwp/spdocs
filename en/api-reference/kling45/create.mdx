@@ -6,7 +6,7 @@ description: 'Create a Kling 4.5 video via POST /v1/videos with model set to kli
 import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
-```bash curl
+```bash Text-to-video
 curl --request POST \
   --url https://sigrunai.com/v1/videos \
   --header 'Authorization: Bearer sk_xxx' \
@@ -17,6 +17,37 @@ curl --request POST \
     "duration": 10,
     "aspect_ratio": "16:9",
     "resolution": "480p"
+  }'
+```
+
+```bash First frame
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "kling-4.5",
+    "prompt": "Camera rises slowly from a close shot",
+    "duration": 10,
+    "aspect_ratio": "16:9",
+    "resolution": "480p",
+    "first_image": "https://example.com/first.jpg"
+  }'
+```
+
+```bash First and last frame (1080p)
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "kling-4.5",
+    "prompt": "Camera moves from the shore toward a distant lighthouse",
+    "duration": 10,
+    "aspect_ratio": "16:9",
+    "resolution": "1080p",
+    "first_image": "https://example.com/first.jpg",
+    "last_image": "https://example.com/last.jpg"
   }'
 ```
 
@@ -66,59 +97,6 @@ Billing is `per_second`. Pick the tier with `resolution`; cost = unit price for 
 <Note>
 When `first_image` is provided, the output aspect ratio follows the first-frame image itself; `aspect_ratio` only applies to text-to-video. Crop or pad your first-frame image to the desired ratio (such as `21:9`) before passing it.
 </Note>
-
-## Examples
-
-### Text-to-video
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "kling-4.5",
-    "prompt": "Morning light on the sea, camera slowly pushing in",
-    "duration": 10,
-    "aspect_ratio": "16:9",
-    "resolution": "480p"
-  }'
-```
-
-### First frame
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "kling-4.5",
-    "prompt": "Camera rises slowly from a close shot",
-    "duration": 10,
-    "aspect_ratio": "16:9",
-    "resolution": "480p",
-    "first_image": "https://example.com/first.jpg"
-  }'
-```
-
-### First and last frame (1080p)
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "kling-4.5",
-    "prompt": "Camera moves from the shore toward a distant lighthouse",
-    "duration": 10,
-    "aspect_ratio": "16:9",
-    "resolution": "1080p",
-    "first_image": "https://example.com/first.jpg",
-    "last_image": "https://example.com/last.jpg"
-  }'
-```
 
 ## Response
 

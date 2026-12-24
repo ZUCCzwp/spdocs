@@ -7,7 +7,7 @@ import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 
 <RequestExample>
 
-```bash curl
+```bash Text-to-video (5s, 1080p)
 curl --request POST \
   --url https://sigrunai.com/v1/videos \
   --header 'Authorization: Bearer sk_xxx' \
@@ -18,6 +18,23 @@ curl --request POST \
     "duration": 5,
     "aspect_ratio": "16:9",
     "resolution": "1080p"
+  }'
+```
+
+```bash Reference-guided (10s, 9:16)
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "magi-2",
+    "prompt": "The character from image 1 walks through a neon-lit rainy street, smooth tracking shot",
+    "duration": 10,
+    "aspect_ratio": "9:16",
+    "resolution": "1080p",
+    "images": [
+      "https://example.com/character.jpg"
+    ]
   }'
 ```
 
@@ -72,40 +89,3 @@ Billing is `per_second`; cost = unit price × requested duration. Check the live
 | Audios | **5** |
 
 Reference media must be public `https://` URLs.
-
-## Examples
-
-### Text-to-video (5s, 1080p)
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "magi-2",
-    "prompt": "Cinematic aerial shot of a coastal sunset, slow camera push-in, rich lighting",
-    "duration": 5,
-    "aspect_ratio": "16:9",
-    "resolution": "1080p"
-  }'
-```
-
-### Reference-guided (10s, 9:16)
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "magi-2",
-    "prompt": "The character from image 1 walks through a neon-lit rainy street, smooth tracking shot",
-    "duration": 10,
-    "aspect_ratio": "9:16",
-    "resolution": "1080p",
-    "images": [
-      "https://example.com/character.jpg"
-    ]
-  }'
-```

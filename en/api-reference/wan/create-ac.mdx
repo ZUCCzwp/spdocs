@@ -6,7 +6,7 @@ description: 'Create a Wan 3 per-task video asynchronously.'
 import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
-```bash curl
+```bash Text to video
 curl --request POST \
   --url https://sigrunai.com/v1/videos \
   --header 'Authorization: Bearer sk_xxx' \
@@ -16,6 +16,33 @@ curl --request POST \
     "prompt": "A neon street after rain, camera pushing slowly forward",
     "aspect_ratio": "16:9",
     "duration": 5
+  }'
+```
+
+```bash 480p
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "wan3-ac",
+    "prompt": "A cat running across grass, tracking shot",
+    "aspect_ratio": "16:9",
+    "duration": 5
+  }'
+```
+
+```bash 1080p with a reference image
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "wan3-ac",
+    "prompt": "The person in the reference image walks down a street after rain",
+    "aspect_ratio": "9:16",
+    "duration": 5,
+    "images": ["https://example.com/person.jpg"]
   }'
 ```
 
@@ -76,54 +103,6 @@ First and last frame fields are not supported.
 | Audios | **5** |
 
 Reference files must be public URLs.
-
-## Examples
-
-### Text to video
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "wan3-ac",
-    "prompt": "A neon street after rain, camera pushing slowly forward",
-    "aspect_ratio": "16:9",
-    "duration": 5
-  }'
-```
-
-### 480p
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "wan3-ac",
-    "prompt": "A cat running across grass, tracking shot",
-    "aspect_ratio": "16:9",
-    "duration": 5
-  }'
-```
-
-### 1080p with a reference image
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "wan3-ac",
-    "prompt": "The person in the reference image walks down a street after rain",
-    "aspect_ratio": "9:16",
-    "duration": 5,
-    "images": ["https://example.com/person.jpg"]
-  }'
-```
 
 ## Response
 

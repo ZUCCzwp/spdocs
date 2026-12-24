@@ -6,7 +6,7 @@ description: '异步生成 Seedance 2.5 视频。'
 import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
-```bash curl
+```bash 文生视频
 curl --request POST \
   --url https://sigrunai.com/v1/videos \
   --header 'Authorization: Bearer sk_xxx' \
@@ -16,6 +16,21 @@ curl --request POST \
     "prompt": "花园里一只猫穿过花丛，电影质感",
     "aspect_ratio": "16:9",
     "duration": 8
+  }'
+```
+
+```bash 参考图与参考音频
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "seedance2.5",
+    "prompt": "参考图片中的人物，配上参考音频的节奏，生成花园中的新镜头",
+    "aspect_ratio": "9:16",
+    "duration": 5,
+    "images": ["https://example.com/person.jpg"],
+    "audios": ["https://example.com/bgm.mp3"]
   }'
 ```
 
@@ -74,40 +89,6 @@ curl --request POST \
 | 音频 | **10** |
 
 参考素材须为公网可访问的 URL。
-
-## 示例
-
-### 文生视频
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "seedance2.5",
-    "prompt": "花园里一只猫穿过花丛，电影质感",
-    "aspect_ratio": "16:9",
-    "duration": 8
-  }'
-```
-
-### 参考图与参考音频
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "seedance2.5",
-    "prompt": "参考图片中的人物，配上参考音频的节奏，生成花园中的新镜头",
-    "aspect_ratio": "9:16",
-    "duration": 5,
-    "images": ["https://example.com/person.jpg"],
-    "audios": ["https://example.com/bgm.mp3"]
-  }'
-```
 
 ## 响应
 

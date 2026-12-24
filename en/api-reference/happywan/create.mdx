@@ -6,7 +6,7 @@ description: 'Create a HappyWan video via POST /v1/videos with model set to happ
 import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
-```bash curl
+```bash Text-to-video (20s, 480p)
 curl --request POST \
   --url https://sigrunai.com/v1/videos \
   --header 'Authorization: Bearer sk_xxx' \
@@ -17,6 +17,38 @@ curl --request POST \
     "duration": 20,
     "aspect_ratio": "16:9",
     "resolution": "480p"
+  }'
+```
+
+```bash 720p first and last frame
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "happywan",
+    "prompt": "Smooth transition from the first frame to the last, keep the subject consistent, slow push-in",
+    "duration": 25,
+    "aspect_ratio": "16:9",
+    "resolution": "720p",
+    "first_image": "https://example.com/first.jpg",
+    "last_image": "https://example.com/last.jpg"
+  }'
+```
+
+```bash Reference image + audio (1080p)
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "happywan",
+    "prompt": "Follow the composition and palette of image 1, timed to the rhythm of audio 1",
+    "duration": 30,
+    "aspect_ratio": "9:16",
+    "resolution": "1080p",
+    "images": ["https://example.com/ref.jpg"],
+    "audios": ["https://example.com/bgm.mp3"]
   }'
 ```
 
@@ -72,60 +104,6 @@ Billing is `per_second`. Pick the tier with `resolution`; cost = unit price for 
 | Audios | **10** |
 
 Reference media must be public `https://` URLs.
-
-## Examples
-
-### Text-to-video (20s, 480p)
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "happywan",
-    "prompt": "Morning mist lifting over a lake, distant mountains emerging, slow camera push-in",
-    "duration": 20,
-    "aspect_ratio": "16:9",
-    "resolution": "480p"
-  }'
-```
-
-### 720p first and last frame
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "happywan",
-    "prompt": "Smooth transition from the first frame to the last, keep the subject consistent, slow push-in",
-    "duration": 25,
-    "aspect_ratio": "16:9",
-    "resolution": "720p",
-    "first_image": "https://example.com/first.jpg",
-    "last_image": "https://example.com/last.jpg"
-  }'
-```
-
-### Reference image + audio (1080p)
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "happywan",
-    "prompt": "Follow the composition and palette of image 1, timed to the rhythm of audio 1",
-    "duration": 30,
-    "aspect_ratio": "9:16",
-    "resolution": "1080p",
-    "images": ["https://example.com/ref.jpg"],
-    "audios": ["https://example.com/bgm.mp3"]
-  }'
-```
 
 ## Response
 

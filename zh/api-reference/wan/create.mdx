@@ -6,7 +6,7 @@ description: '异步生成 Wan 3 视频。'
 
 <RequestExample>
 
-```bash curl
+```bash 文生视频
 curl --request POST \
   --url https://sigrunai.com/v1/videos \
   --header 'Authorization: Bearer sk_xxx' \
@@ -16,6 +16,33 @@ curl --request POST \
     "prompt": "雨后霓虹街道，镜头缓慢向前推进",
     "aspect_ratio": "16:9",
     "duration": 15
+  }'
+```
+
+```bash 480p
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "wan3",
+    "prompt": "一只猫在草地上奔跑，跟拍镜头",
+    "aspect_ratio": "16:9",
+    "duration": 15
+  }'
+```
+
+```bash 1080p 与参考图
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "wan3",
+    "prompt": "参考图片中的人物走过雨后的街道",
+    "aspect_ratio": "9:16",
+    "duration": 15,
+    "images": ["https://example.com/person.jpg"]
   }'
 ```
 
@@ -74,54 +101,6 @@ curl --request POST \
 | 音频 | **5** |
 
 参考素材须为公网可访问的 URL。
-
-## 示例
-
-### 文生视频
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "wan3",
-    "prompt": "雨后霓虹街道，镜头缓慢向前推进",
-    "aspect_ratio": "16:9",
-    "duration": 15
-  }'
-```
-
-### 480p
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "wan3",
-    "prompt": "一只猫在草地上奔跑，跟拍镜头",
-    "aspect_ratio": "16:9",
-    "duration": 15
-  }'
-```
-
-### 1080p 与参考图
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/videos \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "wan3",
-    "prompt": "参考图片中的人物走过雨后的街道",
-    "aspect_ratio": "9:16",
-    "duration": 15,
-    "images": ["https://example.com/person.jpg"]
-  }'
-```
 
 ## 响应
 

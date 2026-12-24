@@ -6,7 +6,7 @@ description: 'Create an async GPT Image 2.6 task.'
 import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 <RequestExample>
 
-```bash curl
+```bash Text to image (1K)
 curl --request POST \
   --url https://sigrunai.com/v1/images \
   --header 'Authorization: Bearer sk_xxx' \
@@ -17,6 +17,20 @@ curl --request POST \
     "n": 1,
     "ratio": "1:1",
     "resolution": "1k"
+  }'
+```
+
+```bash Edit with a reference image
+curl --request POST \
+  --url https://sigrunai.com/v1/images \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "gpt-image-2.6",
+    "prompt": "Keep the product, switch to a soft studio background",
+    "resolution": "1k",
+    "size": "16:9",
+    "images": ["https://example.com/product.jpg"]
   }'
 ```
 
@@ -69,54 +83,3 @@ Flare / Sunburst are separate public models billed by model name, not by `resolu
 | `size` | string | no | Alias of `ratio`. Pixel sizes such as `1024x1024` are also accepted |
 | `images` | string[] | no | Public reference image URLs, max **16** |
 | `smart_queue` | bool | no | Default `false`. When `true`, a very low recent success rate keeps the task `queued` until recovery (up to about 2 hours). See [Smart queue](/en/api-reference/common/smart-queue) |
-
-## Example
-
-### Text to image (1K)
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "gpt-image-2.6",
-    "prompt": "Minimal product still life, white background, soft light",
-    "n": 1,
-    "ratio": "1:1",
-    "resolution": "1k"
-  }'
-```
-
-### Edit with a reference image
-
-```bash
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "gpt-image-2.6",
-    "prompt": "Keep the product, switch to a soft studio background",
-    "resolution": "1k",
-    "size": "16:9",
-    "images": ["https://example.com/product.jpg"]
-  }'
-```
-
-Success response:
-
-```json
-{
-  "code": 20000,
-  "msg": "提交成功",
-  "data": {
-    "task_id": "img_xxxxxxxx",
-    "status": "queued",
-    "progress": 0,
-    "model": "gpt-image-2.6-1k",
-    "cost": 0.4,
-    "result": {}
-  }
-}
-```
