@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 
-export const CATALOG_UPDATED_AT = "2026-12-23 16:17 UTC";
+export const CATALOG_UPDATED_AT = "2026-12-24 02:14 UTC";
 export const CATALOG_MODELS = [
   {
     "id": "muse-video",
@@ -872,6 +872,38 @@ export const CATALOG_MODELS = [
     "refAudios": 5,
     "supportsFrames": true,
     "remark": "按次；720p；时长 3–60 秒（默认 5）；文生 / 参考图≤30 / 参考视频≤0 / 参考音频≤5；支持首尾帧（与参考素材互斥）；默认开音效"
+  },
+  {
+    "id": "midjourney-v9",
+    "name": "Midjourney v9",
+    "kind": "image",
+    "docPath": "api-reference/images/midjourney-v9",
+    "priceMode": "per_task",
+    "price": "3–4 积分/次",
+    "resolutions": [
+      "1k",
+      "2k",
+      "4k"
+    ],
+    "ratios": [
+      "auto",
+      "1:1",
+      "3:2",
+      "2:3",
+      "4:3",
+      "3:4",
+      "5:4",
+      "4:5",
+      "16:9",
+      "9:16",
+      "21:9"
+    ],
+    "durationText": "—",
+    "refImages": 5,
+    "refVideos": 0,
+    "refAudios": 0,
+    "supportsFrames": false,
+    "remark": "支持 1K/2K/4K；参考图≤5；文生 / 混图 / 反推 / 放大 / 变体等后续动作；按次计费"
   },
   {
     "id": "kling-4.5",
