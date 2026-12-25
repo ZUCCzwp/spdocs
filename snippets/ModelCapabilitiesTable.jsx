@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 
-export const CATALOG_UPDATED_AT = "2026-12-25 09:53 UTC";
+export const CATALOG_UPDATED_AT = "2026-12-25 17:03 UTC";
 export const CATALOG_MODELS = [
   {
     "id": "muse-video",
@@ -70,12 +70,12 @@ export const CATALOG_MODELS = [
       "9:16",
       "1:1"
     ],
-    "durationText": "5–60s (12 档)",
+    "durationText": "3–60s (31 档)",
     "refImages": 20,
     "refVideos": 5,
     "refAudios": 5,
     "supportsFrames": true,
-    "remark": "按秒；720p / 1080p；时长支持 5/6/7/8/9/10/15/20/30/40/50/60 秒（默认 10s）；文生 / 图≤20 视频≤5 音频≤5 / 首尾帧（互斥）"
+    "remark": "按秒；720p / 1080p；时长支持3-30,40,50,60秒（默认 10s）；文生 / 图≤20 视频≤5 音频≤5 / 首尾帧（互斥）"
   },
   {
     "id": "gpt-image-2-sync",
@@ -159,7 +159,7 @@ export const CATALOG_MODELS = [
     "kind": "video",
     "docPath": "api-reference/seedance/26/create-ac",
     "priceMode": "per_task",
-    "price": "45 积分/次",
+    "price": "43 积分/次",
     "resolutions": [
       "720p"
     ],
