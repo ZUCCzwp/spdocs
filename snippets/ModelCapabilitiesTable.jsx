@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 
-export const CATALOG_UPDATED_AT = "2026-12-25 17:03 UTC";
+export const CATALOG_UPDATED_AT = "2026-12-25 22:28 UTC";
 export const CATALOG_MODELS = [
   {
     "id": "muse-video",
@@ -846,31 +846,6 @@ export const CATALOG_MODELS = [
     "remark": "按次；每次 1 张；文生 / 参考图最多 10 张；比例可省略"
   },
   {
-    "id": "magi-2",
-    "name": "Magi 2",
-    "kind": "video",
-    "docPath": "api-reference/magi-2/create",
-    "priceMode": "per_second",
-    "price": "1.5 积分/s",
-    "resolutions": [
-      "1080p"
-    ],
-    "ratios": [
-      "21:9",
-      "16:9",
-      "4:3",
-      "1:1",
-      "3:4",
-      "9:16"
-    ],
-    "durationText": "4–30s",
-    "refImages": 10,
-    "refVideos": 5,
-    "refAudios": 5,
-    "supportsFrames": false,
-    "remark": ""
-  },
-  {
     "id": "pixverse-v7",
     "name": "PixVerse V7",
     "kind": "video",
@@ -906,8 +881,7 @@ export const CATALOG_MODELS = [
     "price": "4–7 积分/次",
     "resolutions": [
       "1k",
-      "2k",
-      "4k"
+      "2k"
     ],
     "ratios": [
       "auto",
@@ -927,7 +901,7 @@ export const CATALOG_MODELS = [
     "refVideos": 0,
     "refAudios": 0,
     "supportsFrames": false,
-    "remark": "支持 1K/2K/4K；参考图≤5；文生 / 混图 / 反推 / 放大 / 变体等后续动作；按次计费"
+    "remark": "支持 1K/2K；参考图≤5；文生 / 混图 / 反推 / 放大 / 变体等后续动作；按次计费"
   },
   {
     "id": "kling-4.5",
@@ -956,6 +930,31 @@ export const CATALOG_MODELS = [
     "remark": ""
   },
   {
+    "id": "magi-2",
+    "name": "MAGI-2",
+    "kind": "video",
+    "docPath": "api-reference/magi-2/create",
+    "priceMode": "per_second",
+    "price": "1.5 积分/s",
+    "resolutions": [
+      "1080p"
+    ],
+    "ratios": [
+      "16:9",
+      "9:16",
+      "4:3",
+      "3:4",
+      "1:1",
+      "21:9"
+    ],
+    "durationText": "4–30s",
+    "refImages": 10,
+    "refVideos": 5,
+    "refAudios": 5,
+    "supportsFrames": false,
+    "remark": ""
+  },
+  {
     "id": "video-recast",
     "name": "Video Recast",
     "kind": "video",
@@ -974,6 +973,31 @@ export const CATALOG_MODELS = [
     "refAudios": 0,
     "supportsFrames": false,
     "remark": "原片复刻（标准版）；按原片实际秒数计费（预扣30s多退少补）；480p/720p/1080p；恰好1段原片视频(4–30s)+1–30张参考图；支持 object_swap / motion_transfer / creative_recast"
+  },
+  {
+    "id": "magi-2-ac",
+    "name": "MAGI-2 按次",
+    "kind": "video",
+    "docPath": "api-reference/common/model-catalog",
+    "priceMode": "per_task",
+    "price": "22 积分/次",
+    "resolutions": [
+      "1080p"
+    ],
+    "ratios": [
+      "16:9",
+      "9:16",
+      "4:3",
+      "3:4",
+      "1:1",
+      "21:9"
+    ],
+    "durationText": "4–28s",
+    "refImages": 10,
+    "refVideos": 5,
+    "refAudios": 5,
+    "supportsFrames": false,
+    "remark": ""
   }
 ];
 
