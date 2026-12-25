@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 
-export const CATALOG_UPDATED_AT = "2026-12-25 05:03 UTC";
+export const CATALOG_UPDATED_AT = "2026-12-25 09:53 UTC";
 export const CATALOG_MODELS = [
   {
     "id": "muse-video",
@@ -539,7 +539,7 @@ export const CATALOG_MODELS = [
     "refVideos": 0,
     "refAudios": 9,
     "supportsFrames": false,
-    "remark": "按秒；文生或图音频参考合计不超过 9"
+    "remark": "按秒；文生或图音频参考合计不超过 9；暂不支持参考视频；"
   },
   {
     "id": "gpt-image-2.6-sunburst",
@@ -903,7 +903,7 @@ export const CATALOG_MODELS = [
     "kind": "image",
     "docPath": "api-reference/images/midjourney-v9",
     "priceMode": "per_task",
-    "price": "3–4 积分/次",
+    "price": "4–7 积分/次",
     "resolutions": [
       "1k",
       "2k",
