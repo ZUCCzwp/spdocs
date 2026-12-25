@@ -1,7 +1,7 @@
 ---
 title: '创建 Midjourney v9 任务'
 openapi: 'zh/api-reference/specs/images-midjourney-v9.json POST /v1/images'
-description: '创建 Midjourney v9 异步图片任务。'
+description: '创建 Midjourney v9 异步图片任务（当前仅支持文生图与图生图）。'
 ---
 import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 
@@ -14,7 +14,6 @@ curl --request POST \
   --header 'Content-Type: application/json' \
   --data '{
     "model": "midjourney-v9",
-    "operation": "imagine",
     "prompt": "一盏青瓷台灯放在亚麻桌布上，清晨侧光，浅景深，静物摄影",
     "size": "3:4",
     "resolution": "2K",
@@ -25,7 +24,7 @@ curl --request POST \
   }'
 ```
 
-```bash 4K 成图
+```bash 4K 文生图
 curl --request POST \
   --url https://sigrunai.com/v1/images \
   --header 'Authorization: Bearer sk_xxx' \
@@ -39,7 +38,7 @@ curl --request POST \
   }'
 ```
 
-```bash 参考图编辑
+```bash 图生图（参考图）
 curl --request POST \
   --url https://sigrunai.com/v1/images \
   --header 'Authorization: Bearer sk_xxx' \
@@ -58,141 +57,10 @@ curl --request POST \
   }'
 ```
 
-```bash 混图（blend）
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "midjourney-v9",
-    "operation": "blend",
-    "prompt": "混合两张参考图的构图与色调",
-    "resolution": "2K",
-    "images": [
-      "https://example.com/a.jpg",
-      "https://example.com/b.jpg",
-      "https://example.com/c.jpg"
-    ]
-  }'
-```
-
-```bash 反推提示词（describe）
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "midjourney-v9",
-    "operation": "describe",
-    "prompt": "反推提示词",
-    "image": "https://example.com/photo.jpg",
-    "resolution": "1K"
-  }'
-```
-
-```bash 查询父任务结果
+```bash 查询任务结果
 curl --request GET \
   --url https://sigrunai.com/v1/images/img_xxxxxxxx \
   --header 'Authorization: Bearer sk_xxx'
-```
-
-```bash 放大第二张候选（upscale）
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "midjourney-v9",
-    "operation": "upscale",
-    "prompt": "放大第二张",
-    "task_id": "img_xxxxxxxx",
-    "index": 2,
-    "resolution": "2K"
-  }'
-```
-
-```bash 变体与重roll
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "midjourney-v9",
-    "operation": "variation",
-    "prompt": "对第三张做变体",
-    "task_id": "img_xxxxxxxx",
-    "index": 3
-  }'
-```
-
-```bash 变体与重roll
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "midjourney-v9",
-    "operation": "reroll",
-    "prompt": "重新生成候选",
-    "task_id": "img_xxxxxxxx"
-  }'
-```
-
-```bash 用按钮 custom_id 执行动作
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "midjourney-v9",
-    "operation": "high_variation",
-    "prompt": "高幅度变体",
-    "task_id": "img_xxxxxxxx",
-    "custom_id": "MJ::JOB::high_variation::1::xxx"
-  }'
-```
-
-```bash 用按钮 custom_id 执行动作
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "midjourney-v9",
-    "operation": "remix",
-    "prompt": "换成雨夜霓虹街景，保留人物姿势",
-    "task_id": "img_xxxxxxxx",
-    "custom_id": "MJ::JOB::remix::1::xxx",
-    "enable_remix": true
-  }'
-```
-
-```bash change / simple_change
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "midjourney-v9",
-    "operation": "change",
-    "prompt": "放大第一张",
-    "task_id": "img_xxxxxxxx",
-    "action": "UPSCALE",
-    "index": 1
-  }'
-```
-
-```bash change / simple_change
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "midjourney-v9",
-    "operation": "simple_change",
-    "prompt": "放大第一张",
-    "content": "mj_task_xxx U1"
-  }'
 ```
 
 </RequestExample>
@@ -218,7 +86,9 @@ curl --request POST \
 
 <ModelLimitsCard model="midjourney-v9" locale="zh" />
 
-普通生成完成后读取 `data.result.image_url`（首张）与 `data.result.image_urls`（全部候选）。后续动作还会返回 `data.result.buttons`；`describe` 读取 `data.result.descriptions`。
+> 当前 **Midjourney v9 仅支持文生图与图生图（参考图）**，暂不支持 `blend`、`describe`、`upscale`、`variation`、`reroll`、`remix`、`change`、`simple_change`、`zoom`、`pan`、`inpaint` 等后续动作。
+
+生成完成后读取 `data.result.image_url`（首张）与 `data.result.image_urls`（全部候选）。
 
 其他图片模型见：[GPT Image 2](/zh/api-reference/images/create)、[GPT Image 2.6](/zh/api-reference/images/gpt-image-2.6)、[Nano Banana](/zh/api-reference/images/nano-banana)、[Seedream 5.5](/zh/api-reference/images/seedream-5.5)、[Muse Image](/zh/api-reference/images/muse-image)。
 
@@ -226,43 +96,19 @@ curl --request POST \
 
 | `model` | 说明 | `resolution` | 计费键 |
 | --- | --- | --- | --- |
-| `midjourney-v9` | 文生 / 参考图 / 后续动作；`n` 固定 1 | `1K` / `2K` / `4K`（也可用 `1k` / `2k` / `4k`） | `midjourney-v9-1k` / `midjourney-v9-2k` / `midjourney-v9-4k` |
+| `midjourney-v9` | 文生图 / 图生图（参考图）；`n` 固定 1 | `1K` / `2K` / `4K`（也可用 `1k` / `2k` / `4k`） | `midjourney-v9-1k` / `midjourney-v9-2k` / `midjourney-v9-4k` |
 
 - `1K` / `2K`：通常返回最多 4 张候选图。
 - `4K`：自动放大，通常只返回 1 张成图；不要叠加 `hd`。
 
 ## 计费方式
 
-按分辨率对应的计费模型扣费（`per_task`，每次 1 次提交）。省略 `resolution` 时按 `1K` 计费；后续动作未传分辨率时按 `2K` 计费。也可直接传计费键作为 `model`。单价以 [模型目录](/zh/api-reference/common/model-catalog) 与创建响应中的 `cost` 为准。
+按分辨率对应的计费模型扣费（`per_task`，每次 1 次提交）。省略 `resolution` 时按 `1K` 计费。也可直接传计费键作为 `model`。单价以 [模型目录](/zh/api-reference/common/model-catalog) 与创建响应中的 `cost` 为准。
 
-## 说明
+## 注意事项
 
-### 通用字段
-
-### imagine 可选字段
-
-### 后续动作字段
-
-## 动作
-
-| `operation` | 说明 | 关键字段 |
-| --- | --- | --- |
-| `imagine` | 文生 / 参考图（默认） | `prompt`；可选 `images` |
-| `blend` | 混图 | `images` **2–5** 张 |
-| `describe` | 反推提示词 | `image` 或 `images[0]` |
-| `upscale` | 放大选中候选（通常返回 1 张） | 本平台父任务 `task_id` + `index` |
-| `variation` | 变体 | 本平台父任务 `task_id` + `index` |
-| `reroll` | 重新生成候选 | 本平台父任务 `task_id`；有 `custom_id` 时更稳 |
-| `change` | 基础动作 | `task_id` + `action`=`UPSCALE` / `VARIATION` / `REROLL`（放大/变体另需 `index`） |
-| `simple_change` | 简写命令 | `content`，如 `{mj_task_id} U1` / `V2` / `R` |
-| `high_variation` / `low_variation` | 高 / 低幅度变体 | `task_id` + `custom_id`（来自查询 `buttons`） |
-| `zoom` / `custom_zoom` / `pan` / `inpaint` / `action` | 扩展视野 / 平移 / 局部重绘 / 执行按钮 | `task_id` + `custom_id` |
-| `remix` | 改提示词重混 | `task_id` + `custom_id` + `prompt` |
-| `modal` | 确认自定义缩放或局部重绘 | `task_id` + `zoom_ratio` 或 `mask` |
-
-后续动作优先传本平台父任务 `task_id`（创建 imagine 返回的 `task_id`）。`simple_change` 可用查询结果中的 `result.mj_task_id`。依赖 `custom_id` 的动作需先读查询结果里的 `result.buttons`。
-
-当前不支持本地 multipart 上传或 `file_id`；参考图请使用公网 `http` / `https` URL。
+- 当前不支持本地 multipart 上传或 `file_id`；参考图请使用公网 `http` / `https` URL。
+- `images` 支持传入参考图 URL 数组（图生图），最多 5 张；单张参考图也可使用 `image`。
 
 ## 查询结果
 
@@ -272,16 +118,5 @@ curl --request POST \
 | --- | --- |
 | `result.image_url` | 首张图 |
 | `result.image_urls` | 全部候选 / 多图 |
-| `result.buttons` | 可继续操作的按钮（含 `custom_id`、`label`） |
-| `result.descriptions` | `describe` 返回的文字 |
-| `result.mj_task_id` | 后续动作可用的任务号；也可继续传本平台 `task_id` |
 
 请及时下载或转存生成的图片。
-
-## 示例
-
-生成完成后轮询，读取候选图与后续按钮：
-
-`describe` 完成后读 `result.descriptions`（字符串数组），不一定有 `image_urls`。
-
-`content` 也可写成 `{mj_task_id} U1` / `V2` / `R`：

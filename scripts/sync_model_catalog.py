@@ -910,15 +910,6 @@ def _build_tailored_request_schema(
                     else "Response format: url (default) or b64_json"
                 ),
             }
-            props["operation"] = {
-                "type": "string",
-                "description": (
-                    "Midjourney 动作名，默认 imagine（支持 blend / describe / upscale / variation / reroll / change / remix 等）"
-                    if zh
-                    else "Midjourney action, default imagine (blend / describe / upscale / variation / reroll / change / remix, etc.)"
-                ),
-                "example": "imagine",
-            }
             props["stylize"] = {"type": "integer", "description": "风格化强度" if zh else "Stylize value"}
             props["chaos"] = {"type": "integer", "description": "多样性参数" if zh else "Chaos value"}
             props["weird"] = {"type": "integer", "description": "奇异性参数" if zh else "Weirdness value"}
@@ -951,66 +942,6 @@ def _build_tailored_request_schema(
                     if zh
                     else 'Personalization config, e.g. {"profiles":["..."]}'
                 ),
-            }
-            props["task_id"] = {
-                "type": "string",
-                "description": (
-                    "后续动作父任务 ID（本平台 task_id 或 result.mj_task_id）"
-                    if zh
-                    else "Parent task ID for follow-up actions (platform task_id or result.mj_task_id)"
-                ),
-            }
-            props["index"] = {
-                "type": "integer",
-                "minimum": 1,
-                "maximum": 4,
-                "description": (
-                    "后续动作候选序号 1–4（upscale / variation / 部分 change）"
-                    if zh
-                    else "Candidate index 1–4 for upscale / variation / change"
-                ),
-            }
-            props["custom_id"] = {
-                "type": "string",
-                "description": (
-                    "来自查询结果 result.buttons[].custom_id"
-                    if zh
-                    else "Button custom_id from result.buttons[].custom_id"
-                ),
-            }
-            props["action"] = {
-                "type": "string",
-                "enum": ["UPSCALE", "VARIATION", "REROLL"],
-                "description": "change 专用动作" if zh else "Action for change operation",
-            }
-            props["content"] = {
-                "type": "string",
-                "description": (
-                    "simple_change 专用，如 {mj_task_id} U1"
-                    if zh
-                    else "For simple_change, e.g. {mj_task_id} U1"
-                ),
-            }
-            props["zoom_ratio"] = {
-                "type": "number",
-                "description": "modal 自定义缩放比例" if zh else "Custom zoom ratio for modal",
-            }
-            props["mask"] = {
-                "type": "string",
-                "description": (
-                    "modal 局部重绘蒙版（同尺寸 PNG Base64 / data URI）"
-                    if zh
-                    else "Inpainting mask for modal (PNG Base64 / data URI)"
-                ),
-            }
-            props["mask_url"] = {
-                "type": "string",
-                "format": "uri",
-                "description": "modal 局部重绘蒙版 URL" if zh else "Inpainting mask URL for modal",
-            }
-            props["enable_remix"] = {
-                "type": "boolean",
-                "description": "remix 时允许改提示词" if zh else "Allow prompt editing during remix",
             }
 
         fixed_n_one = is_gpt25 or is_gpt26 or is_seedream55 or is_muse_img or is_mj

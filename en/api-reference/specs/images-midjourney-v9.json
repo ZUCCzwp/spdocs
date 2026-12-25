@@ -248,7 +248,7 @@
           {
             "lang": "bash",
             "label": "curl",
-            "source": "curl --request POST \\\n  --url https://sigrunai.com/v1/images \\\n  --header 'Authorization: Bearer sk_xxx' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"model\": \"gpt-image-2\",\n    \"prompt\": \"Minimal product still life, white background, soft light\",\n    \"quality\": \"medium\",\n    \"n\": 1,\n    \"ratio\": \"1:1\"\n  }'"
+            "source": "curl --request POST \\\n  --url https://sigrunai.com/v1/images \\\n  --header 'Authorization: Bearer sk_xxx' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"model\": \"midjourney-v9\",\n    \"prompt\": \"Minimal product still life, white background, soft light\",\n    \"resolution\": \"1k\",\n    \"n\": 1,\n    \"ratio\": \"1:1\"\n  }'"
           }
         ]
       }
@@ -280,7 +280,7 @@
           },
           "prompt": {
             "type": "string",
-            "description": "Generation prompt (required for imagine and most actions, max 5000 chars)",
+            "description": "Generation prompt (required for text-to-image / image-to-image, max 5000 chars)",
             "example": "Minimal product still life, white background, soft light"
           },
           "resolution": {
@@ -327,7 +327,7 @@
           "image": {
             "type": "string",
             "format": "uri",
-            "description": "Single reference image URL (e.g. describe)"
+            "description": "Single reference image URL (image-to-image)"
           },
           "response_format": {
             "type": "string",
@@ -337,11 +337,6 @@
             ],
             "default": "url",
             "description": "Response format: url (default) or b64_json"
-          },
-          "operation": {
-            "type": "string",
-            "description": "Midjourney action, default imagine (blend / describe / upscale / variation / reroll / change / remix, etc.)",
-            "example": "imagine"
           },
           "stylize": {
             "type": "integer",
@@ -410,50 +405,6 @@
             "type": "object",
             "description": "Personalization config, e.g. {\"profiles\":[\"...\"]}"
           },
-          "task_id": {
-            "type": "string",
-            "description": "Parent task ID for follow-up actions (platform task_id or result.mj_task_id)"
-          },
-          "index": {
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 4,
-            "description": "Candidate index 1–4 for upscale / variation / change"
-          },
-          "custom_id": {
-            "type": "string",
-            "description": "Button custom_id from result.buttons[].custom_id"
-          },
-          "action": {
-            "type": "string",
-            "enum": [
-              "UPSCALE",
-              "VARIATION",
-              "REROLL"
-            ],
-            "description": "Action for change operation"
-          },
-          "content": {
-            "type": "string",
-            "description": "For simple_change, e.g. {mj_task_id} U1"
-          },
-          "zoom_ratio": {
-            "type": "number",
-            "description": "Custom zoom ratio for modal"
-          },
-          "mask": {
-            "type": "string",
-            "description": "Inpainting mask for modal (PNG Base64 / data URI)"
-          },
-          "mask_url": {
-            "type": "string",
-            "format": "uri",
-            "description": "Inpainting mask URL for modal"
-          },
-          "enable_remix": {
-            "type": "boolean",
-            "description": "Allow prompt editing during remix"
-          },
           "n": {
             "type": "integer",
             "minimum": 1,
@@ -483,32 +434,6 @@
           },
           "video_url": {
             "type": "string"
-          },
-          "buttons": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "custom_id": {
-                  "type": "string"
-                },
-                "label": {
-                  "type": "string"
-                }
-              }
-            },
-            "description": "Midjourney follow-up buttons"
-          },
-          "descriptions": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "Text from Midjourney describe"
-          },
-          "mj_task_id": {
-            "type": "string",
-            "description": "Midjourney task id for follow-up actions"
           }
         }
       },

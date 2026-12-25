@@ -248,7 +248,7 @@
           {
             "lang": "bash",
             "label": "curl",
-            "source": "curl --request POST \\\n  --url https://sigrunai.com/v1/images \\\n  --header 'Authorization: Bearer sk_xxx' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"model\": \"gpt-image-2\",\n    \"prompt\": \"极简产品静物，白色背景，柔光\",\n    \"quality\": \"medium\",\n    \"n\": 1,\n    \"ratio\": \"1:1\"\n  }'"
+            "source": "curl --request POST \\\n  --url https://sigrunai.com/v1/images \\\n  --header 'Authorization: Bearer sk_xxx' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"model\": \"midjourney-v9\",\n    \"prompt\": \"极简产品静物，白色背景，柔光\",\n    \"resolution\": \"1k\",\n    \"n\": 1,\n    \"ratio\": \"1:1\"\n  }'"
           }
         ]
       }
@@ -280,7 +280,7 @@
           },
           "prompt": {
             "type": "string",
-            "description": "生成提示词（imagine 等多数动作需要，最长 5000 字符）",
+            "description": "生成提示词（文生图 / 图生图必填，最长 5000 字符）",
             "example": "极简产品静物，白色背景，柔光"
           },
           "resolution": {
@@ -327,7 +327,7 @@
           "image": {
             "type": "string",
             "format": "uri",
-            "description": "单张参考图 URL（如 describe）"
+            "description": "单张参考图 URL（图生图）"
           },
           "response_format": {
             "type": "string",
@@ -337,11 +337,6 @@
             ],
             "default": "url",
             "description": "返回格式：url（默认）或 b64_json"
-          },
-          "operation": {
-            "type": "string",
-            "description": "Midjourney 动作名，默认 imagine（支持 blend / describe / upscale / variation / reroll / change / remix 等）",
-            "example": "imagine"
           },
           "stylize": {
             "type": "integer",
@@ -410,50 +405,6 @@
             "type": "object",
             "description": "个性化配置，如 {\"profiles\":[\"...\"]}"
           },
-          "task_id": {
-            "type": "string",
-            "description": "后续动作父任务 ID（本平台 task_id 或 result.mj_task_id）"
-          },
-          "index": {
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 4,
-            "description": "后续动作候选序号 1–4（upscale / variation / 部分 change）"
-          },
-          "custom_id": {
-            "type": "string",
-            "description": "来自查询结果 result.buttons[].custom_id"
-          },
-          "action": {
-            "type": "string",
-            "enum": [
-              "UPSCALE",
-              "VARIATION",
-              "REROLL"
-            ],
-            "description": "change 专用动作"
-          },
-          "content": {
-            "type": "string",
-            "description": "simple_change 专用，如 {mj_task_id} U1"
-          },
-          "zoom_ratio": {
-            "type": "number",
-            "description": "modal 自定义缩放比例"
-          },
-          "mask": {
-            "type": "string",
-            "description": "modal 局部重绘蒙版（同尺寸 PNG Base64 / data URI）"
-          },
-          "mask_url": {
-            "type": "string",
-            "format": "uri",
-            "description": "modal 局部重绘蒙版 URL"
-          },
-          "enable_remix": {
-            "type": "boolean",
-            "description": "remix 时允许改提示词"
-          },
           "n": {
             "type": "integer",
             "minimum": 1,
@@ -483,32 +434,6 @@
           },
           "video_url": {
             "type": "string"
-          },
-          "buttons": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "custom_id": {
-                  "type": "string"
-                },
-                "label": {
-                  "type": "string"
-                }
-              }
-            },
-            "description": "Midjourney 后续动作按钮"
-          },
-          "descriptions": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "Midjourney describe 返回的文字"
-          },
-          "mj_task_id": {
-            "type": "string",
-            "description": "Midjourney 后续动作可用的任务号"
           }
         }
       },
