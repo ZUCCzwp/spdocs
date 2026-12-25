@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 
-export const CATALOG_UPDATED_AT = "2026-12-24 17:01 UTC";
+export const CATALOG_UPDATED_AT = "2026-12-25 05:03 UTC";
 export const CATALOG_MODELS = [
   {
     "id": "muse-video",
@@ -536,10 +536,10 @@ export const CATALOG_MODELS = [
     ],
     "durationText": "4–15s",
     "refImages": 9,
-    "refVideos": 9,
+    "refVideos": 0,
     "refAudios": 9,
     "supportsFrames": false,
-    "remark": "按秒；480p/768p；文生或图视频音频参考合计不超过 9；时长 4–15 秒"
+    "remark": "按秒；文生或图音频参考合计不超过 9"
   },
   {
     "id": "gpt-image-2.6-sunburst",

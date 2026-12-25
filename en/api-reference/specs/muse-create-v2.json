@@ -251,7 +251,7 @@
             "source": "curl --request POST \\\n  --url https://sigrunai.com/v1/videos \\\n  --header 'Authorization: Bearer sk_xxx' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"model\": \"seedance2.5\",\n    \"prompt\": \"A cat walking in sunlight\",\n    \"duration\": 5,\n    \"aspect_ratio\": \"16:9\",\n    \"resolution\": \"720p\"\n  }'"
           }
         ],
-        "description": "Shows only fields and live limits supported by `muse-video-v2` (synced from `/v1/model/catalog` at 2026-12-24 17:01 UTC)."
+        "description": "Shows only fields and live limits supported by `muse-video-v2` (synced from `/v1/model/catalog` at 2026-12-25 05:03 UTC)."
       }
     }
   },
