@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 
-export const CATALOG_UPDATED_AT = "2026-12-26 08:39 UTC";
+export const CATALOG_UPDATED_AT = "2026-12-26 16:01 UTC";
 export const CATALOG_MODELS = [
   {
     "id": "muse-video",
@@ -184,7 +184,7 @@ export const CATALOG_MODELS = [
     "kind": "video",
     "docPath": "api-reference/seedance/26/create-flash-ac",
     "priceMode": "per_task",
-    "price": "14 积分/次",
+    "price": "14–25 积分/次",
     "resolutions": [
       "480p"
     ],
@@ -197,10 +197,10 @@ export const CATALOG_MODELS = [
     ],
     "durationText": "4–30s",
     "refImages": 10,
-    "refVideos": 5,
+    "refVideos": 10,
     "refAudios": 5,
     "supportsFrames": false,
-    "remark": "按次；480p, 10图5视5音频，支持4-30秒，原生过人脸，参考视频不加收费用，按次计费。"
+    "remark": "按次；480p, 10图5视5音频，支持4-30秒，原生过人脸，支持参考视频，参考视频需要单独计费。"
   },
   {
     "id": "seedance2.6",

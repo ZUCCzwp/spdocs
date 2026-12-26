@@ -251,7 +251,7 @@
             "source": "curl --request POST \\\n  --url https://sigrunai.com/v1/videos \\\n  --header 'Authorization: Bearer sk_xxx' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"model\": \"seedance2.5\",\n    \"prompt\": \"A cat walking in sunlight\",\n    \"duration\": 5,\n    \"aspect_ratio\": \"16:9\",\n    \"resolution\": \"720p\"\n  }'"
           }
         ],
-        "description": "Shows only fields and live limits supported by `seedance2.6-flash-ac` (synced from `/v1/model/catalog` at 2026-12-26 08:39 UTC)."
+        "description": "Shows only fields and live limits supported by `seedance2.6-flash-ac` (synced from `/v1/model/catalog` at 2026-12-26 16:01 UTC)."
       }
     }
   },
@@ -277,7 +277,7 @@
             "enum": [
               "seedance2.6-flash-ac"
             ],
-            "description": "Model ID. Live unit price: `seedance2.6-flash-ac`: 14 credits/task",
+            "description": "Model ID. Live unit price: `seedance2.6-flash-ac`: 14–25 credits/task",
             "example": "seedance2.6-flash-ac"
           },
           "prompt": {
@@ -327,8 +327,8 @@
               "type": "string",
               "format": "uri"
             },
-            "maxItems": 5,
-            "description": "Reference video URLs, max 5"
+            "maxItems": 10,
+            "description": "Reference video URLs, max 10"
           },
           "audios": {
             "type": "array",
