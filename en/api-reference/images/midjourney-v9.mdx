@@ -7,7 +7,7 @@ import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 
 <RequestExample>
 
-```bash Text-to-image (2K, with style controls)
+```bash Text-to-image (2K)
 curl --request POST \
   --url https://sigrunai.com/v1/images \
   --header 'Authorization: Bearer sk_xxx' \
@@ -16,11 +16,7 @@ curl --request POST \
     "model": "midjourney-v9",
     "prompt": "A celadon lamp on a linen tablecloth, soft morning side light, shallow depth of field, still-life photography",
     "size": "3:4",
-    "resolution": "2K",
-    "stylize": 150,
-    "chaos": 10,
-    "seed": 42,
-    "no": "text, watermark, border"
+    "resolution": "2K"
   }'
 ```
 
@@ -37,9 +33,7 @@ curl --request POST \
     "images": [
       "https://example.com/product.jpg",
       "https://example.com/style-ref.jpg"
-    ],
-    "iw": 1.5,
-    "sw": 80
+    ]
   }'
 ```
 
@@ -104,24 +98,13 @@ Billing is by resolution (`per_task`, one submit per request). If you omit `reso
 | `ratio` / `size` | string | no | Aspect: `auto`, `1:1`, `3:2`, `2:3`, `4:3`, `3:4`, `5:4`, `4:5`, `16:9`, `9:16`, `21:9`. `aspect_ratio` is also accepted |
 | `images` | string[] | no | Public reference URLs for image-to-image, max **5**. Object arrays `[{"image_url":"..."}]` are also accepted |
 | `image` | string | no | Single reference image URL for image-to-image |
-| `response_format` | string | no | `url` (default) or `b64_json` |
 | `smart_queue` | bool | no | Default `false`. See [Smart queue](/en/api-reference/common/smart-queue) |
-
-### Optional style fields
-
-| Field | Type | Description |
-| --- | --- | --- |
-| `raw` / `hd` / `tile` | bool | Raw style / HD / seamless tile |
-| `stylize` / `chaos` / `weird` / `seed` / `stop` | number | Style and randomness controls |
-| `no` / `negative_prompt` | string | Elements to exclude |
-| `iw` | number | Reference image weight |
-| `sref` / `sw` | string / int | Style reference and weight |
-| `dref` / `dw` | string[] / number | Depth reference and weight |
-| `personalize` | object | Personalization, for example `{"profiles":["..."]}` |
 
 ## Notes
 
 - Local multipart upload and `file_id` are not supported. Use public `http` / `https` URLs for reference images.
+- Style/advanced parameters (`stylize`, `chaos`, `weird`, `stop`, `seed`, `raw`, `hd`, `tile`, `no`, `negative_prompt`, `iw`, `sref`, `sw`, `dref`, `dw`, `personalize`) and `response_format` are currently not supported and are ignored.
+- You do not need to include `--v 9` in `prompt` (it is stripped automatically to avoid upstream duplicate-flag errors).
 
 ## Query result
 

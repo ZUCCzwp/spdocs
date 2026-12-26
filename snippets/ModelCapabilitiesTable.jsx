@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 
-export const CATALOG_UPDATED_AT = "2026-12-25 05:03 UTC";
+export const CATALOG_UPDATED_AT = "2026-12-25 22:28 UTC";
 export const CATALOG_MODELS = [
   {
     "id": "muse-video",
@@ -70,12 +70,12 @@ export const CATALOG_MODELS = [
       "9:16",
       "1:1"
     ],
-    "durationText": "5–60s (12 档)",
+    "durationText": "3–60s (31 档)",
     "refImages": 20,
     "refVideos": 5,
     "refAudios": 5,
     "supportsFrames": true,
-    "remark": "按秒；720p / 1080p；时长支持 5/6/7/8/9/10/15/20/30/40/50/60 秒（默认 10s）；文生 / 图≤20 视频≤5 音频≤5 / 首尾帧（互斥）"
+    "remark": "按秒；720p / 1080p；时长支持3-30,40,50,60秒（默认 10s）；文生 / 图≤20 视频≤5 音频≤5 / 首尾帧（互斥）"
   },
   {
     "id": "gpt-image-2-sync",
@@ -159,7 +159,7 @@ export const CATALOG_MODELS = [
     "kind": "video",
     "docPath": "api-reference/seedance/26/create-ac",
     "priceMode": "per_task",
-    "price": "45 积分/次",
+    "price": "43 积分/次",
     "resolutions": [
       "720p"
     ],
@@ -539,7 +539,7 @@ export const CATALOG_MODELS = [
     "refVideos": 0,
     "refAudios": 9,
     "supportsFrames": false,
-    "remark": "按秒；文生或图音频参考合计不超过 9"
+    "remark": "按秒；文生或图音频参考合计不超过 9；暂不支持参考视频；"
   },
   {
     "id": "gpt-image-2.6-sunburst",
@@ -846,31 +846,6 @@ export const CATALOG_MODELS = [
     "remark": "按次；每次 1 张；文生 / 参考图最多 10 张；比例可省略"
   },
   {
-    "id": "magi-2",
-    "name": "Magi 2",
-    "kind": "video",
-    "docPath": "api-reference/magi-2/create",
-    "priceMode": "per_second",
-    "price": "1.5 积分/s",
-    "resolutions": [
-      "1080p"
-    ],
-    "ratios": [
-      "21:9",
-      "16:9",
-      "4:3",
-      "1:1",
-      "3:4",
-      "9:16"
-    ],
-    "durationText": "4–30s",
-    "refImages": 10,
-    "refVideos": 5,
-    "refAudios": 5,
-    "supportsFrames": false,
-    "remark": ""
-  },
-  {
     "id": "pixverse-v7",
     "name": "PixVerse V7",
     "kind": "video",
@@ -903,7 +878,7 @@ export const CATALOG_MODELS = [
     "kind": "image",
     "docPath": "api-reference/images/midjourney-v9",
     "priceMode": "per_task",
-    "price": "3–4 积分/次",
+    "price": "4–7 积分/次",
     "resolutions": [
       "1k",
       "2k"
@@ -955,6 +930,31 @@ export const CATALOG_MODELS = [
     "remark": ""
   },
   {
+    "id": "magi-2",
+    "name": "MAGI-2",
+    "kind": "video",
+    "docPath": "api-reference/magi-2/create",
+    "priceMode": "per_second",
+    "price": "1.5 积分/s",
+    "resolutions": [
+      "1080p"
+    ],
+    "ratios": [
+      "16:9",
+      "9:16",
+      "4:3",
+      "3:4",
+      "1:1",
+      "21:9"
+    ],
+    "durationText": "4–30s",
+    "refImages": 10,
+    "refVideos": 5,
+    "refAudios": 5,
+    "supportsFrames": false,
+    "remark": ""
+  },
+  {
     "id": "video-recast",
     "name": "Video Recast",
     "kind": "video",
@@ -973,6 +973,31 @@ export const CATALOG_MODELS = [
     "refAudios": 0,
     "supportsFrames": false,
     "remark": "原片复刻（标准版）；按原片实际秒数计费（预扣30s多退少补）；480p/720p/1080p；恰好1段原片视频(4–30s)+1–30张参考图；支持 object_swap / motion_transfer / creative_recast"
+  },
+  {
+    "id": "magi-2-ac",
+    "name": "MAGI-2 按次",
+    "kind": "video",
+    "docPath": "api-reference/common/model-catalog",
+    "priceMode": "per_task",
+    "price": "22 积分/次",
+    "resolutions": [
+      "1080p"
+    ],
+    "ratios": [
+      "16:9",
+      "9:16",
+      "4:3",
+      "3:4",
+      "1:1",
+      "21:9"
+    ],
+    "durationText": "4–28s",
+    "refImages": 10,
+    "refVideos": 5,
+    "refAudios": 5,
+    "supportsFrames": false,
+    "remark": ""
   }
 ];
 

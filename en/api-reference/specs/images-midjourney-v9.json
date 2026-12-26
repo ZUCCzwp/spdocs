@@ -20,7 +20,7 @@
     "/v1/images": {
       "post": {
         "summary": "Create midjourney-v9 image task",
-        "description": "Shows only fields and live limits supported by `midjourney-v9` (synced from `/v1/model/catalog` at 2026-12-25 05:03 UTC).",
+        "description": "Shows only fields and live limits supported by `midjourney-v9` (synced from `/v1/model/catalog` at 2026-12-25 22:28 UTC).",
         "operationId": "createImage",
         "tags": [
           "Images"
@@ -248,7 +248,7 @@
           {
             "lang": "bash",
             "label": "curl",
-            "source": "curl --request POST \\\n  --url https://sigrunai.com/v1/images \\\n  --header 'Authorization: Bearer sk_xxx' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"model\": \"midjourney-v9\",\n    \"prompt\": \"Minimal product still life, white background, soft light\",\n    \"resolution\": \"1k\",\n    \"n\": 1,\n    \"ratio\": \"1:1\"\n  }'"
+            "source": "curl --request POST \\\n  --url https://sigrunai.com/v1/images \\\n  --header 'Authorization: Bearer sk_xxx' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"model\": \"gpt-image-2\",\n    \"prompt\": \"Minimal product still life, white background, soft light\",\n    \"quality\": \"medium\",\n    \"n\": 1,\n    \"ratio\": \"1:1\"\n  }'"
           }
         ]
       }
@@ -275,12 +275,12 @@
             "enum": [
               "midjourney-v9"
             ],
-            "description": "Model ID. Live unit price: `midjourney-v9`: 3–4 credits/task",
+            "description": "Model ID. Live unit price: `midjourney-v9`: 4–7 credits/task",
             "example": "midjourney-v9"
           },
           "prompt": {
             "type": "string",
-            "description": "Generation prompt (required for text-to-image / image-to-image, max 5000 chars)",
+            "description": "Generation prompt (required for imagine and most actions, max 5000 chars)",
             "example": "Minimal product still life, white background, soft light"
           },
           "resolution": {
@@ -326,83 +326,7 @@
           "image": {
             "type": "string",
             "format": "uri",
-            "description": "Single reference image URL (image-to-image)"
-          },
-          "response_format": {
-            "type": "string",
-            "enum": [
-              "url",
-              "b64_json"
-            ],
-            "default": "url",
-            "description": "Response format: url (default) or b64_json"
-          },
-          "stylize": {
-            "type": "integer",
-            "description": "Stylize value"
-          },
-          "chaos": {
-            "type": "integer",
-            "description": "Chaos value"
-          },
-          "weird": {
-            "type": "integer",
-            "description": "Weirdness value"
-          },
-          "stop": {
-            "type": "integer",
-            "description": "Stop percentage"
-          },
-          "seed": {
-            "type": "integer",
-            "description": "Random seed"
-          },
-          "raw": {
-            "type": "boolean",
-            "description": "Raw mode flag"
-          },
-          "hd": {
-            "type": "boolean",
-            "description": "HD flag"
-          },
-          "tile": {
-            "type": "boolean",
-            "description": "Tile pattern flag"
-          },
-          "no": {
-            "type": "string",
-            "description": "Negative terms"
-          },
-          "negative_prompt": {
-            "type": "string",
-            "description": "Negative terms (alias of no)"
-          },
-          "iw": {
-            "type": "number",
-            "description": "Image weight"
-          },
-          "sref": {
-            "type": "string",
-            "description": "Style reference"
-          },
-          "sw": {
-            "type": "integer",
-            "description": "Style weight"
-          },
-          "dref": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "Depth reference list"
-          },
-          "dw": {
-            "type": "number",
-            "description": "Depth weight"
-          },
-          "personalize": {
-            "type": "object",
-            "description": "Personalization config, e.g. {\"profiles\":[\"...\"]}"
+            "description": "Single reference image URL"
           },
           "n": {
             "type": "integer",
@@ -433,6 +357,32 @@
           },
           "video_url": {
             "type": "string"
+          },
+          "buttons": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "custom_id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Midjourney follow-up buttons"
+          },
+          "descriptions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Text from Midjourney describe"
+          },
+          "mj_task_id": {
+            "type": "string",
+            "description": "Midjourney task id for follow-up actions"
           }
         }
       },

@@ -7,7 +7,7 @@ import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 
 <RequestExample>
 
-```bash 文生图（2K，带风格参数）
+```bash 文生图（2K）
 curl --request POST \
   --url https://sigrunai.com/v1/images \
   --header 'Authorization: Bearer sk_xxx' \
@@ -16,11 +16,7 @@ curl --request POST \
     "model": "midjourney-v9",
     "prompt": "一盏青瓷台灯放在亚麻桌布上，清晨侧光，浅景深，静物摄影",
     "size": "3:4",
-    "resolution": "2K",
-    "stylize": 150,
-    "chaos": 10,
-    "seed": 42,
-    "no": "文字, 水印, 边框"
+    "resolution": "2K"
   }'
 ```
 
@@ -37,9 +33,7 @@ curl --request POST \
     "images": [
       "https://example.com/product.jpg",
       "https://example.com/style-ref.jpg"
-    ],
-    "iw": 1.5,
-    "sw": 80
+    ]
   }'
 ```
 
@@ -95,6 +89,8 @@ curl --request GET \
 
 - 当前不支持本地 multipart 上传或 `file_id`；参考图请使用公网 `http` / `https` URL。
 - `images` 支持传入参考图 URL 数组（图生图），最多 5 张；单张参考图也可使用 `image`。
+- 当前线路不支持 `stylize`、`chaos`、`weird`、`stop`、`seed`、`raw`、`hd`、`tile`、`no`、`negative_prompt`、`iw`、`sref`、`sw`、`dref`、`dw`、`personalize` 及 `response_format` 参数（会被忽略）。
+- 提示词中无需附加 `--v 9`（系统会自动移除，避免与上游冲突）。
 
 ## 查询结果
 

@@ -20,7 +20,7 @@
     "/v1/images": {
       "post": {
         "summary": "创建 midjourney-v9 图片任务",
-        "description": "仅展示 `midjourney-v9` 实际支持的请求参数与线上限制（同步自 `/v1/model/catalog`，时间：2026-12-25 05:03 UTC）。",
+        "description": "仅展示 `midjourney-v9` 实际支持的请求参数与线上限制（同步自 `/v1/model/catalog`，时间：2026-12-25 22:28 UTC）。",
         "operationId": "createImage",
         "tags": [
           "Images"
@@ -248,7 +248,7 @@
           {
             "lang": "bash",
             "label": "curl",
-            "source": "curl --request POST \\\n  --url https://sigrunai.com/v1/images \\\n  --header 'Authorization: Bearer sk_xxx' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"model\": \"midjourney-v9\",\n    \"prompt\": \"极简产品静物，白色背景，柔光\",\n    \"resolution\": \"1k\",\n    \"n\": 1,\n    \"ratio\": \"1:1\"\n  }'"
+            "source": "curl --request POST \\\n  --url https://sigrunai.com/v1/images \\\n  --header 'Authorization: Bearer sk_xxx' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"model\": \"gpt-image-2\",\n    \"prompt\": \"极简产品静物，白色背景，柔光\",\n    \"quality\": \"medium\",\n    \"n\": 1,\n    \"ratio\": \"1:1\"\n  }'"
           }
         ]
       }
@@ -275,12 +275,12 @@
             "enum": [
               "midjourney-v9"
             ],
-            "description": "模型 ID。参考单价：`midjourney-v9`: 3–4 积分/次",
+            "description": "模型 ID。参考单价：`midjourney-v9`: 4–7 积分/次",
             "example": "midjourney-v9"
           },
           "prompt": {
             "type": "string",
-            "description": "生成提示词（文生图 / 图生图必填，最长 5000 字符）",
+            "description": "生成提示词（imagine 等多数动作需要，最长 5000 字符）",
             "example": "极简产品静物，白色背景，柔光"
           },
           "resolution": {
@@ -326,83 +326,7 @@
           "image": {
             "type": "string",
             "format": "uri",
-            "description": "单张参考图 URL（图生图）"
-          },
-          "response_format": {
-            "type": "string",
-            "enum": [
-              "url",
-              "b64_json"
-            ],
-            "default": "url",
-            "description": "返回格式：url（默认）或 b64_json"
-          },
-          "stylize": {
-            "type": "integer",
-            "description": "风格化强度"
-          },
-          "chaos": {
-            "type": "integer",
-            "description": "多样性参数"
-          },
-          "weird": {
-            "type": "integer",
-            "description": "奇异性参数"
-          },
-          "stop": {
-            "type": "integer",
-            "description": "提前停止百分比"
-          },
-          "seed": {
-            "type": "integer",
-            "description": "随机种子"
-          },
-          "raw": {
-            "type": "boolean",
-            "description": "raw 风格开关"
-          },
-          "hd": {
-            "type": "boolean",
-            "description": "高清开关"
-          },
-          "tile": {
-            "type": "boolean",
-            "description": "无缝纹样开关"
-          },
-          "no": {
-            "type": "string",
-            "description": "排除元素"
-          },
-          "negative_prompt": {
-            "type": "string",
-            "description": "排除元素（no 别名）"
-          },
-          "iw": {
-            "type": "number",
-            "description": "参考图权重"
-          },
-          "sref": {
-            "type": "string",
-            "description": "风格参考"
-          },
-          "sw": {
-            "type": "integer",
-            "description": "风格参考权重"
-          },
-          "dref": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "description": "深度参考数组"
-          },
-          "dw": {
-            "type": "number",
-            "description": "深度参考权重"
-          },
-          "personalize": {
-            "type": "object",
-            "description": "个性化配置，如 {\"profiles\":[\"...\"]}"
+            "description": "单张参考图 URL"
           },
           "n": {
             "type": "integer",
@@ -433,6 +357,32 @@
           },
           "video_url": {
             "type": "string"
+          },
+          "buttons": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "custom_id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Midjourney 后续动作按钮"
+          },
+          "descriptions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Midjourney describe 返回的文字"
+          },
+          "mj_task_id": {
+            "type": "string",
+            "description": "Midjourney 后续动作可用的任务号"
           }
         }
       },
