@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 
-export const CATALOG_UPDATED_AT = "2026-12-26 16:01 UTC";
+export const CATALOG_UPDATED_AT = "2026-12-26 20:38 UTC";
 export const CATALOG_MODELS = [
   {
     "id": "muse-video",
@@ -340,7 +340,7 @@ export const CATALOG_MODELS = [
     "kind": "video",
     "docPath": "api-reference/seedance/25/create-720p-ac",
     "priceMode": "per_task",
-    "price": "37 积分/次",
+    "price": "33–37 积分/次",
     "resolutions": [
       "720p"
     ],
@@ -1022,6 +1022,22 @@ export const CATALOG_MODELS = [
     "refAudios": 5,
     "supportsFrames": false,
     "remark": ""
+  },
+  {
+    "id": "seed-audio-1.5",
+    "name": "Seed Audio 1.5",
+    "kind": "video",
+    "docPath": "api-reference/common/model-catalog",
+    "priceMode": "per_second",
+    "price": "0.1–0.6 积分/s",
+    "resolutions": [],
+    "ratios": [],
+    "durationText": "—",
+    "refImages": 1,
+    "refVideos": 1,
+    "refAudios": 6,
+    "supportsFrames": false,
+    "remark": "按秒计费；支持 text-reading（文本朗读，必填 voice_id，<=300 字）与 omni-dubbing（全能配音，<=10000 字，图<=1 与 音<=6/视频<=1 互斥）"
   }
 ];
 
