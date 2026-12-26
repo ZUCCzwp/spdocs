@@ -287,10 +287,9 @@
             "type": "string",
             "enum": [
               "1k",
-              "2k",
-              "4k"
+              "2k"
             ],
-            "description": "分辨率，支持 1k / 2k / 4k",
+            "description": "分辨率，支持 1k / 2k（不支持 4k）",
             "example": "1k"
           },
           "ratio": {
@@ -364,7 +363,7 @@
           },
           "hd": {
             "type": "boolean",
-            "description": "高清开关（勿与 4K 同用）"
+            "description": "高清开关"
           },
           "tile": {
             "type": "boolean",

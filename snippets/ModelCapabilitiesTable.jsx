@@ -906,8 +906,7 @@ export const CATALOG_MODELS = [
     "price": "3–4 积分/次",
     "resolutions": [
       "1k",
-      "2k",
-      "4k"
+      "2k"
     ],
     "ratios": [
       "auto",
@@ -927,7 +926,7 @@ export const CATALOG_MODELS = [
     "refVideos": 0,
     "refAudios": 0,
     "supportsFrames": false,
-    "remark": "支持 1K/2K/4K；参考图≤5；文生 / 混图 / 反推 / 放大 / 变体等后续动作；按次计费"
+    "remark": "支持 1K/2K（不支持 4K）；参考图≤5；按次计费"
   },
   {
     "id": "kling-4.5",

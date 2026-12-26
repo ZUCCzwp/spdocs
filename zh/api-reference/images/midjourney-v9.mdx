@@ -24,20 +24,6 @@ curl --request POST \
   }'
 ```
 
-```bash 4K 文生图
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "midjourney-v9",
-    "prompt": "极简建筑外立面，清晨斜射光与玻璃幕墙倒影，超清细节",
-    "ratio": "16:9",
-    "resolution": "4K",
-    "raw": true
-  }'
-```
-
 ```bash 图生图（参考图）
 curl --request POST \
   --url https://sigrunai.com/v1/images \
@@ -96,10 +82,10 @@ curl --request GET \
 
 | `model` | 说明 | `resolution` | 计费键 |
 | --- | --- | --- | --- |
-| `midjourney-v9` | 文生图 / 图生图（参考图）；`n` 固定 1 | `1K` / `2K` / `4K`（也可用 `1k` / `2k` / `4k`） | `midjourney-v9-1k` / `midjourney-v9-2k` / `midjourney-v9-4k` |
+| `midjourney-v9` | 文生图 / 图生图（参考图）；`n` 固定 1 | `1K` / `2K`（也可用 `1k` / `2k`，不支持 `4K`） | `midjourney-v9-1k` / `midjourney-v9-2k` |
 
 - `1K` / `2K`：通常返回最多 4 张候选图。
-- `4K`：自动放大，通常只返回 1 张成图；不要叠加 `hd`。
+- 暂不支持 `4K`。
 
 ## 计费方式
 

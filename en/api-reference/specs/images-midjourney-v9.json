@@ -287,10 +287,9 @@
             "type": "string",
             "enum": [
               "1k",
-              "2k",
-              "4k"
+              "2k"
             ],
-            "description": "Resolution (1k / 2k / 4k)",
+            "description": "Resolution (1k / 2k; 4k not supported)",
             "example": "1k"
           },
           "ratio": {
@@ -364,7 +363,7 @@
           },
           "hd": {
             "type": "boolean",
-            "description": "HD flag (do not combine with 4K)"
+            "description": "HD flag"
           },
           "tile": {
             "type": "boolean",

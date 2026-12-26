@@ -24,20 +24,6 @@ curl --request POST \
   }'
 ```
 
-```bash 4K text-to-image
-curl --request POST \
-  --url https://sigrunai.com/v1/images \
-  --header 'Authorization: Bearer sk_xxx' \
-  --header 'Content-Type: application/json' \
-  --data '{
-    "model": "midjourney-v9",
-    "prompt": "Minimal building facade, morning side light and glass reflections, ultra-sharp detail",
-    "ratio": "16:9",
-    "resolution": "4K",
-    "raw": true
-  }'
-```
-
 ```bash Image-to-image (reference images)
 curl --request POST \
   --url https://sigrunai.com/v1/images \
@@ -96,10 +82,10 @@ Other image models: [GPT Image 2](/en/api-reference/images/create), [GPT Image 2
 
 | `model` | Notes | `resolution` | Billing keys |
 | --- | --- | --- | --- |
-| `midjourney-v9` | Text-to-image / image-to-image (reference images); `n` is always 1 | `1K` / `2K` / `4K` (also `1k` / `2k` / `4k`) | `midjourney-v9-1k` / `midjourney-v9-2k` / `midjourney-v9-4k` |
+| `midjourney-v9` | Text-to-image / image-to-image (reference images); `n` is always 1 | `1K` / `2K` (also `1k` / `2k`; `4K` is not supported) | `midjourney-v9-1k` / `midjourney-v9-2k` |
 
 - `1K` / `2K`: usually up to 4 candidate images.
-- `4K`: auto-upscales and usually returns one final image; do not combine with `hd`.
+- `4K` is currently not supported.
 
 ## Billing
 
@@ -111,10 +97,10 @@ Billing is by resolution (`per_task`, one submit per request). If you omit `reso
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
-| `model` | string | yes | `midjourney-v9`, or `midjourney-v9-1k` / `midjourney-v9-2k` / `midjourney-v9-4k` |
+| `model` | string | yes | `midjourney-v9`, or `midjourney-v9-1k` / `midjourney-v9-2k` |
 | `prompt` | string | yes | Generation prompt for text-to-image / image-to-image; up to **5000** characters |
 | `n` | int | no | Always **1** |
-| `resolution` | string | no | `1K` / `2K` / `4K`; selects the billing key |
+| `resolution` | string | no | `1K` / `2K` (`4K` not supported); selects the billing key |
 | `ratio` / `size` | string | no | Aspect: `auto`, `1:1`, `3:2`, `2:3`, `4:3`, `3:4`, `5:4`, `4:5`, `16:9`, `9:16`, `21:9`. `aspect_ratio` is also accepted |
 | `images` | string[] | no | Public reference URLs for image-to-image, max **5**. Object arrays `[{"image_url":"..."}]` are also accepted |
 | `image` | string | no | Single reference image URL for image-to-image |
@@ -125,7 +111,7 @@ Billing is by resolution (`per_task`, one submit per request). If you omit `reso
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `raw` / `hd` / `tile` | bool | Raw style / HD (do not use with `4K`) / seamless tile |
+| `raw` / `hd` / `tile` | bool | Raw style / HD / seamless tile |
 | `stylize` / `chaos` / `weird` / `seed` / `stop` | number | Style and randomness controls |
 | `no` / `negative_prompt` | string | Elements to exclude |
 | `iw` | number | Reference image weight |
