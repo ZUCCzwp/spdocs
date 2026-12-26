@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 
-export const CATALOG_UPDATED_AT = "2026-12-25 22:28 UTC";
+export const CATALOG_UPDATED_AT = "2026-12-26 08:39 UTC";
 export const CATALOG_MODELS = [
   {
     "id": "muse-video",
@@ -254,6 +254,30 @@ export const CATALOG_MODELS = [
     "refAudios": 5,
     "supportsFrames": true,
     "remark": "按输出秒计费；720p/1080p；时长 4–30s（带参考视频/edit 可传 -1）；图≤10 视频≤5 音频≤5（总数≤20）；支持首尾帧、reference、edit、extend"
+  },
+  {
+    "id": "seedance2.0-ac",
+    "name": "Seedance 2.0按次",
+    "kind": "video",
+    "docPath": "api-reference/common/model-catalog",
+    "priceMode": "per_task",
+    "price": "25 积分/次",
+    "resolutions": [
+      "720p"
+    ],
+    "ratios": [
+      "16:9",
+      "9:16",
+      "1:1",
+      "4:3",
+      "3:4"
+    ],
+    "durationText": "4–15s",
+    "refImages": 9,
+    "refVideos": 3,
+    "refAudios": 3,
+    "supportsFrames": false,
+    "remark": ""
   },
   {
     "id": "gpt-image-2.5",
@@ -878,7 +902,7 @@ export const CATALOG_MODELS = [
     "kind": "image",
     "docPath": "api-reference/images/midjourney-v9",
     "priceMode": "per_task",
-    "price": "4–7 积分/次",
+    "price": "7–11.5 积分/次",
     "resolutions": [
       "1k",
       "2k"
@@ -901,7 +925,7 @@ export const CATALOG_MODELS = [
     "refVideos": 0,
     "refAudios": 0,
     "supportsFrames": false,
-    "remark": "支持 1K/2K（不支持 4K）；参考图≤5；按次计费"
+    "remark": "支持 1K/2K；参考图≤5；文生 / 混图 / 反推 / 放大 / 变体等后续动作；按次计费"
   },
   {
     "id": "kling-4.5",

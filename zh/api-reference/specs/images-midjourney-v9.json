@@ -20,7 +20,7 @@
     "/v1/images": {
       "post": {
         "summary": "创建 midjourney-v9 图片任务",
-        "description": "仅展示 `midjourney-v9` 实际支持的请求参数与线上限制（同步自 `/v1/model/catalog`，时间：2026-12-25 22:28 UTC）。",
+        "description": "仅展示 `midjourney-v9` 实际支持的请求参数与线上限制（同步自 `/v1/model/catalog`，时间：2026-12-26 08:39 UTC）。",
         "operationId": "createImage",
         "tags": [
           "Images"
@@ -275,7 +275,7 @@
             "enum": [
               "midjourney-v9"
             ],
-            "description": "模型 ID。参考单价：`midjourney-v9`: 4–7 积分/次",
+            "description": "模型 ID。参考单价：`midjourney-v9`: 7–11.5 积分/次",
             "example": "midjourney-v9"
           },
           "prompt": {
@@ -289,7 +289,7 @@
               "1k",
               "2k"
             ],
-            "description": "分辨率，支持 1k / 2k（不支持 4k）",
+            "description": "分辨率，支持 1k / 2k",
             "example": "1k"
           },
           "ratio": {
@@ -326,7 +326,83 @@
           "image": {
             "type": "string",
             "format": "uri",
-            "description": "单张参考图 URL"
+            "description": "单张参考图 URL（如 describe）"
+          },
+          "response_format": {
+            "type": "string",
+            "enum": [
+              "url",
+              "b64_json"
+            ],
+            "default": "url",
+            "description": "返回格式：url（默认）或 b64_json"
+          },
+          "stylize": {
+            "type": "integer",
+            "description": "风格化强度"
+          },
+          "chaos": {
+            "type": "integer",
+            "description": "多样性参数"
+          },
+          "weird": {
+            "type": "integer",
+            "description": "奇异性参数"
+          },
+          "stop": {
+            "type": "integer",
+            "description": "提前停止百分比"
+          },
+          "seed": {
+            "type": "integer",
+            "description": "随机种子"
+          },
+          "raw": {
+            "type": "boolean",
+            "description": "raw 风格开关"
+          },
+          "hd": {
+            "type": "boolean",
+            "description": "高清开关（勿与 4K 同用）"
+          },
+          "tile": {
+            "type": "boolean",
+            "description": "无缝纹样开关"
+          },
+          "no": {
+            "type": "string",
+            "description": "排除元素"
+          },
+          "negative_prompt": {
+            "type": "string",
+            "description": "排除元素（no 别名）"
+          },
+          "iw": {
+            "type": "number",
+            "description": "参考图权重"
+          },
+          "sref": {
+            "type": "string",
+            "description": "风格参考"
+          },
+          "sw": {
+            "type": "integer",
+            "description": "风格参考权重"
+          },
+          "dref": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "深度参考数组"
+          },
+          "dw": {
+            "type": "number",
+            "description": "深度参考权重"
+          },
+          "personalize": {
+            "type": "object",
+            "description": "个性化配置，如 {\"profiles\":[\"...\"]}"
           },
           "n": {
             "type": "integer",

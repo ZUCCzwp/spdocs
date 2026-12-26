@@ -20,7 +20,7 @@
     "/v1/images": {
       "post": {
         "summary": "Create midjourney-v9 image task",
-        "description": "Shows only fields and live limits supported by `midjourney-v9` (synced from `/v1/model/catalog` at 2026-12-25 22:28 UTC).",
+        "description": "Shows only fields and live limits supported by `midjourney-v9` (synced from `/v1/model/catalog` at 2026-12-26 08:39 UTC).",
         "operationId": "createImage",
         "tags": [
           "Images"
@@ -275,7 +275,7 @@
             "enum": [
               "midjourney-v9"
             ],
-            "description": "Model ID. Live unit price: `midjourney-v9`: 4–7 credits/task",
+            "description": "Model ID. Live unit price: `midjourney-v9`: 7–11.5 credits/task",
             "example": "midjourney-v9"
           },
           "prompt": {
@@ -289,7 +289,7 @@
               "1k",
               "2k"
             ],
-            "description": "Resolution (1k / 2k; 4k not supported)",
+            "description": "Resolution (1k / 2k)",
             "example": "1k"
           },
           "ratio": {
@@ -326,7 +326,83 @@
           "image": {
             "type": "string",
             "format": "uri",
-            "description": "Single reference image URL"
+            "description": "Single reference image URL (e.g. describe)"
+          },
+          "response_format": {
+            "type": "string",
+            "enum": [
+              "url",
+              "b64_json"
+            ],
+            "default": "url",
+            "description": "Response format: url (default) or b64_json"
+          },
+          "stylize": {
+            "type": "integer",
+            "description": "Stylize value"
+          },
+          "chaos": {
+            "type": "integer",
+            "description": "Chaos value"
+          },
+          "weird": {
+            "type": "integer",
+            "description": "Weirdness value"
+          },
+          "stop": {
+            "type": "integer",
+            "description": "Stop percentage"
+          },
+          "seed": {
+            "type": "integer",
+            "description": "Random seed"
+          },
+          "raw": {
+            "type": "boolean",
+            "description": "Raw mode flag"
+          },
+          "hd": {
+            "type": "boolean",
+            "description": "HD flag (do not combine with 4K)"
+          },
+          "tile": {
+            "type": "boolean",
+            "description": "Tile pattern flag"
+          },
+          "no": {
+            "type": "string",
+            "description": "Negative terms"
+          },
+          "negative_prompt": {
+            "type": "string",
+            "description": "Negative terms (alias of no)"
+          },
+          "iw": {
+            "type": "number",
+            "description": "Image weight"
+          },
+          "sref": {
+            "type": "string",
+            "description": "Style reference"
+          },
+          "sw": {
+            "type": "integer",
+            "description": "Style weight"
+          },
+          "dref": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Depth reference list"
+          },
+          "dw": {
+            "type": "number",
+            "description": "Depth weight"
+          },
+          "personalize": {
+            "type": "object",
+            "description": "Personalization config, e.g. {\"profiles\":[\"...\"]}"
           },
           "n": {
             "type": "integer",

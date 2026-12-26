@@ -20,7 +20,7 @@
     "/v1/images": {
       "post": {
         "summary": "Create gpt-image-2, gpt-image-2-sync image task",
-        "description": "Shows only fields and live limits supported by `gpt-image-2, gpt-image-2-sync` (synced from `/v1/model/catalog` at 2026-12-25 22:28 UTC).",
+        "description": "Shows only fields and live limits supported by `gpt-image-2, gpt-image-2-sync` (synced from `/v1/model/catalog` at 2026-12-26 08:39 UTC).",
         "operationId": "createImage",
         "tags": [
           "Images"
