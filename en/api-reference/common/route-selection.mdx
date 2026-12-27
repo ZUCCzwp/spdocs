@@ -1,0 +1,95 @@
+---
+title: 'Route selection'
+description: 'Pin a specific supplier line with route_channel or choose a routing strategy with route_prefer'
+---
+
+`POST /v1/videos`, `POST /v1/images`, `POST /v1/audio` (and pricing estimate endpoints) accept two optional fields to control routing and pricing tier:
+
+- **`route_channel`**: Pin a specific supplier mount using its public anonymized ID (internal provider codes are not accepted).
+- **`route_prefer`**: Choose the automatic selection strategy when `route_channel` is omitted.
+
+## Request fields
+
+| Field | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `route_channel` | string | no | Public mount ID from `channels[].id` in `GET /v1/model/catalog` (typically an 8-char hex string such as `"a0ffd245"`). |
+| `route_prefer` | string | no | Automatic routing strategy used when `route_channel` is omitted. Defaults to `"price"`. |
+
+### `route_prefer` values
+
+| Value | Description |
+| :--- | :--- |
+| `price` | **Default**. Pick the lowest-priced available line. |
+| `auto` | Weighted automatic selection (aliases: `weight`, `weighted`). |
+| `success_rate` | Prefer lines with higher recent success rate (aliases: `success`, `reliability`). |
+| `value` | Balance price and reliability. |
+
+## How to find `route_channel` IDs
+
+Call the public `GET /v1/model/catalog` endpoint (no API key required) and inspect `channels[]` on the target model or its `billings[]` entries:
+
+```json
+{
+  "channels": [
+    {
+      "id": "a0ffd245",
+      "label": "a0ffd245",
+      "unit_price": 0.03,
+      "success_rate": 98.5,
+      "avg_duration": 120,
+      "capabilities": {
+        "resolutions": ["720p"],
+        "ratios": ["16:9", "9:16"],
+        "durations": [5, 10, 15],
+        "ref_images": 20,
+        "ref_videos": 5,
+        "ref_audios": 5
+      }
+    }
+  ]
+}
+```
+
+Pass `channels[].id` verbatim as `route_channel`. The task is billed at that line's `unit_price` (unless your account has a custom override price).
+
+## Behavior
+
+- When both `route_channel` and `route_prefer` are provided, **`route_channel` takes precedence**.
+- If a pinned `route_channel` is disabled, does not belong to the requested model, or cannot satisfy the request parameters (resolution, ratio, duration, reference counts, etc.), the API returns an error instead of silently falling back to another line.
+- When `route_channel` is omitted, lines incompatible with the request parameters are filtered out first, then the best remaining line is picked according to `route_prefer`.
+
+## Examples
+
+### Pin a specific line (`route_channel`)
+
+```bash
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "muse-video-v2-720p",
+    "prompt": "Golden sunset waves gently rolling onto a sandy beach",
+    "resolution": "720p",
+    "duration": 10,
+    "aspect_ratio": "16:9",
+    "route_channel": "a0ffd245"
+  }'
+```
+
+### Pick by strategy (`route_prefer`)
+
+```bash
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "muse-video-v2-720p",
+    "prompt": "Golden sunset waves gently rolling onto a sandy beach",
+    "resolution": "720p",
+    "duration": 10,
+    "aspect_ratio": "16:9",
+    "route_prefer": "success_rate"
+  }'
+```

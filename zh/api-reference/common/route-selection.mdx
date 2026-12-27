@@ -1,0 +1,95 @@
+---
+title: '指定线路与选线策略'
+description: '创建任务时通过 route_channel 指定供应商线路，或通过 route_prefer 选择自动分流策略'
+---
+
+`POST /v1/videos`、`POST /v1/images`、`POST /v1/audio`（以及价格预估接口）支持以下两个可选字段，用于控制任务路由与计费档位：
+
+- **`route_channel`**：锁定指定供应商线路（值为公开脱敏 ID，不接受内部渠道名）。
+- **`route_prefer`**：未传 `route_channel` 时生效，控制自动选线策略。
+
+## 请求字段
+
+| 字段 | 类型 | 必填 | 说明 |
+| :--- | :--- | :--- | :--- |
+| `route_channel` | string | 否 | 目标线路的公开 ID（即 `GET /v1/model/catalog` 返回的 `channels[].id`，通常为 8 位十六进制字符串，如 `"a0ffd245"`）。 |
+| `route_prefer` | string | 否 | 未指定 `route_channel` 时的选线策略，默认 `"price"`。可选值见下表。 |
+
+### `route_prefer` 可选值
+
+| 取值 | 说明 |
+| :--- | :--- |
+| `price` | **默认**。优先选择单价最低的可用线路。 |
+| `auto` | 按平台权重自动分配（别名：`weight` / `weighted`）。 |
+| `success_rate` | 优先选择近期成功率更高的线路（别名：`success` / `reliability`）。 |
+| `value` | 综合价格与稳定性的性价比策略。 |
+
+## 如何获取 `route_channel` ID
+
+调用公开接口 `GET /v1/model/catalog`（无需 API Key），从对应模型或其 `billings[]` 下的 `channels[]` 数组中读取：
+
+```json
+{
+  "channels": [
+    {
+      "id": "a0ffd245",
+      "label": "a0ffd245",
+      "unit_price": 0.03,
+      "success_rate": 98.5,
+      "avg_duration": 120,
+      "capabilities": {
+        "resolutions": ["720p"],
+        "ratios": ["16:9", "9:16"],
+        "durations": [5, 10, 15],
+        "ref_images": 20,
+        "ref_videos": 5,
+        "ref_audios": 5
+      }
+    }
+  ]
+}
+```
+
+将 `channels[].id` 原样填入创建请求的 `route_channel` 字段即可。实际计费单价以该线路的 `unit_price` 为准（如账户配置了专属价，以专属价为准）。
+
+## 行为说明
+
+- 同时传入 `route_channel` 和 `route_prefer` 时，**`route_channel` 优先**。
+- 指定了 `route_channel` 后，若该线路已停用、不属于当前模型，或不满足本次请求参数（分辨率/比例/时长/参考素材数量等），请求会直接返回错误（如 `指定渠道不可用或不属于该模型`），**不会静默切到其他线路**。
+- 若省略 `route_channel`，系统会自动过滤掉不满足当前请求参数限制的线路，再按 `route_prefer` 从剩余可用线路中选取。
+
+## 示例
+
+### 指定具体线路（`route_channel`）
+
+```bash
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "muse-video-v2-720p",
+    "prompt": "阳光洒落在海浪翻涌的金色沙滩上",
+    "resolution": "720p",
+    "duration": 10,
+    "aspect_ratio": "16:9",
+    "route_channel": "a0ffd245"
+  }'
+```
+
+### 按策略自动选线（`route_prefer`）
+
+```bash
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "muse-video-v2-720p",
+    "prompt": "阳光洒落在海浪翻涌的金色沙滩上",
+    "resolution": "720p",
+    "duration": 10,
+    "aspect_ratio": "16:9",
+    "route_prefer": "success_rate"
+  }'
+```
