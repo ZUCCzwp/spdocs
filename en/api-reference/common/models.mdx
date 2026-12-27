@@ -26,7 +26,8 @@ All endpoints start with `/v1` and authenticate via `Authorization: Bearer <API 
 | Create image task | `POST /v1/images` | Unified image generation endpoint; pick model via `model` |
 | Query image task | `GET /v1/images/{task_id}` | Poll task status and `result.image_url` |
 | Upload file | `POST /v1/files` | Upload reference images/videos/audios for public URLs |
-| Model catalog (no key) | `GET /v1/model/catalog` | Fetch active models, capability limits, and default unit prices |
+| Model catalog (no key) | `GET /v1/model/catalog` | Fetch active models, capability limits, public line IDs (`channels[].id`), and default prices |
+| Route selection | `route_channel` · `route_prefer` | Pin a specific line or pick a routing strategy on create; see [Route selection](/en/api-reference/common/route-selection) |
 | Balance & Key quota | `GET /v1/user/balance` · `GET /v1/key/balance` | Check available balance and API key quota |
 
 ## Model Capabilities & Limits
@@ -53,8 +54,8 @@ Separated into **Video Models** and **Image Models** with real-time search. Clic
   <Card title="File Upload & Task Query" icon="folder-open" href="/en/api-reference/common/files-upload">
     Upload reference media (`POST /v1/files`), poll [Video Tasks](/en/api-reference/common/query) and [Image Tasks](/en/api-reference/images/query).
   </Card>
-  <Card title="Model Catalog & Smart Queue" icon="list" href="/en/api-reference/common/model-catalog">
-    Fetch active models (`GET /v1/model/catalog`) and configure [Smart Queue](/en/api-reference/common/smart-queue).
+  <Card title="Model Catalog & Routing" icon="list" href="/en/api-reference/common/route-selection">
+    Fetch the [Model Catalog](/en/api-reference/common/model-catalog) (`GET /v1/model/catalog`), configure [Route Selection](/en/api-reference/common/route-selection) and [Smart Queue](/en/api-reference/common/smart-queue).
   </Card>
   <Card title="Balance & Quota" icon="wallet" href="/en/api-reference/common/user-balance">
     Check [User Balance](/en/api-reference/common/user-balance), [Key Quota](/en/api-reference/common/key-balance), and [Balance Webhooks](/en/api-reference/common/balance-webhook).
