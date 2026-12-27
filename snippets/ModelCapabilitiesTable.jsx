@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 
-export const CATALOG_UPDATED_AT = "2026-12-26 20:38 UTC";
+export const CATALOG_UPDATED_AT = "2026-12-27 14:13 UTC";
 export const CATALOG_MODELS = [
   {
     "id": "muse-video",
@@ -60,7 +60,7 @@ export const CATALOG_MODELS = [
     "kind": "video",
     "docPath": "api-reference/muse/create-v2",
     "priceMode": "per_second",
-    "price": "0.4 积分/s",
+    "price": "0.2–0.4 积分/s",
     "resolutions": [
       "720p",
       "1080p"
@@ -851,7 +851,7 @@ export const CATALOG_MODELS = [
     "kind": "image",
     "docPath": "api-reference/images/muse-image",
     "priceMode": "per_task",
-    "price": "0.5 积分/次",
+    "price": "0.2 积分/次",
     "resolutions": [],
     "ratios": [
       "1:1",
