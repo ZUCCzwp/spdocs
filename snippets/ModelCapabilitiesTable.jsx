@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 
-export const CATALOG_UPDATED_AT = "2026-12-28 13:54 UTC";
+export const CATALOG_UPDATED_AT = "2026-12-28 23:39 UTC";
 export const CATALOG_MODELS = [
   {
     "id": "muse-video",
@@ -822,7 +822,7 @@ export const CATALOG_MODELS = [
     "kind": "image",
     "docPath": "api-reference/images/seedream-5.5",
     "priceMode": "per_task",
-    "price": "1.1–1.6 积分/次",
+    "price": "0.8–1 积分/次",
     "resolutions": [
       "1K",
       "2K"
