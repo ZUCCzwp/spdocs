@@ -251,7 +251,7 @@
             "source": "curl --request POST \\\n  --url https://sigrunai.com/v1/videos \\\n  --header 'Authorization: Bearer sk_xxx' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"model\": \"seedance2.5\",\n    \"prompt\": \"一只猫在阳光下走动\",\n    \"duration\": 5,\n    \"aspect_ratio\": \"16:9\",\n    \"resolution\": \"720p\"\n  }'"
           }
         ],
-        "description": "仅展示 `minimax-h3, minimax-h3-max` 实际支持的请求参数与线上限制（同步自 `/v1/model/catalog`，时间：2026-12-28 04:49 UTC）。"
+        "description": "仅展示 `minimax-h3, minimax-h3-max` 实际支持的请求参数与线上限制（同步自 `/v1/model/catalog`，时间：2026-12-28 07:41 UTC）。"
       }
     }
   },
@@ -278,7 +278,7 @@
               "minimax-h3",
               "minimax-h3-max"
             ],
-            "description": "模型 ID。参考单价：`minimax-h3`: 0.35–0.4 积分/s；`minimax-h3-max`: 0.65–1.5 积分/s",
+            "description": "模型 ID。参考单价：`minimax-h3`: 0.35–1.2 积分/s；`minimax-h3-max`: 0.65–1.5 积分/s",
             "example": "minimax-h3"
           },
           "prompt": {
@@ -310,9 +310,10 @@
             "type": "string",
             "enum": [
               "480p",
-              "768p"
+              "768p",
+              "2K"
             ],
-            "description": "分辨率，支持 480p / 768p",
+            "description": "分辨率，支持 480p / 768p / 2K",
             "example": "480p"
           },
           "images": {

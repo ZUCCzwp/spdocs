@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 
-export const CATALOG_UPDATED_AT = "2026-12-28 04:49 UTC";
+export const CATALOG_UPDATED_AT = "2026-12-28 07:41 UTC";
 export const CATALOG_MODELS = [
   {
     "id": "muse-video",
@@ -545,10 +545,11 @@ export const CATALOG_MODELS = [
     "kind": "video",
     "docPath": "api-reference/minimax-h3/create",
     "priceMode": "per_second",
-    "price": "0.35–0.4 积分/s",
+    "price": "0.35–1.2 积分/s",
     "resolutions": [
       "480p",
-      "768p"
+      "768p",
+      "2K"
     ],
     "ratios": [
       "16:9",
@@ -821,7 +822,7 @@ export const CATALOG_MODELS = [
     "kind": "image",
     "docPath": "api-reference/images/seedream-5.5",
     "priceMode": "per_task",
-    "price": "0.8–1 积分/次",
+    "price": "1.1–1.6 积分/次",
     "resolutions": [
       "1K",
       "2K"
@@ -875,7 +876,7 @@ export const CATALOG_MODELS = [
     "kind": "video",
     "docPath": "api-reference/common/model-catalog",
     "priceMode": "pay_as_you_go",
-    "price": "0.3 积分/次",
+    "price": "0.5 积分/次",
     "resolutions": [],
     "ratios": [],
     "durationText": "—",
