@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 
-export const CATALOG_UPDATED_AT = "2026-12-27 14:13 UTC";
+export const CATALOG_UPDATED_AT = "2026-12-28 04:49 UTC";
 export const CATALOG_MODELS = [
   {
     "id": "muse-video",
@@ -868,6 +868,22 @@ export const CATALOG_MODELS = [
     "refAudios": 0,
     "supportsFrames": false,
     "remark": "按次；每次 1 张；文生 / 参考图最多 10 张；比例可省略"
+  },
+  {
+    "id": "deepseek-v4.1-flash",
+    "name": "DeepSeek V4.1 Flash",
+    "kind": "video",
+    "docPath": "api-reference/common/model-catalog",
+    "priceMode": "pay_as_you_go",
+    "price": "0.3 积分/次",
+    "resolutions": [],
+    "ratios": [],
+    "durationText": "—",
+    "refImages": 0,
+    "refVideos": 0,
+    "refAudios": 0,
+    "supportsFrames": false,
+    "remark": "DeepSeek V4.1 Flash 对话模型，按百万 tokens 计费（小S助手 / 画布 / OpenAPI /v1/chat/completions）"
   },
   {
     "id": "pixverse-v7",
