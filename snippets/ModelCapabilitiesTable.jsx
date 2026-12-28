@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 
-export const CATALOG_UPDATED_AT = "2026-12-28 07:41 UTC";
+export const CATALOG_UPDATED_AT = "2026-12-28 13:54 UTC";
 export const CATALOG_MODELS = [
   {
     "id": "muse-video",
@@ -340,7 +340,7 @@ export const CATALOG_MODELS = [
     "kind": "video",
     "docPath": "api-reference/seedance/25/create-720p-ac",
     "priceMode": "per_task",
-    "price": "33–37 积分/次",
+    "price": "37 积分/次",
     "resolutions": [
       "720p"
     ],
