@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 
-export const CATALOG_UPDATED_AT = "2026-12-28 23:39 UTC";
+export const CATALOG_UPDATED_AT = "2026-12-29 05:55 UTC";
 export const CATALOG_MODELS = [
   {
     "id": "muse-video",
@@ -596,6 +596,34 @@ export const CATALOG_MODELS = [
     "remark": "异步；按张统一价，quality 不影响单价"
   },
   {
+    "id": "happywan-ac",
+    "name": "Happy Wan 按次",
+    "kind": "video",
+    "docPath": "api-reference/common/model-catalog",
+    "priceMode": "per_task",
+    "price": "40–90 积分/次",
+    "resolutions": [
+      "480p",
+      "720p",
+      "1080p"
+    ],
+    "ratios": [
+      "16:9",
+      "9:16",
+      "4:3",
+      "3:4",
+      "21:9",
+      "1:1",
+      "auto"
+    ],
+    "durationText": "2–45s",
+    "refImages": 50,
+    "refVideos": 10,
+    "refAudios": 10,
+    "supportsFrames": true,
+    "remark": "参考视频不加收费用"
+  },
+  {
     "id": "wan3-ac",
     "name": "Wan 3 按次",
     "kind": "video",
@@ -822,7 +850,7 @@ export const CATALOG_MODELS = [
     "kind": "image",
     "docPath": "api-reference/images/seedream-5.5",
     "priceMode": "per_task",
-    "price": "0.8–1 积分/次",
+    "price": "1.1–1.6 积分/次",
     "resolutions": [
       "1K",
       "2K"
