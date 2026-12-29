@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 
-export const CATALOG_UPDATED_AT = "2026-12-29 05:55 UTC";
+export const CATALOG_UPDATED_AT = "2026-12-29 21:43 UTC";
 export const CATALOG_MODELS = [
   {
     "id": "muse-video",
@@ -60,7 +60,7 @@ export const CATALOG_MODELS = [
     "kind": "video",
     "docPath": "api-reference/muse/create-v2",
     "priceMode": "per_second",
-    "price": "0.2–0.4 积分/s",
+    "price": "0.4 积分/s",
     "resolutions": [
       "720p",
       "1080p"
@@ -624,31 +624,6 @@ export const CATALOG_MODELS = [
     "remark": "参考视频不加收费用"
   },
   {
-    "id": "wan3-ac",
-    "name": "Wan 3 按次",
-    "kind": "video",
-    "docPath": "api-reference/wan/create-ac",
-    "priceMode": "per_task",
-    "price": "34–45 积分/次",
-    "resolutions": [
-      "720p",
-      "1080p"
-    ],
-    "ratios": [
-      "16:9",
-      "9:16",
-      "4:3",
-      "3:4",
-      "1:1"
-    ],
-    "durationText": "5s, 15s, 25s, 30s",
-    "refImages": 10,
-    "refVideos": 5,
-    "refAudios": 5,
-    "supportsFrames": false,
-    "remark": "按次；参考视频不收费；"
-  },
-  {
     "id": "nano-banana-2",
     "name": "Nano Banana 2",
     "kind": "image",
@@ -880,7 +855,7 @@ export const CATALOG_MODELS = [
     "kind": "image",
     "docPath": "api-reference/images/muse-image",
     "priceMode": "per_task",
-    "price": "0.2 积分/次",
+    "price": "0.5 积分/次",
     "resolutions": [],
     "ratios": [
       "1:1",
@@ -940,6 +915,32 @@ export const CATALOG_MODELS = [
     "refAudios": 5,
     "supportsFrames": true,
     "remark": "按次；720p；时长 3–60 秒（默认 5）；文生 / 参考图≤30 / 参考视频≤0 / 参考音频≤5；支持首尾帧（与参考素材互斥）；默认开音效"
+  },
+  {
+    "id": "magi-2.5-ac",
+    "name": "MAGI-2.5 按次",
+    "kind": "video",
+    "docPath": "api-reference/common/model-catalog",
+    "priceMode": "per_task",
+    "price": "17 积分/次",
+    "resolutions": [
+      "1080p"
+    ],
+    "ratios": [
+      "auto",
+      "16:9",
+      "9:16",
+      "4:3",
+      "3:4",
+      "1:1",
+      "21:9"
+    ],
+    "durationText": "4–30s",
+    "refImages": 50,
+    "refVideos": 10,
+    "refAudios": 10,
+    "supportsFrames": true,
+    "remark": "提示词最长 20,000 字符；视频单段2–30s，累计≤30s]；音频≤10 [单段2–30s，累计≤30s]；"
   },
   {
     "id": "midjourney-v9",
