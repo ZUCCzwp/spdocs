@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 
-export const CATALOG_UPDATED_AT = "2026-12-29 21:43 UTC";
+export const CATALOG_UPDATED_AT = "2026-12-30 02:26 UTC";
 export const CATALOG_MODELS = [
   {
     "id": "muse-video",
@@ -651,34 +651,6 @@ export const CATALOG_MODELS = [
     "refAudios": 0,
     "supportsFrames": false,
     "remark": "异步，按张计费"
-  },
-  {
-    "id": "happywan",
-    "name": "HappyWan",
-    "kind": "video",
-    "docPath": "api-reference/happywan/create",
-    "priceMode": "per_second",
-    "price": "1–2.4 积分/s",
-    "resolutions": [
-      "480p",
-      "720p",
-      "1080p"
-    ],
-    "ratios": [
-      "16:9",
-      "9:16",
-      "4:3",
-      "3:4",
-      "1:1",
-      "21:9",
-      "adaptive"
-    ],
-    "durationText": "10–45s",
-    "refImages": 50,
-    "refVideos": 10,
-    "refAudios": 10,
-    "supportsFrames": true,
-    "remark": "参考视频不额外计费；"
   },
   {
     "id": "nano-banana-2.1",
