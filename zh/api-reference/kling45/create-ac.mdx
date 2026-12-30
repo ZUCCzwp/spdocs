@@ -1,0 +1,108 @@
+---
+title: '创建 Kling 4.5 按次视频'
+openapi: 'zh/api-reference/specs/kling45-ac-create.json POST /v1/videos'
+description: '创建 Kling 4.5 按次视频任务（kling-4.5-ac）。'
+---
+import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
+
+<RequestExample>
+
+```bash 文生视频
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "kling-4.5-ac",
+    "prompt": "清晨的海面泛起金光，镜头缓缓推近",
+    "duration": 10,
+    "aspect_ratio": "16:9",
+    "resolution": "480p"
+  }'
+```
+
+```bash 首尾帧
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "kling-4.5-ac",
+    "prompt": "镜头从海边逐渐移向远处的灯塔",
+    "duration": 10,
+    "aspect_ratio": "auto",
+    "resolution": "480p",
+    "first_image": "https://example.com/first.jpg",
+    "last_image": "https://example.com/last.jpg"
+  }'
+```
+
+```bash 多图参考
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "kling-4.5-ac",
+    "prompt": "参考图 1 的人物造型在街头行走，镜头平稳跟拍",
+    "duration": 15,
+    "aspect_ratio": "16:9",
+    "resolution": "480p",
+    "images": [
+      "https://example.com/ref1.jpg",
+      "https://example.com/ref2.jpg"
+    ]
+  }'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "code": 20000,
+  "msg": "提交成功",
+  "data": {
+    "task_id": "video_xxxxxxxx",
+    "status": "queued",
+    "progress": 0,
+    "model": "kling-4.5-ac",
+    "cost": 1.0,
+    "result": {}
+  }
+}
+```
+
+</ResponseExample>
+
+<ModelLimitsCard model="kling-4.5-ac" locale="zh" />
+
+## 模型
+
+| `model` | 计费 | 时长 | 分辨率 | 画幅 |
+| --- | --- | --- | --- | --- |
+| `kling-4.5-ac` | `per_task`（按次一口价） | **3–45** 秒 | `480p` | `auto` / `16:9` / `9:16` / `4:3` / `3:4` / `1:1` / `21:9` |
+
+## 计费方式
+
+计费方式为 `per_task`（按条一口价），时长在 **3–45 秒** 内不乘价。实际售价以 [模型目录](/zh/api-reference/common/model-catalog) 与创建响应中的 `cost` 为准。
+
+## 模式判定
+
+| 模式 | 传参 |
+| --- | --- |
+| 文生视频 | 不传首尾帧与参考图 |
+| 首帧 | 传 `first_image` |
+| 首尾帧 | 传 `first_image` 与 `last_image`（不与 `images` 混用） |
+| 多图参考 | 传 `images`（最多 **10** 张，不与首尾帧混用） |
+
+## 参考素材限制
+
+- 最多 **10** 张参考图片（公网 `https://` URL）。
+- 首尾帧与多图参考互斥，不可同时传入。
+- **不支持**参考视频与参考音频。
+
+## 响应
+
+创建成功后返回统一任务结构（含 `task_id`、`status`、`cost` 等）。任务完成后通过查询接口读取 `result.video_url`。

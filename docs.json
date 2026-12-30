@@ -164,13 +164,15 @@
               {
                 "group": "Kling 4.5",
                 "pages": [
-                  "en/api-reference/kling45/create"
+                  "en/api-reference/kling45/create",
+                  "en/api-reference/kling45/create-ac"
                 ]
               },
               {
                 "group": "Magi 2",
                 "pages": [
-                  "en/api-reference/magi-2/create"
+                  "en/api-reference/magi-2/create",
+                  "en/api-reference/magi-2/create-25-ac"
                 ]
               },
               {
@@ -372,13 +374,15 @@
               {
                 "group": "Kling 4.5",
                 "pages": [
-                  "zh/api-reference/kling45/create"
+                  "zh/api-reference/kling45/create",
+                  "zh/api-reference/kling45/create-ac"
                 ]
               },
               {
                 "group": "Magi 2",
                 "pages": [
-                  "zh/api-reference/magi-2/create"
+                  "zh/api-reference/magi-2/create",
+                  "zh/api-reference/magi-2/create-25-ac"
                 ]
               },
               {

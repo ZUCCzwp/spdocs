@@ -1,0 +1,336 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "SigrunAI OpenAPI",
+    "description": "异步图片与视频生成。创建后轮询 task_id；结果 URL 约保留 3 天。",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://sigrunai.com",
+      "description": "SigrunAI 生产环境"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/v1/videos": {
+      "post": {
+        "summary": "创建 magi-2.5-ac 视频任务",
+        "operationId": "createMagi25AcVideo",
+        "tags": [
+          "Videos"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "可选。同一 API Key 在 24 小时内使用相同的 Key 与相同的请求体重试，会返回第一次成功创建的任务响应（响应头带 Idempotent-Replayed: true），不会重复扣费。"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VideoCreateRequest"
+              },
+              "example": {
+                "model": "magi-2.5-ac",
+                "prompt": "电影级航拍海滨日落，镜头缓慢推进，细腻光影",
+                "duration": 10,
+                "aspect_ratio": "16:9",
+                "resolution": "1080p"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "提交成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskQueryResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数错误或请求无法解析",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key 缺失、无效、已禁用或已过期",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "账户积分不足，或 API Key 额度已用尽",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "模型不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "幂等键冲突，或相同幂等键的请求仍在处理中",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求过于频繁",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务器错误，或服务暂不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "curl",
+            "source": "curl --request POST \\\n  --url https://sigrunai.com/v1/videos \\\n  --header 'Authorization: Bearer sk_xxx' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"model\": \"magi-2.5-ac\",\n    \"prompt\": \"电影级航拍海滨日落，镜头缓慢推进，细腻光影\",\n    \"duration\": 10,\n    \"aspect_ratio\": \"16:9\",\n    \"resolution\": \"1080p\"\n  }'"
+          }
+        ],
+        "description": "创建 `magi-2.5-ac` 按次一口价视频任务（1080p，4–30 秒，满参全模态参考）。"
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "API Key",
+        "description": "控制台创建的 API Key，格式：Bearer sk_xxx"
+      }
+    },
+    "schemas": {
+      "VideoCreateRequest": {
+        "type": "object",
+        "required": [
+          "model",
+          "prompt"
+        ],
+        "properties": {
+          "model": {
+            "type": "string",
+            "enum": [
+              "magi-2.5-ac"
+            ],
+            "description": "模型 ID（按条一口价，实际单价以模型目录与响应 cost 为准）",
+            "example": "magi-2.5-ac"
+          },
+          "prompt": {
+            "type": "string",
+            "maxLength": 20000,
+            "description": "生成提示词，最长 20,000 字符",
+            "example": "电影级航拍海滨日落，镜头缓慢推进，细腻光影"
+          },
+          "duration": {
+            "type": "integer",
+            "minimum": 4,
+            "maximum": 30,
+            "description": "视频时长（秒），支持 4–30 秒满时长同价",
+            "example": 10
+          },
+          "aspect_ratio": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "16:9",
+              "9:16",
+              "4:3",
+              "3:4",
+              "1:1",
+              "21:9"
+            ],
+            "description": "画面比例，支持 auto / 16:9 / 9:16 / 4:3 / 3:4 / 1:1 / 21:9",
+            "example": "16:9"
+          },
+          "resolution": {
+            "type": "string",
+            "enum": [
+              "1080p"
+            ],
+            "description": "分辨率，固定支持 1080p",
+            "example": "1080p"
+          },
+          "first_image": {
+            "type": "string",
+            "format": "uri",
+            "description": "首帧图片公网 https:// URL（不与多模态参考混用）"
+          },
+          "last_image": {
+            "type": "string",
+            "format": "uri",
+            "description": "尾帧图片公网 https:// URL（需同时传入 first_image，不与多模态参考混用）"
+          },
+          "images": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 50,
+            "description": "参考图片 URL 数组，最多 50 张（单次总参考 ≤70）"
+          },
+          "videos": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 10,
+            "description": "参考视频 URL 数组，最多 10 段（单段 2–30 秒，累计 ≤30 秒）"
+          },
+          "audios": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 10,
+            "description": "参考音频 URL 数组，最多 10 段（单段 2–30 秒，累计 ≤30 秒）"
+          },
+          "smart_queue": {
+            "type": "boolean",
+            "default": false,
+            "description": "可选。为 true 时近期成功率过低会先保持 queued 等待恢复后提交"
+          }
+        }
+      },
+      "TaskResult": {
+        "type": "object",
+        "properties": {
+          "video_url": {
+            "type": "string"
+          }
+        }
+      },
+      "TaskQueryData": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "description": "queued / processing / completed / failed 等"
+          },
+          "progress": {
+            "type": "integer"
+          },
+          "model": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "integer"
+          },
+          "completed_at": {
+            "type": "integer"
+          },
+          "cost": {
+            "type": "number"
+          },
+          "error_message": {
+            "type": "string"
+          },
+          "result": {
+            "$ref": "#/components/schemas/TaskResult"
+          }
+        }
+      },
+      "TaskQueryResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "example": 20000
+          },
+          "msg": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/TaskQueryData"
+          }
+        }
+      },
+      "PlatformError": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer"
+          },
+          "msg": {
+            "type": "string"
+          },
+          "error": {
+            "type": "object",
+            "properties": {
+              "message": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "code": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

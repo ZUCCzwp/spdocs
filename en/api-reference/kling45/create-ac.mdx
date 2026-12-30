@@ -1,0 +1,108 @@
+---
+title: 'Create Kling 4.5 Per-Task video'
+openapi: 'en/api-reference/specs/kling45-ac-create.json POST /v1/videos'
+description: 'Create a Kling 4.5 per-task video via POST /v1/videos with model set to kling-4.5-ac.'
+---
+import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
+
+<RequestExample>
+
+```bash Text-to-video
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "kling-4.5-ac",
+    "prompt": "Morning light on the sea, camera slowly pushing in",
+    "duration": 10,
+    "aspect_ratio": "16:9",
+    "resolution": "480p"
+  }'
+```
+
+```bash First and last frame
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "kling-4.5-ac",
+    "prompt": "Camera moves from the shore toward a distant lighthouse",
+    "duration": 10,
+    "aspect_ratio": "auto",
+    "resolution": "480p",
+    "first_image": "https://example.com/first.jpg",
+    "last_image": "https://example.com/last.jpg"
+  }'
+```
+
+```bash Multi-image reference
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "kling-4.5-ac",
+    "prompt": "The character from image 1 walks down a city street, smooth tracking shot",
+    "duration": 15,
+    "aspect_ratio": "16:9",
+    "resolution": "480p",
+    "images": [
+      "https://example.com/ref1.jpg",
+      "https://example.com/ref2.jpg"
+    ]
+  }'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "code": 20000,
+  "msg": "submitted",
+  "data": {
+    "task_id": "video_xxxxxxxx",
+    "status": "queued",
+    "progress": 0,
+    "model": "kling-4.5-ac",
+    "cost": 1.0,
+    "result": {}
+  }
+}
+```
+
+</ResponseExample>
+
+<ModelLimitsCard model="kling-4.5-ac" locale="en" />
+
+## Models
+
+| `model` | Billing | Duration | Resolution | Aspect ratio |
+| --- | --- | --- | --- | --- |
+| `kling-4.5-ac` | `per_task` | **3–45** seconds | `480p` | `auto` / `16:9` / `9:16` / `4:3` / `3:4` / `1:1` / `21:9` |
+
+## Billing
+
+Billing is `per_task` (flat fee per video). Duration from **3–45 seconds** does not multiply the price. Check the live price in the [model catalog](/en/api-reference/common/model-catalog) and the `cost` field on create.
+
+## Mode selection
+
+| Mode | How to call |
+| --- | --- |
+| Text-to-video | Omit frames and reference images |
+| First frame | Pass `first_image` |
+| First + last frame | Pass `first_image` and `last_image` (do not mix with `images`) |
+| Multi-image reference | Pass `images` (up to **10** images; do not mix with frames) |
+
+## Reference limits
+
+- Up to **10** reference images (public `https://` URLs).
+- First/last frames cannot be mixed with multi-image references (`images`).
+- Reference videos and reference audios are **not** supported.
+
+## Response
+
+A successful create returns the shared task payload (`task_id`, `status`, `cost`, and related fields). After completion, read `result.video_url` from the query endpoint.

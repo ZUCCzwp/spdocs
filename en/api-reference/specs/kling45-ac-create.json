@@ -1,0 +1,317 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "SigrunAI OpenAPI",
+    "description": "Async image and video generation. Poll task_id after creation; output URLs remain available for about 3 days.",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://sigrunai.com",
+      "description": "SigrunAI production"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/v1/videos": {
+      "post": {
+        "summary": "Create kling-4.5-ac video task",
+        "operationId": "createKling45AcVideo",
+        "tags": [
+          "Videos"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255
+            },
+            "description": "Optional. Retrying with the same key and body within 24 hours replays the original task response without double charging."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VideoCreateRequest"
+              },
+              "example": {
+                "model": "kling-4.5-ac",
+                "prompt": "Morning light on the sea, camera slowly pushing in",
+                "duration": 10,
+                "aspect_ratio": "16:9",
+                "resolution": "480p"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Submitted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaskQueryResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid parameters",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid API key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Insufficient balance or API key quota exceeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Model not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency key conflict or request in progress",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server error or service temporarily unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlatformError"
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "curl",
+            "source": "curl --request POST \\\n  --url https://sigrunai.com/v1/videos \\\n  --header 'Authorization: Bearer sk_xxx' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"model\": \"kling-4.5-ac\",\n    \"prompt\": \"Morning light on the sea, camera slowly pushing in\",\n    \"duration\": 10,\n    \"aspect_ratio\": \"16:9\",\n    \"resolution\": \"480p\"\n  }'"
+          }
+        ],
+        "description": "Create a `kling-4.5-ac` per-task video (480p, 3–45 seconds)."
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "API Key",
+        "description": "API key created in the console: Bearer sk_xxx"
+      }
+    },
+    "schemas": {
+      "VideoCreateRequest": {
+        "type": "object",
+        "required": [
+          "model",
+          "prompt"
+        ],
+        "properties": {
+          "model": {
+            "type": "string",
+            "enum": [
+              "kling-4.5-ac"
+            ],
+            "description": "Model ID (flat per-task billing; see the model catalog and create response cost).",
+            "example": "kling-4.5-ac"
+          },
+          "prompt": {
+            "type": "string",
+            "description": "Generation prompt",
+            "example": "Morning light on the sea, camera slowly pushing in"
+          },
+          "duration": {
+            "type": "integer",
+            "minimum": 3,
+            "maximum": 45,
+            "description": "Video duration in seconds (3–45)",
+            "example": 10
+          },
+          "aspect_ratio": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "16:9",
+              "9:16",
+              "4:3",
+              "3:4",
+              "1:1",
+              "21:9"
+            ],
+            "description": "Aspect ratio: auto / 16:9 / 9:16 / 4:3 / 3:4 / 1:1 / 21:9",
+            "example": "16:9"
+          },
+          "resolution": {
+            "type": "string",
+            "enum": [
+              "480p"
+            ],
+            "description": "Resolution (480p only)",
+            "example": "480p"
+          },
+          "first_image": {
+            "type": "string",
+            "format": "uri",
+            "description": "First-frame public https:// URL (cannot be mixed with images)"
+          },
+          "last_image": {
+            "type": "string",
+            "format": "uri",
+            "description": "Last-frame public https:// URL (requires first_image; cannot be mixed with images)"
+          },
+          "images": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            },
+            "maxItems": 10,
+            "description": "Reference image URLs, up to 10 (cannot be mixed with frames)"
+          },
+          "smart_queue": {
+            "type": "boolean",
+            "default": false,
+            "description": "Optional. When true, keeps task queued if recent success rate is low."
+          }
+        }
+      },
+      "TaskResult": {
+        "type": "object",
+        "properties": {
+          "video_url": {
+            "type": "string"
+          }
+        }
+      },
+      "TaskQueryData": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "description": "queued / processing / completed / failed"
+          },
+          "progress": {
+            "type": "integer"
+          },
+          "model": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "integer"
+          },
+          "completed_at": {
+            "type": "integer"
+          },
+          "cost": {
+            "type": "number"
+          },
+          "error_message": {
+            "type": "string"
+          },
+          "result": {
+            "$ref": "#/components/schemas/TaskResult"
+          }
+        }
+      },
+      "TaskQueryResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer",
+            "example": 20000
+          },
+          "msg": {
+            "type": "string"
+          },
+          "data": {
+            "$ref": "#/components/schemas/TaskQueryData"
+          }
+        }
+      },
+      "PlatformError": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "integer"
+          },
+          "msg": {
+            "type": "string"
+          },
+          "error": {
+            "type": "object",
+            "properties": {
+              "message": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "code": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

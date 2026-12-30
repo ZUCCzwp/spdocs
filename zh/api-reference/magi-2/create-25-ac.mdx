@@ -1,0 +1,119 @@
+---
+title: '创建 Magi 2.5 按次视频'
+openapi: 'zh/api-reference/specs/magi-25-ac-create.json POST /v1/videos'
+description: '创建 Magi 2.5 按次视频任务（magi-2.5-ac）。'
+---
+import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
+
+<RequestExample>
+
+```bash 文生视频
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "magi-2.5-ac",
+    "prompt": "电影级航拍海滨日落，镜头缓慢推进，细腻光影",
+    "duration": 10,
+    "aspect_ratio": "16:9",
+    "resolution": "1080p"
+  }'
+```
+
+```bash 首尾帧
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "magi-2.5-ac",
+    "prompt": "镜头从海岸平稳推向远方灯塔",
+    "duration": 15,
+    "aspect_ratio": "auto",
+    "resolution": "1080p",
+    "first_image": "https://example.com/first.jpg",
+    "last_image": "https://example.com/last.jpg"
+  }'
+```
+
+```bash 全模态参考
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "magi-2.5-ac",
+    "prompt": "参考图 1 的人物造型，结合视频 1 的镜头运动和音频 1 的节奏生成画面",
+    "duration": 20,
+    "aspect_ratio": "16:9",
+    "resolution": "1080p",
+    "images": [
+      "https://example.com/character.jpg"
+    ],
+    "videos": [
+      "https://example.com/motion.mp4"
+    ],
+    "audios": [
+      "https://example.com/bgm.mp3"
+    ]
+  }'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "code": 20000,
+  "msg": "提交成功",
+  "data": {
+    "task_id": "video_xxxxxxxx",
+    "status": "queued",
+    "progress": 0,
+    "model": "magi-2.5-ac",
+    "cost": 1.5,
+    "result": {}
+  }
+}
+```
+
+</ResponseExample>
+
+<ModelLimitsCard model="magi-2.5-ac" locale="zh" />
+
+## 模型
+
+| `model` | 计费 | 时长 | 分辨率 | 画幅 |
+| --- | --- | --- | --- | --- |
+| `magi-2.5-ac` | `per_task`（按次一口价） | **4–30** 秒 | `1080p` | `auto` / `16:9` / `9:16` / `4:3` / `3:4` / `1:1` / `21:9` |
+
+## 计费方式
+
+计费方式为 `per_task`（按条一口价），**4–30 秒** 满时长同价。实际单价以 [模型目录](/zh/api-reference/common/model-catalog) 与创建响应中的 `cost` 为准。
+
+## 模式判定
+
+| 模式 | 传参 |
+| --- | --- |
+| 文生视频 | 不传首尾帧与参考素材 |
+| 首帧 / 首尾帧 | 传 `first_image`（可选 `last_image`），最多 **2** 张图，不与多模态参考混用 |
+| 全模态参考 | 传 `images`、`videos`、`audios`（可组合） |
+
+提示词最长 **20,000** 字符。参考素材建议在 `prompt` 中说明作用与编号。
+
+## 参考素材限制
+
+| 类型 | 上限 |
+| --- | --- |
+| 图片 | 最多 **50** 张 |
+| 视频 | 最多 **10** 段（单段 2–30 秒，累计 ≤ **30** 秒） |
+| 音频 | 最多 **10** 段（单段 2–30 秒，累计 ≤ **30** 秒） |
+| 单次总参考 | ≤ **70** 个 |
+
+参考素材须为公网 `https://` URL。
+
+## 响应
+
+创建成功后返回统一任务结构（含 `task_id`、`status`、`cost` 等）。任务完成后通过查询接口读取 `result.video_url`。

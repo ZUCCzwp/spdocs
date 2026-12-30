@@ -1,0 +1,119 @@
+---
+title: 'Create Magi 2.5 Per-Task video'
+openapi: 'en/api-reference/specs/magi-25-ac-create.json POST /v1/videos'
+description: 'Create a Magi 2.5 per-task video via POST /v1/videos with model set to magi-2.5-ac.'
+---
+import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
+
+<RequestExample>
+
+```bash Text-to-video
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "magi-2.5-ac",
+    "prompt": "Cinematic aerial shot of a coastal sunset, slow camera push-in, rich lighting",
+    "duration": 10,
+    "aspect_ratio": "16:9",
+    "resolution": "1080p"
+  }'
+```
+
+```bash First and last frame
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "magi-2.5-ac",
+    "prompt": "Camera moves smoothly from the shore toward a distant lighthouse",
+    "duration": 15,
+    "aspect_ratio": "auto",
+    "resolution": "1080p",
+    "first_image": "https://example.com/first.jpg",
+    "last_image": "https://example.com/last.jpg"
+  }'
+```
+
+```bash Multimodal reference
+curl --request POST \
+  --url https://sigrunai.com/v1/videos \
+  --header 'Authorization: Bearer sk_xxx' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "model": "magi-2.5-ac",
+    "prompt": "Use the character from image 1 with camera motion from video 1 and pacing from audio 1",
+    "duration": 20,
+    "aspect_ratio": "16:9",
+    "resolution": "1080p",
+    "images": [
+      "https://example.com/character.jpg"
+    ],
+    "videos": [
+      "https://example.com/motion.mp4"
+    ],
+    "audios": [
+      "https://example.com/bgm.mp3"
+    ]
+  }'
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "code": 20000,
+  "msg": "submitted",
+  "data": {
+    "task_id": "video_xxxxxxxx",
+    "status": "queued",
+    "progress": 0,
+    "model": "magi-2.5-ac",
+    "cost": 1.5,
+    "result": {}
+  }
+}
+```
+
+</ResponseExample>
+
+<ModelLimitsCard model="magi-2.5-ac" locale="en" />
+
+## Models
+
+| `model` | Billing | Duration | Resolution | Aspect ratio |
+| --- | --- | --- | --- | --- |
+| `magi-2.5-ac` | `per_task` | **4–30** seconds | `1080p` | `auto` / `16:9` / `9:16` / `4:3` / `3:4` / `1:1` / `21:9` |
+
+## Billing
+
+Billing is `per_task` (flat fee per video). All durations from **4–30 seconds** share the same price. Check the live price in the [model catalog](/en/api-reference/common/model-catalog) and the `cost` field on create.
+
+## Mode selection
+
+| Mode | How to call |
+| --- | --- |
+| Text-to-video | Omit frames and reference media |
+| First / first + last frame | Pass `first_image` (optional `last_image`), up to **2** images; do not mix with multimodal references |
+| Multimodal reference | Pass `images`, `videos`, and/or `audios` |
+
+Prompts support up to **20,000** characters. Describe each reference’s role and index in `prompt`.
+
+## Reference limits
+
+| Type | Max |
+| --- | --- |
+| Images | **50** |
+| Videos | **10** (2–30s each, ≤ **30s** total) |
+| Audios | **10** (2–30s each, ≤ **30s** total) |
+| Total references | ≤ **70** |
+
+Reference media must be public `https://` URLs.
+
+## Response
+
+A successful create returns the shared task payload (`task_id`, `status`, `cost`, and related fields). After completion, read `result.video_url` from the query endpoint.
