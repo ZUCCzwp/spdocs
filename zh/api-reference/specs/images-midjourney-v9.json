@@ -20,7 +20,7 @@
     "/v1/images": {
       "post": {
         "summary": "创建 midjourney-v9 图片任务",
-        "description": "仅展示 `midjourney-v9` 实际支持的请求参数与线上限制（同步自 `/v1/model/catalog`，时间：2026-12-30 08:18 UTC）。",
+        "description": "仅展示 `midjourney-v9` 实际支持的请求参数与线上限制（同步自 `/v1/model/catalog`，时间：2026-12-30 10:18 UTC）。",
         "operationId": "createImage",
         "tags": [
           "Images"
@@ -275,7 +275,7 @@
             "enum": [
               "midjourney-v9"
             ],
-            "description": "模型 ID。参考单价：`midjourney-v9`: 5.5–11 积分/次",
+            "description": "模型 ID。参考单价：`midjourney-v9`: 7–11.5 积分/次",
             "example": "midjourney-v9"
           },
           "prompt": {

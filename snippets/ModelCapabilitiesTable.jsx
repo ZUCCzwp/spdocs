@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 
-export const CATALOG_UPDATED_AT = "2026-12-30 08:18 UTC";
+export const CATALOG_UPDATED_AT = "2026-12-30 10:18 UTC";
 export const CATALOG_MODELS = [
   {
     "id": "muse-video",
@@ -974,7 +974,7 @@ export const CATALOG_MODELS = [
     "kind": "image",
     "docPath": "api-reference/images/midjourney-v9",
     "priceMode": "per_task",
-    "price": "5.5–11 积分/次",
+    "price": "7–11.5 积分/次",
     "resolutions": [
       "1k",
       "2k"
