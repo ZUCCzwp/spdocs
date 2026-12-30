@@ -251,7 +251,7 @@
             "source": "curl --request POST \\\n  --url https://sigrunai.com/v1/videos \\\n  --header 'Authorization: Bearer sk_xxx' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"model\": \"happywan\",\n    \"prompt\": \"Sunset over the ocean, slow camera push-in, golden light\",\n    \"duration\": 4,\n    \"aspect_ratio\": \"16:9\",\n    \"resolution\": \"480p\"\n  }'"
           }
         ],
-        "description": "Shows only fields and live limits supported by `happywan` (synced from `/v1/model/catalog` at 2026-12-29 21:43 UTC)."
+        "description": "Shows only fields and live limits supported by `happywan` (synced from `/v1/model/catalog` at 2026-12-30 08:18 UTC)."
       }
     }
   },
@@ -276,7 +276,7 @@
             "enum": [
               "happywan"
             ],
-            "description": "Model ID. Live unit price: `happywan`: 1–2.4 credits/s",
+            "description": "Model ID. Live unit price: `happywan`: 1.2–3.2 credits/s",
             "example": "happywan"
           },
           "prompt": {

@@ -251,7 +251,7 @@
             "source": "curl --request POST \\\n  --url https://sigrunai.com/v1/videos \\\n  --header 'Authorization: Bearer sk_xxx' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"model\": \"happywan\",\n    \"prompt\": \"海边日落，镜头缓慢推进，金色阳光洒在海面上\",\n    \"duration\": 4,\n    \"aspect_ratio\": \"16:9\",\n    \"resolution\": \"480p\"\n  }'"
           }
         ],
-        "description": "仅展示 `happywan` 实际支持的请求参数与线上限制（同步自 `/v1/model/catalog`，时间：2026-12-29 21:43 UTC）。"
+        "description": "仅展示 `happywan` 实际支持的请求参数与线上限制（同步自 `/v1/model/catalog`，时间：2026-12-30 08:18 UTC）。"
       }
     }
   },
@@ -276,7 +276,7 @@
             "enum": [
               "happywan"
             ],
-            "description": "模型 ID。参考单价：`happywan`: 1–2.4 积分/s",
+            "description": "模型 ID。参考单价：`happywan`: 1.2–3.2 积分/s",
             "example": "happywan"
           },
           "prompt": {
