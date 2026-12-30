@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 
-export const CATALOG_UPDATED_AT = "2026-12-27 14:13 UTC";
+export const CATALOG_UPDATED_AT = "2026-12-30 03:01 UTC";
 export const CATALOG_MODELS = [
   {
     "id": "muse-video",
@@ -340,7 +340,7 @@ export const CATALOG_MODELS = [
     "kind": "video",
     "docPath": "api-reference/seedance/25/create-720p-ac",
     "priceMode": "per_task",
-    "price": "33–37 积分/次",
+    "price": "37 积分/次",
     "resolutions": [
       "720p"
     ],
@@ -545,10 +545,11 @@ export const CATALOG_MODELS = [
     "kind": "video",
     "docPath": "api-reference/minimax-h3/create",
     "priceMode": "per_second",
-    "price": "0.35–0.4 积分/s",
+    "price": "0.35–1.2 积分/s",
     "resolutions": [
       "480p",
-      "768p"
+      "768p",
+      "2K"
     ],
     "ratios": [
       "16:9",
@@ -595,13 +596,14 @@ export const CATALOG_MODELS = [
     "remark": "异步；按张统一价，quality 不影响单价"
   },
   {
-    "id": "wan3-ac",
-    "name": "Wan 3 按次",
+    "id": "happywan-ac",
+    "name": "Happy Wan 按次",
     "kind": "video",
-    "docPath": "api-reference/wan/create-ac",
+    "docPath": "api-reference/common/model-catalog",
     "priceMode": "per_task",
-    "price": "34–45 积分/次",
+    "price": "40–90 积分/次",
     "resolutions": [
+      "480p",
       "720p",
       "1080p"
     ],
@@ -610,14 +612,16 @@ export const CATALOG_MODELS = [
       "9:16",
       "4:3",
       "3:4",
-      "1:1"
+      "21:9",
+      "1:1",
+      "auto"
     ],
-    "durationText": "5s, 15s, 25s, 30s",
-    "refImages": 10,
-    "refVideos": 5,
-    "refAudios": 5,
-    "supportsFrames": false,
-    "remark": "按次；参考视频不收费；"
+    "durationText": "2–45s",
+    "refImages": 50,
+    "refVideos": 10,
+    "refAudios": 10,
+    "supportsFrames": true,
+    "remark": "参考视频不加收费用"
   },
   {
     "id": "nano-banana-2",
@@ -647,34 +651,6 @@ export const CATALOG_MODELS = [
     "refAudios": 0,
     "supportsFrames": false,
     "remark": "异步，按张计费"
-  },
-  {
-    "id": "happywan",
-    "name": "HappyWan",
-    "kind": "video",
-    "docPath": "api-reference/happywan/create",
-    "priceMode": "per_second",
-    "price": "1–2.4 积分/s",
-    "resolutions": [
-      "480p",
-      "720p",
-      "1080p"
-    ],
-    "ratios": [
-      "16:9",
-      "9:16",
-      "4:3",
-      "3:4",
-      "1:1",
-      "21:9",
-      "adaptive"
-    ],
-    "durationText": "10–45s",
-    "refImages": 50,
-    "refVideos": 10,
-    "refAudios": 10,
-    "supportsFrames": true,
-    "remark": "参考视频不额外计费；"
   },
   {
     "id": "nano-banana-2.1",
@@ -821,7 +797,7 @@ export const CATALOG_MODELS = [
     "kind": "image",
     "docPath": "api-reference/images/seedream-5.5",
     "priceMode": "per_task",
-    "price": "0.8–1 积分/次",
+    "price": "1.1–1.6 积分/次",
     "resolutions": [
       "1K",
       "2K"
@@ -870,6 +846,22 @@ export const CATALOG_MODELS = [
     "remark": "按次；每次 1 张；文生 / 参考图最多 10 张；比例可省略"
   },
   {
+    "id": "deepseek-v4.1-flash",
+    "name": "DeepSeek V4.1 Flash",
+    "kind": "video",
+    "docPath": "api-reference/common/model-catalog",
+    "priceMode": "pay_as_you_go",
+    "price": "0.5 积分/次",
+    "resolutions": [],
+    "ratios": [],
+    "durationText": "—",
+    "refImages": 0,
+    "refVideos": 0,
+    "refAudios": 0,
+    "supportsFrames": false,
+    "remark": "DeepSeek V4.1 Flash 对话模型，按百万 tokens 计费（小S助手 / 画布 / OpenAPI /v1/chat/completions）"
+  },
+  {
     "id": "pixverse-v7",
     "name": "PixVerse V7",
     "kind": "video",
@@ -895,6 +887,58 @@ export const CATALOG_MODELS = [
     "refAudios": 5,
     "supportsFrames": true,
     "remark": "按次；720p；时长 3–60 秒（默认 5）；文生 / 参考图≤30 / 参考视频≤0 / 参考音频≤5；支持首尾帧（与参考素材互斥）；默认开音效"
+  },
+  {
+    "id": "magi-2.5-ac",
+    "name": "MAGI-2.5 按次",
+    "kind": "video",
+    "docPath": "api-reference/common/model-catalog",
+    "priceMode": "per_task",
+    "price": "17 积分/次",
+    "resolutions": [
+      "1080p"
+    ],
+    "ratios": [
+      "auto",
+      "16:9",
+      "9:16",
+      "4:3",
+      "3:4",
+      "1:1",
+      "21:9"
+    ],
+    "durationText": "4–30s",
+    "refImages": 50,
+    "refVideos": 10,
+    "refAudios": 10,
+    "supportsFrames": true,
+    "remark": "提示词最长 20,000 字符；视频单段2–30s，累计≤30s]；音频≤10 [单段2–30s，累计≤30s]；"
+  },
+  {
+    "id": "kling-4.5-ac",
+    "name": "Kling 4.5 按次",
+    "kind": "video",
+    "docPath": "api-reference/common/model-catalog",
+    "priceMode": "per_task",
+    "price": "12 积分/次",
+    "resolutions": [
+      "480p"
+    ],
+    "ratios": [
+      "auto",
+      "16:9",
+      "9:16",
+      "4:3",
+      "3:4",
+      "1:1",
+      "21:9"
+    ],
+    "durationText": "3–45s",
+    "refImages": 10,
+    "refVideos": 0,
+    "refAudios": 0,
+    "supportsFrames": true,
+    "remark": ""
   },
   {
     "id": "midjourney-v9",
