@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 
-export const CATALOG_UPDATED_AT = "2026-12-30 10:18 UTC";
+export const CATALOG_UPDATED_AT = "2026-12-30 18:16 UTC";
 export const CATALOG_MODELS = [
   {
     "id": "muse-video",
@@ -974,7 +974,7 @@ export const CATALOG_MODELS = [
     "kind": "image",
     "docPath": "api-reference/images/midjourney-v9",
     "priceMode": "per_task",
-    "price": "7–11.5 积分/次",
+    "price": "7–15 积分/次",
     "resolutions": [
       "1k",
       "2k"
@@ -998,31 +998,6 @@ export const CATALOG_MODELS = [
     "refAudios": 0,
     "supportsFrames": false,
     "remark": "支持 1K/2K；参考图≤5；文生 / 混图 / 反推 / 放大 / 变体等后续动作；按次计费"
-  },
-  {
-    "id": "magi-2",
-    "name": "MAGI-2",
-    "kind": "video",
-    "docPath": "api-reference/magi-2/create",
-    "priceMode": "per_second",
-    "price": "1.5 积分/s",
-    "resolutions": [
-      "1080p"
-    ],
-    "ratios": [
-      "16:9",
-      "9:16",
-      "4:3",
-      "3:4",
-      "1:1",
-      "21:9"
-    ],
-    "durationText": "4–30s",
-    "refImages": 10,
-    "refVideos": 5,
-    "refAudios": 5,
-    "supportsFrames": false,
-    "remark": ""
   },
   {
     "id": "video-recast",
