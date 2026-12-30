@@ -20,7 +20,7 @@
     "/v1/images": {
       "post": {
         "summary": "Create muse-image image task",
-        "description": "Shows only fields and live limits supported by `muse-image` (synced from `/v1/model/catalog` at 2026-12-30 02:26 UTC).",
+        "description": "Shows only fields and live limits supported by `muse-image` (synced from `/v1/model/catalog` at 2026-12-30 03:01 UTC).",
         "operationId": "createImage",
         "tags": [
           "Images"
@@ -275,7 +275,7 @@
             "enum": [
               "muse-image"
             ],
-            "description": "Model ID. Live unit price: `muse-image`: 0.5 credits/task",
+            "description": "Model ID. Live unit price: `muse-image`: 0.2 credits/task",
             "example": "muse-image"
           },
           "prompt": {
