@@ -7,7 +7,7 @@ import { ModelLimitsCard } from '/snippets/ModelCapabilitiesTable.jsx';
 
 <RequestExample>
 
-```bash Text-to-video (20s, 480p)
+```bash Text-to-video (4s, 480p)
 curl --request POST \
   --url https://sigrunai.com/v1/videos \
   --header 'Authorization: Bearer sk_xxx' \
@@ -15,7 +15,7 @@ curl --request POST \
   --data '{
     "model": "happywan",
     "prompt": "Morning mist lifting over a lake, distant mountains emerging, slow camera push-in",
-    "duration": 20,
+    "duration": 4,
     "aspect_ratio": "16:9",
     "resolution": "480p"
   }'
@@ -80,11 +80,16 @@ curl --request POST \
 
 | `model` | Billing | Duration | Resolution |
 | --- | --- | --- | --- |
-| `happywan` | `per_second` | **20–45** seconds | `480p` / `720p` / `1080p` (default `480p`) |
+| `happywan` | `per_second` | **4–45** seconds (default `4`s) | `480p` / `720p` / `1080p` (default `480p`) |
 
 ## Billing
 
-Billing is `per_second`. Pick the tier with `resolution`; cost = unit price for that resolution × requested duration. Check the live unit price in the [model catalog](/en/api-reference/common/model-catalog) and the `cost` field on create. Output includes audio by default.
+Billing is `per_second`. Pick the tier with `resolution`:
+
+- **Without reference videos**: `cost = unit price × output duration`
+- **With reference videos**: `cost = unit price × (output duration + reference video duration)` (each reference video duration is rounded up to whole seconds; if probing fails at create time, 30 seconds are pre-held and settled after completion)
+
+Check the live unit price in the [model catalog](/en/api-reference/common/model-catalog) and the `cost` field on create. Output includes audio by default.
 
 ## Mode selection
 
@@ -101,7 +106,7 @@ Billing is `per_second`. Pick the tier with `resolution`; cost = unit price for 
 | Type | Max |
 | --- | --- |
 | Images | **50** |
-| Videos | **1** |
+| Videos | **10** |
 | Audios | **10** |
 
 Reference media must be public `https://` URLs.
