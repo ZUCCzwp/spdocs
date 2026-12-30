@@ -46,7 +46,7 @@
               "example": {
                 "model": "happywan",
                 "prompt": "Sunset over the ocean, slow camera push-in, golden light",
-                "duration": 10,
+                "duration": 4,
                 "aspect_ratio": "16:9",
                 "resolution": "480p"
               }
@@ -251,7 +251,7 @@
             "source": "curl --request POST \\\n  --url https://sigrunai.com/v1/videos \\\n  --header 'Authorization: Bearer sk_xxx' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"model\": \"seedance2.5\",\n    \"prompt\": \"A cat walking in sunlight\",\n    \"duration\": 5,\n    \"aspect_ratio\": \"16:9\",\n    \"resolution\": \"720p\"\n  }'"
           }
         ],
-        "description": "Shows only fields and live limits supported by `happywan` (synced from `/v1/model/catalog` at 2026-12-29 21:43 UTC)."
+        "description": "Shows only fields and live limits supported by `happywan` (synced from `/v1/model/catalog` at 2026-12-30 08:18 UTC)."
       }
     }
   },
@@ -276,7 +276,7 @@
             "enum": [
               "happywan"
             ],
-            "description": "Model ID. Live unit price: `happywan`: 1–2.4 credits/s",
+            "description": "Model ID. Live unit price: `happywan`: 1.2–3.2 credits/s",
             "example": "happywan"
           },
           "prompt": {
@@ -286,10 +286,10 @@
           },
           "duration": {
             "type": "integer",
-            "minimum": 10,
+            "minimum": 4,
             "maximum": 45,
-            "description": "Duration in seconds (10–45)",
-            "example": 10
+            "description": "Duration in seconds (4–45)",
+            "example": 4
           },
           "aspect_ratio": {
             "type": "string",

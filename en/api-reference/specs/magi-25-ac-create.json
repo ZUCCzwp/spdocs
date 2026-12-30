@@ -2,13 +2,13 @@
   "openapi": "3.1.0",
   "info": {
     "title": "SigrunAI OpenAPI",
-    "description": "Async image and video generation. Poll task_id after creation; output URLs remain available for about 3 days.",
+    "description": "异步图片与视频生成。创建后轮询 task_id；结果 URL 约保留 3 天。",
     "version": "1.0.0"
   },
   "servers": [
     {
       "url": "https://sigrunai.com",
-      "description": "SigrunAI production"
+      "description": "SigrunAI 生产环境"
     }
   ],
   "security": [
@@ -20,7 +20,7 @@
     "/v1/videos": {
       "post": {
         "summary": "Create magi-2.5-ac video task",
-        "operationId": "createMagi25AcVideo",
+        "operationId": "createVideo",
         "tags": [
           "Videos"
         ],
@@ -33,7 +33,7 @@
               "type": "string",
               "maxLength": 255
             },
-            "description": "Optional. Retrying with the same key and body within 24 hours replays the original task response without double charging."
+            "description": "Optional. Retrying with the same key and request body under the same API key within 24 hours returns the original successful response (with Idempotent-Replayed: true) without charging again."
           }
         ],
         "requestBody": {
@@ -45,8 +45,8 @@
               },
               "example": {
                 "model": "magi-2.5-ac",
-                "prompt": "Cinematic aerial shot of a coastal sunset, slow camera push-in, rich lighting",
-                "duration": 10,
+                "prompt": "Sunset over the ocean, slow camera push-in, golden light",
+                "duration": 4,
                 "aspect_ratio": "16:9",
                 "resolution": "1080p"
               }
@@ -65,71 +65,180 @@
             }
           },
           "400": {
-            "description": "Invalid parameters",
+            "description": "Invalid params, or the body could not be parsed",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "invalid_json": {
+                    "summary": "Invalid JSON",
+                    "value": {
+                      "code": 400,
+                      "msg": "invalid JSON body",
+                      "error": {
+                        "message": "invalid JSON body",
+                        "type": "invalid_request_error",
+                        "code": "invalid_json"
+                      }
+                    }
+                  },
+                  "missing_prompt": {
+                    "summary": "Missing prompt",
+                    "value": {
+                      "code": 400,
+                      "msg": "prompt 不能为空",
+                      "error": {
+                        "message": "prompt 不能为空",
+                        "type": "invalid_request_error",
+                        "code": "invalid_request"
+                      }
+                    }
+                  }
                 }
               }
             }
           },
           "401": {
-            "description": "Missing or invalid API key",
+            "description": "API key missing, invalid, disabled, or expired",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "Incorrect API key provided",
+                  "error": {
+                    "message": "Incorrect API key provided",
+                    "type": "invalid_request_error",
+                    "code": "invalid_api_key"
+                  }
                 }
               }
             }
           },
           "402": {
-            "description": "Insufficient balance or API key quota exceeded",
+            "description": "Account credits insufficient, or API key quota exhausted",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "insufficient_balance": {
+                    "summary": "Insufficient balance",
+                    "value": {
+                      "code": 402,
+                      "msg": "余额不足",
+                      "error": {
+                        "message": "余额不足",
+                        "type": "insufficient_quota",
+                        "code": "insufficient_quota"
+                      }
+                    }
+                  },
+                  "key_quota": {
+                    "summary": "Key quota exhausted",
+                    "value": {
+                      "code": 402,
+                      "msg": "API key quota exceeded",
+                      "error": {
+                        "message": "API key quota exceeded",
+                        "type": "insufficient_quota",
+                        "code": "insufficient_quota"
+                      }
+                    }
+                  }
                 }
               }
             }
           },
           "404": {
-            "description": "Model not found",
+            "description": "Unknown model",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 404,
+                  "msg": "模型不存在",
+                  "error": {
+                    "message": "模型不存在",
+                    "type": "invalid_request_error",
+                    "code": "model_not_found"
+                  }
                 }
               }
             }
           },
           "409": {
-            "description": "Idempotency key conflict or request in progress",
+            "description": "Idempotency key conflict, or an earlier request with the same key is still in progress",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "idempotency_conflict": {
+                    "summary": "Idempotency key conflict",
+                    "value": {
+                      "code": 409,
+                      "msg": "Idempotency-Key 已用于不同请求",
+                      "error": {
+                        "message": "Idempotency-Key 已用于不同请求",
+                        "type": "invalid_request_error",
+                        "code": "idempotency_conflict"
+                      }
+                    }
+                  },
+                  "idempotency_in_progress": {
+                    "summary": "Request still in progress",
+                    "value": {
+                      "code": 409,
+                      "msg": "相同 Idempotency-Key 的请求仍在处理中，请稍后重试",
+                      "error": {
+                        "message": "相同 Idempotency-Key 的请求仍在处理中，请稍后重试",
+                        "type": "invalid_request_error",
+                        "code": "idempotency_in_progress"
+                      }
+                    }
+                  }
                 }
               }
             }
           },
           "429": {
-            "description": "Rate limit exceeded",
+            "description": "Too many requests",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "Rate limit exceeded"
                 }
               }
             }
           },
           "500": {
-            "description": "Server error or service temporarily unavailable",
+            "description": "Server error, or the service is temporarily unavailable",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 500,
+                  "msg": "服务暂不可用",
+                  "error": {
+                    "message": "服务暂不可用",
+                    "type": "api_error",
+                    "code": "internal_error"
+                  }
                 }
               }
             }
@@ -139,10 +248,10 @@
           {
             "lang": "bash",
             "label": "curl",
-            "source": "curl --request POST \\\n  --url https://sigrunai.com/v1/videos \\\n  --header 'Authorization: Bearer sk_xxx' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"model\": \"magi-2.5-ac\",\n    \"prompt\": \"Cinematic aerial shot of a coastal sunset, slow camera push-in, rich lighting\",\n    \"duration\": 10,\n    \"aspect_ratio\": \"16:9\",\n    \"resolution\": \"1080p\"\n  }'"
+            "source": "curl --request POST \\\n  --url https://sigrunai.com/v1/videos \\\n  --header 'Authorization: Bearer sk_xxx' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"model\": \"seedance2.5\",\n    \"prompt\": \"A cat walking in sunlight\",\n    \"duration\": 5,\n    \"aspect_ratio\": \"16:9\",\n    \"resolution\": \"720p\"\n  }'"
           }
         ],
-        "description": "Create a `magi-2.5-ac` per-task video (1080p, 4–30 seconds, full multimodal references)."
+        "description": "Shows only fields and live limits supported by `magi-2.5-ac` (synced from `/v1/model/catalog` at 2026-12-30 08:18 UTC)."
       }
     }
   },
@@ -152,15 +261,14 @@
         "type": "http",
         "scheme": "bearer",
         "bearerFormat": "API Key",
-        "description": "API key created in the console: Bearer sk_xxx"
+        "description": "控制台创建的 API Key，格式：Bearer sk_xxx"
       }
     },
     "schemas": {
       "VideoCreateRequest": {
         "type": "object",
         "required": [
-          "model",
-          "prompt"
+          "model"
         ],
         "properties": {
           "model": {
@@ -168,21 +276,20 @@
             "enum": [
               "magi-2.5-ac"
             ],
-            "description": "Model ID (flat per-task billing; see the model catalog and create response cost).",
+            "description": "Model ID. Live unit price: `magi-2.5-ac`: 17 credits/task",
             "example": "magi-2.5-ac"
           },
           "prompt": {
             "type": "string",
-            "maxLength": 20000,
-            "description": "Generation prompt, up to 20,000 characters",
-            "example": "Cinematic aerial shot of a coastal sunset, slow camera push-in, rich lighting"
+            "description": "Generation prompt (required for text-to-video; optional with first_image)",
+            "example": "Sunset over the ocean, slow camera push-in, golden light"
           },
           "duration": {
             "type": "integer",
             "minimum": 4,
             "maximum": 30,
-            "description": "Video duration in seconds (4–30, flat fee)",
-            "example": 10
+            "description": "Duration in seconds (4–30)",
+            "example": 4
           },
           "aspect_ratio": {
             "type": "string",
@@ -195,7 +302,7 @@
               "1:1",
               "21:9"
             ],
-            "description": "Aspect ratio: auto / 16:9 / 9:16 / 4:3 / 3:4 / 1:1 / 21:9",
+            "description": "Aspect ratio (auto / 16:9 / 9:16 / 4:3 / 3:4 / 1:1 / 21:9)",
             "example": "16:9"
           },
           "resolution": {
@@ -203,18 +310,18 @@
             "enum": [
               "1080p"
             ],
-            "description": "Resolution (1080p only)",
+            "description": "Resolution (1080p)",
             "example": "1080p"
           },
           "first_image": {
             "type": "string",
             "format": "uri",
-            "description": "First-frame public https:// URL (cannot be mixed with multimodal references)"
+            "description": "First-frame public https:// URL"
           },
           "last_image": {
             "type": "string",
             "format": "uri",
-            "description": "Last-frame public https:// URL (requires first_image; cannot be mixed with multimodal references)"
+            "description": "Last-frame public https:// URL (requires first_image)"
           },
           "images": {
             "type": "array",
@@ -223,7 +330,7 @@
               "format": "uri"
             },
             "maxItems": 50,
-            "description": "Reference image URLs, up to 50 (≤70 total references)"
+            "description": "Reference image URLs, max 50"
           },
           "videos": {
             "type": "array",
@@ -232,7 +339,7 @@
               "format": "uri"
             },
             "maxItems": 10,
-            "description": "Reference video URLs, up to 10 (2–30s each, ≤30s total)"
+            "description": "Reference video URLs, max 10"
           },
           "audios": {
             "type": "array",
@@ -241,20 +348,56 @@
               "format": "uri"
             },
             "maxItems": 10,
-            "description": "Reference audio URLs, up to 10 (2–30s each, ≤30s total)"
+            "description": "Reference audio URLs, max 10"
           },
           "smart_queue": {
             "type": "boolean",
             "default": false,
-            "description": "Optional. When true, keeps task queued if recent success rate is low."
+            "description": "Optional. Keep queued during low success rate and submit after recovery"
           }
         }
       },
       "TaskResult": {
         "type": "object",
         "properties": {
+          "image_url": {
+            "type": "string"
+          },
+          "image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Multi-image results (for example Midjourney candidates)"
+          },
           "video_url": {
             "type": "string"
+          },
+          "buttons": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "custom_id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Midjourney follow-up buttons"
+          },
+          "descriptions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Text from Midjourney describe"
+          },
+          "mj_task_id": {
+            "type": "string",
+            "description": "Midjourney task id for follow-up actions"
           }
         }
       },
@@ -266,7 +409,7 @@
           },
           "status": {
             "type": "string",
-            "description": "queued / processing / completed / failed"
+            "description": "queued / processing / completed / failed 等"
           },
           "progress": {
             "type": "integer"
@@ -310,7 +453,8 @@
         "type": "object",
         "properties": {
           "code": {
-            "type": "integer"
+            "type": "integer",
+            "description": "On HTTP 200, success is 20000. On failure, JSON code matches the HTTP status"
           },
           "msg": {
             "type": "string"

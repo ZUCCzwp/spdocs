@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 
-export const CATALOG_UPDATED_AT = "2026-12-30 03:01 UTC";
+export const CATALOG_UPDATED_AT = "2026-12-30 08:18 UTC";
 export const CATALOG_MODELS = [
   {
     "id": "muse-video",
@@ -653,6 +653,34 @@ export const CATALOG_MODELS = [
     "remark": "异步，按张计费"
   },
   {
+    "id": "happywan",
+    "name": "HappyWan",
+    "kind": "video",
+    "docPath": "api-reference/happywan/create",
+    "priceMode": "per_second",
+    "price": "1.2–3.2 积分/s",
+    "resolutions": [
+      "480p",
+      "720p",
+      "1080p"
+    ],
+    "ratios": [
+      "16:9",
+      "9:16",
+      "4:3",
+      "3:4",
+      "1:1",
+      "21:9",
+      "adaptive"
+    ],
+    "durationText": "4–45s",
+    "refImages": 50,
+    "refVideos": 10,
+    "refAudios": 10,
+    "supportsFrames": true,
+    "remark": "参考视频需要额外计费；总时长=参考视频时长+输出视频时长；"
+  },
+  {
     "id": "nano-banana-2.1",
     "name": "Nano Banana 2.1",
     "kind": "image",
@@ -946,7 +974,7 @@ export const CATALOG_MODELS = [
     "kind": "image",
     "docPath": "api-reference/images/midjourney-v9",
     "priceMode": "per_task",
-    "price": "7–11.5 积分/次",
+    "price": "5.5–11 积分/次",
     "resolutions": [
       "1k",
       "2k"
@@ -970,32 +998,6 @@ export const CATALOG_MODELS = [
     "refAudios": 0,
     "supportsFrames": false,
     "remark": "支持 1K/2K；参考图≤5；文生 / 混图 / 反推 / 放大 / 变体等后续动作；按次计费"
-  },
-  {
-    "id": "kling-4.5",
-    "name": "Kling 4.5",
-    "kind": "video",
-    "docPath": "api-reference/kling45/create",
-    "priceMode": "per_second",
-    "price": "2–4 积分/s",
-    "resolutions": [
-      "480p",
-      "1080p"
-    ],
-    "ratios": [
-      "21:9",
-      "16:9",
-      "4:3",
-      "1:1",
-      "3:4",
-      "9:16"
-    ],
-    "durationText": "4–45s",
-    "refImages": 2,
-    "refVideos": 0,
-    "refAudios": 0,
-    "supportsFrames": true,
-    "remark": ""
   },
   {
     "id": "magi-2",

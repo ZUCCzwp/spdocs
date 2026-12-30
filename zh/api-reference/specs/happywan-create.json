@@ -46,7 +46,7 @@
               "example": {
                 "model": "happywan",
                 "prompt": "海边日落，镜头缓慢推进，金色阳光洒在海面上",
-                "duration": 10,
+                "duration": 4,
                 "aspect_ratio": "16:9",
                 "resolution": "480p"
               }
@@ -251,7 +251,7 @@
             "source": "curl --request POST \\\n  --url https://sigrunai.com/v1/videos \\\n  --header 'Authorization: Bearer sk_xxx' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"model\": \"seedance2.5\",\n    \"prompt\": \"一只猫在阳光下走动\",\n    \"duration\": 5,\n    \"aspect_ratio\": \"16:9\",\n    \"resolution\": \"720p\"\n  }'"
           }
         ],
-        "description": "仅展示 `happywan` 实际支持的请求参数与线上限制（同步自 `/v1/model/catalog`，时间：2026-12-29 21:43 UTC）。"
+        "description": "仅展示 `happywan` 实际支持的请求参数与线上限制（同步自 `/v1/model/catalog`，时间：2026-12-30 08:18 UTC）。"
       }
     }
   },
@@ -276,7 +276,7 @@
             "enum": [
               "happywan"
             ],
-            "description": "模型 ID。参考单价：`happywan`: 1–2.4 积分/s",
+            "description": "模型 ID。参考单价：`happywan`: 1.2–3.2 积分/s",
             "example": "happywan"
           },
           "prompt": {
@@ -286,10 +286,10 @@
           },
           "duration": {
             "type": "integer",
-            "minimum": 10,
+            "minimum": 4,
             "maximum": 45,
-            "description": "视频时长（秒），支持 10–45 秒",
-            "example": 10
+            "description": "视频时长（秒），支持 4–45 秒",
+            "example": 4
           },
           "aspect_ratio": {
             "type": "string",

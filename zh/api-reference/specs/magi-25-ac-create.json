@@ -20,7 +20,7 @@
     "/v1/videos": {
       "post": {
         "summary": "创建 magi-2.5-ac 视频任务",
-        "operationId": "createMagi25AcVideo",
+        "operationId": "createVideo",
         "tags": [
           "Videos"
         ],
@@ -45,8 +45,8 @@
               },
               "example": {
                 "model": "magi-2.5-ac",
-                "prompt": "电影级航拍海滨日落，镜头缓慢推进，细腻光影",
-                "duration": 10,
+                "prompt": "海边日落，镜头缓慢推进，金色阳光洒在海面上",
+                "duration": 4,
                 "aspect_ratio": "16:9",
                 "resolution": "1080p"
               }
@@ -70,6 +70,32 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "invalid_json": {
+                    "summary": "非法 JSON",
+                    "value": {
+                      "code": 400,
+                      "msg": "invalid JSON body",
+                      "error": {
+                        "message": "invalid JSON body",
+                        "type": "invalid_request_error",
+                        "code": "invalid_json"
+                      }
+                    }
+                  },
+                  "missing_prompt": {
+                    "summary": "缺少 prompt",
+                    "value": {
+                      "code": 400,
+                      "msg": "prompt 不能为空",
+                      "error": {
+                        "message": "prompt 不能为空",
+                        "type": "invalid_request_error",
+                        "code": "invalid_request"
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -80,6 +106,15 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 401,
+                  "msg": "Incorrect API key provided",
+                  "error": {
+                    "message": "Incorrect API key provided",
+                    "type": "invalid_request_error",
+                    "code": "invalid_api_key"
+                  }
                 }
               }
             }
@@ -90,6 +125,32 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "insufficient_balance": {
+                    "summary": "余额不足",
+                    "value": {
+                      "code": 402,
+                      "msg": "余额不足",
+                      "error": {
+                        "message": "余额不足",
+                        "type": "insufficient_quota",
+                        "code": "insufficient_quota"
+                      }
+                    }
+                  },
+                  "key_quota": {
+                    "summary": "Key 额度用尽",
+                    "value": {
+                      "code": 402,
+                      "msg": "API key quota exceeded",
+                      "error": {
+                        "message": "API key quota exceeded",
+                        "type": "insufficient_quota",
+                        "code": "insufficient_quota"
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -100,6 +161,15 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 404,
+                  "msg": "模型不存在",
+                  "error": {
+                    "message": "模型不存在",
+                    "type": "invalid_request_error",
+                    "code": "model_not_found"
+                  }
                 }
               }
             }
@@ -110,6 +180,32 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/PlatformError"
+                },
+                "examples": {
+                  "idempotency_conflict": {
+                    "summary": "幂等键冲突",
+                    "value": {
+                      "code": 409,
+                      "msg": "Idempotency-Key 已用于不同请求",
+                      "error": {
+                        "message": "Idempotency-Key 已用于不同请求",
+                        "type": "invalid_request_error",
+                        "code": "idempotency_conflict"
+                      }
+                    }
+                  },
+                  "idempotency_in_progress": {
+                    "summary": "请求仍在处理中",
+                    "value": {
+                      "code": 409,
+                      "msg": "相同 Idempotency-Key 的请求仍在处理中，请稍后重试",
+                      "error": {
+                        "message": "相同 Idempotency-Key 的请求仍在处理中，请稍后重试",
+                        "type": "invalid_request_error",
+                        "code": "idempotency_in_progress"
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -120,6 +216,10 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 429,
+                  "msg": "Rate limit exceeded"
                 }
               }
             }
@@ -130,6 +230,15 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/PlatformError"
+                },
+                "example": {
+                  "code": 500,
+                  "msg": "服务暂不可用",
+                  "error": {
+                    "message": "服务暂不可用",
+                    "type": "api_error",
+                    "code": "internal_error"
+                  }
                 }
               }
             }
@@ -139,10 +248,10 @@
           {
             "lang": "bash",
             "label": "curl",
-            "source": "curl --request POST \\\n  --url https://sigrunai.com/v1/videos \\\n  --header 'Authorization: Bearer sk_xxx' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"model\": \"magi-2.5-ac\",\n    \"prompt\": \"电影级航拍海滨日落，镜头缓慢推进，细腻光影\",\n    \"duration\": 10,\n    \"aspect_ratio\": \"16:9\",\n    \"resolution\": \"1080p\"\n  }'"
+            "source": "curl --request POST \\\n  --url https://sigrunai.com/v1/videos \\\n  --header 'Authorization: Bearer sk_xxx' \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"model\": \"seedance2.5\",\n    \"prompt\": \"一只猫在阳光下走动\",\n    \"duration\": 5,\n    \"aspect_ratio\": \"16:9\",\n    \"resolution\": \"720p\"\n  }'"
           }
         ],
-        "description": "创建 `magi-2.5-ac` 按次一口价视频任务（1080p，4–30 秒，满参全模态参考）。"
+        "description": "仅展示 `magi-2.5-ac` 实际支持的请求参数与线上限制（同步自 `/v1/model/catalog`，时间：2026-12-30 08:18 UTC）。"
       }
     }
   },
@@ -159,8 +268,7 @@
       "VideoCreateRequest": {
         "type": "object",
         "required": [
-          "model",
-          "prompt"
+          "model"
         ],
         "properties": {
           "model": {
@@ -168,21 +276,20 @@
             "enum": [
               "magi-2.5-ac"
             ],
-            "description": "模型 ID（按条一口价，实际单价以模型目录与响应 cost 为准）",
+            "description": "模型 ID。参考单价：`magi-2.5-ac`: 17 积分/次",
             "example": "magi-2.5-ac"
           },
           "prompt": {
             "type": "string",
-            "maxLength": 20000,
-            "description": "生成提示词，最长 20,000 字符",
-            "example": "电影级航拍海滨日落，镜头缓慢推进，细腻光影"
+            "description": "生成提示词（纯文生视频必填，仅首帧时可省略）",
+            "example": "海边日落，镜头缓慢推进，金色阳光洒在海面上"
           },
           "duration": {
             "type": "integer",
             "minimum": 4,
             "maximum": 30,
-            "description": "视频时长（秒），支持 4–30 秒满时长同价",
-            "example": 10
+            "description": "视频时长（秒），支持 4–30 秒",
+            "example": 4
           },
           "aspect_ratio": {
             "type": "string",
@@ -203,18 +310,18 @@
             "enum": [
               "1080p"
             ],
-            "description": "分辨率，固定支持 1080p",
+            "description": "分辨率，支持 1080p",
             "example": "1080p"
           },
           "first_image": {
             "type": "string",
             "format": "uri",
-            "description": "首帧图片公网 https:// URL（不与多模态参考混用）"
+            "description": "首帧图片公网 https:// URL"
           },
           "last_image": {
             "type": "string",
             "format": "uri",
-            "description": "尾帧图片公网 https:// URL（需同时传入 first_image，不与多模态参考混用）"
+            "description": "尾帧图片公网 https:// URL（需同时传入 first_image）"
           },
           "images": {
             "type": "array",
@@ -223,7 +330,7 @@
               "format": "uri"
             },
             "maxItems": 50,
-            "description": "参考图片 URL 数组，最多 50 张（单次总参考 ≤70）"
+            "description": "参考图 URL 数组，最多 50 张"
           },
           "videos": {
             "type": "array",
@@ -232,7 +339,7 @@
               "format": "uri"
             },
             "maxItems": 10,
-            "description": "参考视频 URL 数组，最多 10 段（单段 2–30 秒，累计 ≤30 秒）"
+            "description": "参考视频 URL 数组，最多 10 个"
           },
           "audios": {
             "type": "array",
@@ -241,7 +348,7 @@
               "format": "uri"
             },
             "maxItems": 10,
-            "description": "参考音频 URL 数组，最多 10 段（单段 2–30 秒，累计 ≤30 秒）"
+            "description": "参考音频 URL 数组，最多 10 段"
           },
           "smart_queue": {
             "type": "boolean",
@@ -253,8 +360,44 @@
       "TaskResult": {
         "type": "object",
         "properties": {
+          "image_url": {
+            "type": "string"
+          },
+          "image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "多图结果（如 Midjourney 候选）"
+          },
           "video_url": {
             "type": "string"
+          },
+          "buttons": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "custom_id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Midjourney 后续动作按钮"
+          },
+          "descriptions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Midjourney describe 返回的文字"
+          },
+          "mj_task_id": {
+            "type": "string",
+            "description": "Midjourney 后续动作可用的任务号"
           }
         }
       },
@@ -310,7 +453,8 @@
         "type": "object",
         "properties": {
           "code": {
-            "type": "integer"
+            "type": "integer",
+            "description": "HTTP 200 时成功为 20000。失败时 JSON code 与 HTTP 状态码相同"
           },
           "msg": {
             "type": "string"
