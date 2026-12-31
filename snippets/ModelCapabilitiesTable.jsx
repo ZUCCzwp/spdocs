@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 
-export const CATALOG_UPDATED_AT = "2026-12-30 18:16 UTC";
+export const CATALOG_UPDATED_AT = "2026-12-31 07:41 UTC";
 export const CATALOG_MODELS = [
   {
     "id": "muse-video",
@@ -941,32 +941,6 @@ export const CATALOG_MODELS = [
     "refAudios": 10,
     "supportsFrames": true,
     "remark": "提示词最长 20,000 字符；视频单段2–30s，累计≤30s]；音频≤10 [单段2–30s，累计≤30s]；"
-  },
-  {
-    "id": "kling-4.5-ac",
-    "name": "Kling 4.5 按次",
-    "kind": "video",
-    "docPath": "api-reference/common/model-catalog",
-    "priceMode": "per_task",
-    "price": "12 积分/次",
-    "resolutions": [
-      "480p"
-    ],
-    "ratios": [
-      "auto",
-      "16:9",
-      "9:16",
-      "4:3",
-      "3:4",
-      "1:1",
-      "21:9"
-    ],
-    "durationText": "3–45s",
-    "refImages": 10,
-    "refVideos": 0,
-    "refAudios": 0,
-    "supportsFrames": true,
-    "remark": ""
   },
   {
     "id": "midjourney-v9",
